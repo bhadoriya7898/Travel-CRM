@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  /* Main Color */
+  --color-primary: #673ee2;
+  --color-secondery: #f2f3f7;
+  --color-accent: #f9f7fe;
+
+  /* Text related */
+  --color-text-primary: #221e1f;
+  --color-text-secondary: #6f7074;
+
+  /* Border related */
+  --color-border-color: #dadbdf;
+
+  /* Border Redius */
+  --rounded-small: 10px;
+  --rounded-medium: 20px;
+
+  /* Font Outfit */
+  --font-outfit: "Poppins", sans-serif;
+  /* Inter */
+  /* --font-para: "Inter", sans-serif;  */
+
+  /* Font Size  */
+  /* --text-heading: 32px;
+  --text-para: 18px;  */
+}
+
+.query-stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.query-stat-card--active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgb(255, 255, 255) 30%,
+    rgb(255, 255, 255) 55%,
+    transparent 75%
+  );
+  transform: scale(0);
+  opacity: 0;
+  animation: query-flash 1s ease-out infinite;
+}
+
+@keyframes query-flash {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  15% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.4);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.clock-face {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  background: #673ee226;
+  border-radius: 50%;
+  box-shadow: 12px 12px 12px #00000040;
+  margin: 40px auto;
+}
+/* .center-dot {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #e14e63;
+  z-index: 4;
+} */
+.hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 0 100%;
+  border-radius: 4px;
+}
+.hour {
+  width: 3.86px;
+  height: 93.99px;
+  background: #090909;
+  z-index: 3;
+  /* remove transform here */
+}
+.minute {
+  width: 2.57px;
+  height: 121.78px;
+  background: #fc3e55d6;
+  z-index: 2;
+  /* remove transform here */
+}
+.second {
+  width: 2.5px;
+  height: 120px;
+  background: #fa4252;
+  z-index: 1;
+  /* remove transform here */
+}
+.number {
+  position: absolute;
+  font-family: "Arial", sans-serif;
+  font-weight: 600;
+  color: #222;
+  font-size: 2.1rem;
+  user-select: none;
+}
+.num12 {
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+}
+.num3 {
+  right: 23px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.num6 {
+  left: 50%;
+  bottom: 5px;
+  transform: translateX(-50%);
+}
+.num9 {
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tick {
+  position: absolute;
+  width: 2px;
+  height: 13.26px;
+  left: 50%;
+  top: 50%;
+  background: #212121;
+  opacity: 0.35;
+  z-index: 0;
+  transform-origin: center bottom;
+}
+.t1 {
+  transform: rotate(30deg) translateY(-135px);
+}
+.t2 {
+  transform: rotate(60deg) translateY(-135px);
+}
+.t3 {
+  transform: rotate(90deg) translateY(-135px);
+}
+.t4 {
+  transform: rotate(120deg) translateY(-135px);
+}
+.t5 {
+  transform: rotate(150deg) translateY(-135px);
+}
+.t6 {
+  transform: rotate(180deg) translateY(-135px);
+}
+.t7 {
+  transform: rotate(210deg) translateY(-135px);
+}
+.t8 {
+  transform: rotate(240deg) translateY(-135px);
+}
+.t9 {
+  transform: rotate(270deg) translateY(-135px);
+}
+.t10 {
+  transform: rotate(300deg) translateY(-135px);
+}
+.t11 {
+  transform: rotate(330deg) translateY(-135px);
+}
+
+@media print {
+  body * {
+    visibility: hidden; /* hide everything by default */
+  }
+  #print-section,
+  #print-section * {
+    visibility: visible; /* show only voucher */
+    page-break-inside: avoid !important;
+    gap: 0 !important;
+    padding: 5px !important;
+  }
+
+  #print-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: visible !important;
+    max-height: none !important;
+    min-width: auto !important; /* remove fixed width */
+    padding: 0 !important; /* optional to avoid extra space */
+    margin: 0 !important;
+    border-radius: 0 !important; /* avoid extra spacing from rounded corners */
+  }
+  @page {
+    size: auto; /* let it fit content */
+    margin: 10mm; /* adjust to your needs */
+  }
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9b86db #ffffff; /* thumb, track */
+}
+
+/* Chrome / Edge / Safari */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px; /* for horizontal bars */
+}
+
+*::-webkit-scrollbar-track {
+  background: #ffffff; /* track color */
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #9d7ff6; /* thumb color */
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #9d7ff6;
+}

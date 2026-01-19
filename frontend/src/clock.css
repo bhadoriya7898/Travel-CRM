@@ -1,0 +1,23 @@
+/* Change background of clock face */
+.react-clock__face {
+  fill: #f6faff !important;           /* Background color */
+  stroke: #007bff !important;         /* Outline */
+}
+/* Change hour hand color */
+.react-clock__hand--hour {
+  stroke: #007bff !important;
+  stroke-width: 8px;
+}
+/* Change minute hand color */
+.react-clock__hand--minute {
+  stroke: #1a99f7 !important;
+  stroke-width: 4px;
+}
+/* Change clock numbers */
+.react-clock__number {
+  fill: #0a2c54 !important;
+}
+/* Change tick marks */
+.react-clock__mark__body {
+  stroke: #b9e0ff !important;
+}

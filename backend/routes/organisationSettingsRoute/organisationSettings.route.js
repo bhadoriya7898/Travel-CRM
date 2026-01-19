@@ -1,0 +1,25 @@
+import express from "express";
+import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
+import { checkUserType } from "../../middlewares/checkUserType.js";
+import {
+  getOrganisationSettings,
+  updateOrganisationSettings,
+} from "../../controllers/organisationSettingsController/organisationSettings.controller.js";
+
+export const organisationSettingsRouter = express.Router();
+
+//! Update Settings(private)
+organisationSettingsRouter.put(
+  "/update",
+  isLoggedIn,
+  checkUserType,
+  updateOrganisationSettings
+);
+
+//! Get Settings(private)
+organisationSettingsRouter.get(
+  "/get",
+  isLoggedIn,
+  checkUserType,
+  getOrganisationSettings
+);
