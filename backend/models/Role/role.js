@@ -6,6 +6,10 @@ const roleSchema = new Schema(
       type: "String",
       required: true,
     },
+    company: {
+      type: mongoose.Types.ObjectId,
+      ref: "Company",
+    },
     branch: {
       type: mongoose.Types.ObjectId,
       ref: "Branch",

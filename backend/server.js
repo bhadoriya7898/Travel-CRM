@@ -18,6 +18,7 @@ import { roomTypesRouter } from "./routes/adminSettingsRoutes/roomType.route.js"
 import { supplierRouter } from "./routes/adminSettingsRoutes/supplier.route.js";
 import { transferRouter } from "./routes/adminSettingsRoutes/transfer.route.js";
 import { weatherSettingRouter } from "./routes/adminSettingsRoutes/weatherSetting.route.js";
+import { companyRouter } from "./routes/companyRoutes/company.route.js";
 import { agentRouter } from "./routes/agentRoutes/agent.route.js";
 import { apiTokenRouter } from "./routes/apiTokenRoutes/apiToken.route.js";
 import { branchRouter } from "./routes/branchRoutes/branch.route.js";
@@ -105,6 +106,7 @@ app.use("/api/v1/pixabay", pixabayRouter);
 
 //? Settings Routes :
 app.use("/api/v1/users", userRouter);
+app.use("/api/v1/companies", companyRouter);
 app.use("/api/v1/branches", branchRouter);
 app.use("/api/v1/api-token", apiTokenRouter);
 app.use("/api/v1/roles", roleRouter);

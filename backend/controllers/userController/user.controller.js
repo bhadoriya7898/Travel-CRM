@@ -21,6 +21,12 @@ import {
 
 const getRolesUnderCurrentUser = async (user) => {
   const rolesByBranch = {};
+  
+  // Super Admin doesn't have roles/branches
+  if (user.userType === "superAdmin") {
+    return rolesByBranch;
+  }
+  
   if (user.userType === "admin") {
     const branches = await Branch.find({}).populate({
       path: "roles",
@@ -112,7 +118,8 @@ export const userLogin = asyncHandler(async (req, res) => {
   if (user.userType === "admin") {
     branches = await Branch.find();
   }
-  if (user.userType !== "admin") {
+  // Super Admin and Admin don't track attendance
+  if (user.userType !== "admin" && user.userType !== "superAdmin") {
     const attendance = new Attendance({
       user: user._id,
       loginTime: new Date(),

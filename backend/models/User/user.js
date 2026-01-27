@@ -25,8 +25,16 @@ const userSchema = new Schema(
     },
     userType: {
       type: String,
-      enum: ["admin", "manager", "employee"],
+      enum: ["superAdmin", "admin", "manager", "employee"],
       default: "employee",
+    },
+    company: {
+      type: mongoose.Types.ObjectId,
+      ref: "Company",
+    },
+    superAdmin: {
+      type: mongoose.Types.ObjectId,
+      ref: "User",
     },
     rolePriority: { type: Number, default: 1 },
     role: {

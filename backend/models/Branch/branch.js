@@ -7,6 +7,10 @@ const branchSchema = new Schema(
       required: true,
       unique: true,
     },
+    company: {
+      type: mongoose.Types.ObjectId,
+      ref: "Company",
+    },
     destination: {
       type: String,
       required: true,
