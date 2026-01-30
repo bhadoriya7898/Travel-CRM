@@ -71,6 +71,17 @@ const Companies = () => {
     }
   };
 
+  // 🔄 Toggle Status
+  const toggleStatus = async (id) => {
+    try {
+      const { data } = await axios.put(`/companies/${id}/status`);
+      toast.success(data.message);
+      setRefresh(!refresh);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Failed to update status");
+    }
+  };
+
   useEffect(() => {
     fetchCompanies();
   }, [refresh]);
@@ -127,15 +138,16 @@ const Companies = () => {
                   {company.DB_URI}
                 </td>
                 <td className="px-4 py-3 text-center">
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs ${
+                  <button
+                    onClick={() => toggleStatus(company._id)}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors duration-200 ${
                       company.status === "active"
-                        ? "bg-green-100 text-green-700"
-                        : "bg-red-100 text-red-600"
+                        ? "bg-green-100 text-green-700 hover:bg-green-200"
+                        : "bg-red-100 text-red-600 hover:bg-red-200"
                     }`}
                   >
-                    {company.status}
-                  </span>
+                    {company.status === "active" ? "Active" : "Inactive"}
+                  </button>
                 </td>
               </tr>
             )})}

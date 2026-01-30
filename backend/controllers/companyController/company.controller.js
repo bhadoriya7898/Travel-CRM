@@ -119,6 +119,7 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
   });
 });
 
+
 export const getAllAdminsAndCompanies = asyncHandler(async (req, res) => {
   const admins = await User.find({ userType: "admin" })
     .populate("company")
@@ -137,5 +138,24 @@ export const getAllAdminsAndCompanies = asyncHandler(async (req, res) => {
     count: admins.length,
     admins,
     // If the user wants specific formatting, we can map it here, but raw populated data is usually best for flexibility.
+  });
+});
+
+export const toggleCompanyStatus = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const company = await Company.findById(id);
+
+  if (!company) {
+    res.status(404);
+    throw new Error("Company not found");
+  }
+
+  company.status = company.status === "active" ? "inactive" : "active";
+  await company.save();
+
+  res.status(200).json({
+    success: true,
+    message: `Company status updated to ${company.status}`,
+    company,
   });
 });
