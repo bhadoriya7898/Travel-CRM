@@ -27,6 +27,14 @@ const companySchema = new Schema(
       enum: ["active", "inactive"],
       default: "active",
     },
+    branch: {
+      type: Number,
+      required: true,
+    },
+    employees: {
+      type: Number,
+      required: true,
+    },
   },
   {
     timestamps: true,

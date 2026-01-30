@@ -11,6 +11,8 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
     companyEmail,
     companyMobile,
     companyAddress,
+    companyBranch,
+    companyEmployees,
     adminFirstName,
     adminLastName,
     adminEmail,
@@ -23,6 +25,8 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
   if (
     !companyName ||
     !companyEmail ||
+    !companyBranch ||
+    !companyEmployees ||
     !adminFirstName ||
     !adminEmail ||
     !adminPassword
@@ -62,6 +66,8 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
     mobile: companyMobile,
     DB_URI: dbUri,
     address: companyAddress,
+    branch: companyBranch,
+    employees: companyEmployees,
     status: "active",
   });
 
