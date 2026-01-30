@@ -92,6 +92,7 @@ const WhatsappBot = lazy(() => import("./pages/settings/WhatsappBot.jsx"));
 const SalesTarget = lazy(() =>
   import("./pages/settings/teamManagement/SalesTarget.jsx")
 );
+const Companies = lazy(() => import("./pages/settings/Companies.jsx"));
 
 // Admin Settings lazy-loaded
 const Suppliers = lazy(() =>
@@ -263,6 +264,7 @@ function App() {
                   <Route path="roles" element={<Role />} />
                   <Route path="api-docs" element={<APIDocs />} />
                   <Route path="whatsapp-bot" element={<WhatsappBot />} />
+                  <Route path="companies" element={<Companies />} />
                   <Route path="payment-gateway" element={<PaymentGateway />} />
                 </Route>
 

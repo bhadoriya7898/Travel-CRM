@@ -8,6 +8,7 @@ import {
   LuUsers, // Roles - (Lucide)
   LuCode, // API Docs. - (Lucide)
 } from "react-icons/lu";
+import { HiBuildingLibrary } from "react-icons/hi2";
 
 import { PiUsersThreeLight } from "react-icons/pi"; // Team Management - (Line Awesome)
 import { FaCreditCard } from "react-icons/fa";
@@ -20,6 +21,7 @@ const settingsMenu = [
     label: "Team Management",
   },
   { icon: LuSettings2, path: "organisation", label: "Organisation Setting" },
+  { icon: HiBuildingLibrary, path: "companies", label: "Companies" },
   { icon: LuSlidersHorizontal, path: "default", label: "Default Setting" },
   { icon: LuSettings, path: "admin", label: "Admin Setting" },
   { icon: LuClipboardList, path: "package", label: "Package Inclusions" },

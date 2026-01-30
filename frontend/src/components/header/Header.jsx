@@ -344,7 +344,7 @@ const Header = ({ toggleMaximize }) => {
               )}
             </NavLink>
 
-            {(user.userType === "admin" || user.userType === "manager") && (
+            {((user.userType === "admin" || user.userType === "manager") || user.userType === "superAdmin") && (
               <NavLink
                 to="/setting"
                 className={({ isActive }) =>

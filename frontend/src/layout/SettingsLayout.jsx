@@ -1,7 +1,17 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { settingsMenu } from "../utils/Settings.utils";
 
 const SettingLayout = () => {
+  const { user } = useSelector((state) => state.auth);
+
+  const filteredSettings = settingsMenu.filter((item) => {
+    if (item.path === "companies" && user?.userType !== "superAdmin") {
+      return false;
+    }
+    return true;
+  });
+
   return (
     <section className="flex flex-col lg:flex-row w-full gap-6 lg:gap-10">
       {/* LEFT COLUMN: NAV */}
@@ -13,7 +23,7 @@ const SettingLayout = () => {
 
           {/* Mobile / tablet: horizontal nav */}
           <div className="flex lg:hidden flex-row gap-2 overflow-x-auto scrollbar-thin-primary pb-2">
-            {settingsMenu.map((item) => (
+            {filteredSettings.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
@@ -33,7 +43,7 @@ const SettingLayout = () => {
 
           {/* Desktop: vertical nav */}
           <div className="hidden lg:flex flex-col gap-4 overflow-y-auto">
-            {settingsMenu.map((item) => (
+            {filteredSettings.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}

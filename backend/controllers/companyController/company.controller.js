@@ -118,3 +118,24 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
     },
   });
 });
+
+export const getAllAdminsAndCompanies = asyncHandler(async (req, res) => {
+  const admins = await User.find({ userType: "admin" })
+    .populate("company")
+    .select("-password"); // Exclude password for security
+
+  if (!admins || admins.length === 0) {
+    return res.status(404).json({
+      success: false,
+      message: "No admins found.",
+    });
+  }
+
+  res.status(200).json({
+    success: true,
+    message: "All admins and companies fetched successfully.",
+    count: admins.length,
+    admins,
+    // If the user wants specific formatting, we can map it here, but raw populated data is usually best for flexibility.
+  });
+});
