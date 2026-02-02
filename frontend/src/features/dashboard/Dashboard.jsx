@@ -4,7 +4,7 @@ import PushNotification from "../../components/majorComponent/PushNotification.j
 import BranchSelector from "../../components/ui/BranchSelector.jsx";
 import Button from "../../components/ui/Button.jsx";
 import CityClock from "../../components/minorComponent/CityClock.jsx";
-
+import { useSelector } from "react-redux";
 import { useDashboardData } from "./hooks/useDashboardData";
 import SummaryCardsRow from "./components/SummaryCardsRow";
 import QueryStatsCardsRow from "./components/QueryStatsCardsRow";
@@ -25,6 +25,7 @@ const Dashboard = () => {
   const { user, dashboardDetails, chartData, chartOptions, formattedDate } =
     useDashboardData(selectedBranch);
 
+
   const queriesColumns = [
     { key: "queryId", label: "Query ID" },
     { key: "amount", label: "Amount" },
@@ -40,7 +41,8 @@ const Dashboard = () => {
       <PushNotification />
 
       <section className="flex flex-col gap-[20px]">
-        {user?.userType === "admin" && (
+        {(user?.userType === "admin" ||
+  user?.userType === "superAdmin") && (
           <BranchSelector
             className="!w-[200px]"
             setSelectedBranch={setSelectedBranch}

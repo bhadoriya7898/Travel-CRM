@@ -86,7 +86,7 @@ const CreateCompany = ({ onClose, refreshList }) => {
         </div>
 
         {/* BODY */}
-        <div className="flex flex-col gap-[22px]">
+        <div className="flex flex-col gap-[30px] ml-5">
           <span className="flex gap-[22px]">
             <InputBox
               label="Company Name"
