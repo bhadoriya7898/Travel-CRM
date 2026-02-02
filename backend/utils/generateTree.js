@@ -25,7 +25,7 @@ export const generateTree = (branches, roles, currentUser) => {
       }));
   }
 
-  const adminRole = roles.find((role) => role.name === "Admin");
+  const adminRole = roles.find((role) => role.name === "Admin") || { _id: "admin_virtual_id", name: "Admin" };
 
   let treeData = [];
   if (currentUser?.userType === "admin") {

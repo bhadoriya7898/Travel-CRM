@@ -57,7 +57,7 @@ const targetSchema = new Schema({
   },
 });
 
-const salesTargetSchema = new Schema(
+export const salesTargetSchema = new Schema(
   {
     year: {
       type: String,

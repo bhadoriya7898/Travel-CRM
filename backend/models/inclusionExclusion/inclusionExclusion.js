@@ -56,3 +56,5 @@ export const InclusionExclusion = mongoose.model(
   "InclusionExclusion",
   inclusionExclusionSchema
 );
+
+export { inclusionExclusionSchema };

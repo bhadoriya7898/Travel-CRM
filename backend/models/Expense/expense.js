@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const expenseSchema = new Schema(
+export const expenseSchema = new Schema(
   {
     count: {
       type: Number,

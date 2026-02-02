@@ -1,4 +1,4 @@
-import { SalesTarget } from "../models/SalesTarget/salesTarget.js";
+// import { SalesTarget } from "../models/SalesTarget/salesTarget.js";
 const MONTHS = [
   "January",
   "February",
@@ -19,7 +19,7 @@ const getCurrentYearAndMonth = () => {
   return { year: now.getFullYear().toString(), month: MONTHS[now.getMonth()] };
 };
 
-export const updateSalesTargetOnQueryAdded = async (userIds) => {
+export const updateSalesTargetOnQueryAdded = async (userIds, SalesTarget) => {
   try {
     const { year, month } = getCurrentYearAndMonth();
     const targets = await SalesTarget.find({ year, user: { $in: userIds } });
@@ -39,7 +39,7 @@ export const updateSalesTargetOnQueryAdded = async (userIds) => {
   }
 };
 
-export const updateSalesTargetOnConfirmed = async (userIds, query) => {
+export const updateSalesTargetOnConfirmed = async (userIds, query, SalesTarget) => {
   try {
     const { year, month } = getCurrentYearAndMonth();
     const itinerary = query?.proposals?.find((p) => p.confirmed)?.itinerary;
@@ -80,7 +80,7 @@ export const updateSalesTargetOnConfirmed = async (userIds, query) => {
   }
 };
 
-export const updateSalesTargetOnFollowup = async (userIds) => {
+export const updateSalesTargetOnFollowup = async (userIds, SalesTarget) => {
   try {
     const { year, month } = getCurrentYearAndMonth();
     const targets = await SalesTarget.find({ year, user: { $in: userIds } });

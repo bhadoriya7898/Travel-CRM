@@ -37,3 +37,5 @@ export const AdditionalFeature = mongoose.model(
   "AdditionalFeature",
   additionalFeaturesSchema
 );
+
+export { additionalFeaturesSchema };

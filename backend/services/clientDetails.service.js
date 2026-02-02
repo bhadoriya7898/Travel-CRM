@@ -1,6 +1,4 @@
-import { Query } from "../models/Query/query.js";
-
-export const getClientDetails = async (clientId) => {
+export const getClientDetails = async (clientId, Query) => {
   const clientDetails = {
     queries: [],
     followups: [],

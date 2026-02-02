@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const weatherSettingSchema = new Schema(
+export const weatherSettingSchema = new Schema(
   {
     city1: {
       type: String,

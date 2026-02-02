@@ -44,3 +44,5 @@ export const DefaultSetting = mongoose.model(
   "DefaultSetting",
   defaultSettingsSchema
 );
+
+export { defaultSettingsSchema };

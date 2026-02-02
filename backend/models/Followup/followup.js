@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const followupSchema = new Schema(
+export const followupSchema = new Schema(
   {
     type: {
       type: String,

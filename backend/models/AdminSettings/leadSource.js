@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const leadSourceSchema = new Schema(
+export const leadSourceSchema = new Schema(
   {
     name: {
       type: String,

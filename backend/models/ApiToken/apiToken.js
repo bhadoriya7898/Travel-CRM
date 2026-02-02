@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const apiTokenSchema = new Schema(
+export const apiTokenSchema = new Schema(
   {
     name: {
       type: String,

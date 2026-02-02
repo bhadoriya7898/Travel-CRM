@@ -1,10 +1,4 @@
-import { Query } from "../../../models/Query/query.js";
-import { Branch } from "../../../models/Branch/branch.js";
-import { Role } from "../../../models/Role/role.js";
-import { Client } from "../../../models/Client/client.js";
-import { Agent } from "../../../models/Agent/agent.js";
-import { Corporate } from "../../../models/Corporate/corporate.js";
-import { LeadSource } from "../../../models/AdminSettings/leadSource.js";
+// Imports removed for DI
 import {
   addQueryValidate,
   editQueryValidate,
@@ -18,16 +12,17 @@ import { addClientValidator } from "../../../validators/client.validate.js";
 import { addAgentValidator } from "../../../validators/agent.validate.js";
 import { addCorporateValidator } from "../../../validators/corporate.validate.js";
 
-const validateBranch = async (branchId) => {
+
+const validateBranch = async (branchId, Branch) => {
   if (!branchId) throw new Error("Branch is required!");
   const branch = await Branch.findById(branchId);
   if (!branch) throw new Error("Branch does not exist!");
   return branch;
 };
 
-const getAssignmentUsers = async (branchId) => {
+const getAssignmentUsers = async (branchId, Role, User, AssignmentCounter) => {
   const rolesInBranch = await Role.find({ branch: branchId, status: "active" });
-  return await getAssignments(rolesInBranch, branchId);
+  return await getAssignments(rolesInBranch, branchId, { User, AssignmentCounter });
 };
 
 const createClientEntity = async (
@@ -35,8 +30,10 @@ const createClientEntity = async (
   data,
   user,
   branch,
+  models,
   leadSourceId = null
 ) => {
+  const { Client, Agent, Corporate } = models;
   const commonFields = { user, branch, leadSource: leadSourceId };
 
   switch (type) {
@@ -72,17 +69,18 @@ const createClientEntity = async (
   }
 };
 
-export const createQueryService = async ({ body, user, branchId }) => {
+export const createQueryService = async ({ body, user, branchId }, models) => {
+  const { Query, Branch, Role, SalesTarget, User, AssignmentCounter } = models;
   const { type } = body;
   if (!type) throw new Error("Query type is required!");
 
-  const branch = await validateBranch(branchId);
+  const branch = await validateBranch(branchId, Branch);
 
   const queryResult = addQueryValidate.safeParse(body);
   if (!queryResult.success)
     throw zodError("Query validation failed!", queryResult.error);
 
-  const assignments = await getAssignmentUsers(branchId);
+  const assignments = await getAssignmentUsers(branchId, Role);
   if (queryResult.data.priority === "hot") {
     queryResult.data.status = "hot_lead";
   }
@@ -96,7 +94,7 @@ export const createQueryService = async ({ body, user, branchId }) => {
 
   const assignUsers = query.assignTo || [];
   const allUserIds = Array.from(new Set([...assignUsers, query.user]));
-  updateSalesTargetOnQueryAdded(allUserIds);
+  updateSalesTargetOnQueryAdded(allUserIds, SalesTarget);
 
   const countQueriesInBranch = await Query.countDocuments({ branch: branchId });
   await Query.findByIdAndUpdate(
@@ -109,7 +107,8 @@ export const createQueryService = async ({ body, user, branchId }) => {
     type,
     body,
     user,
-    branchId
+    branchId,
+    models
   );
 
   query.client = entity._id;
@@ -122,8 +121,10 @@ export const createQueryService = async ({ body, user, branchId }) => {
 export const insertSingleQueryFromExcelService = async (
   queryData,
   user,
-  branchId
+  branchId,
+  models
 ) => {
+  const { Query, Branch, Role, LeadSource, SalesTarget, User, AssignmentCounter } = models;
   const { type, leadSource } = queryData;
 
   if (!leadSource) throw new Error("leadSource is required!");
@@ -132,12 +133,12 @@ export const insertSingleQueryFromExcelService = async (
   });
   if (!leadSrc) throw new Error("Lead source not found!");
 
-  await validateBranch(branchId);
+  await validateBranch(branchId, Branch);
 
   const queryResult = addQueryValidate.safeParse(queryData);
   if (!queryResult.success) throw new Error("Query validation failed!");
 
-  const assignments = await getAssignmentUsers(branchId);
+  const assignments = await getAssignmentUsers(branchId, Role);
 
   const query = await Query.create({
     ...queryResult.data,
@@ -149,13 +150,14 @@ export const insertSingleQueryFromExcelService = async (
 
   const assignUsers = query.assignTo || [];
   const allUserIds = Array.from(new Set([...assignUsers, query.user]));
-  updateSalesTargetOnQueryAdded(allUserIds);
+  updateSalesTargetOnQueryAdded(allUserIds, SalesTarget);
 
   const { entity, model } = await createClientEntity(
     type,
     queryData,
     user,
     branchId,
+    models,
     leadSrc._id
   );
 
@@ -166,7 +168,8 @@ export const insertSingleQueryFromExcelService = async (
   return { query, clientEntity: entity };
 };
 
-export const updateQueryService = async (queryId, data) => {
+export const updateQueryService = async (queryId, data, models) => {
+  const { Query, Client, Agent, Corporate } = models;
   if (!queryId) throw new Error("Query id is required!");
 
   const queryResult = editQueryValidate.safeParse(data);
@@ -181,8 +184,8 @@ export const updateQueryService = async (queryId, data) => {
 
   if (!query) throw new Error("Query updation failed!");
 
-  const models = { client: Client, agent: Agent, corporate: Corporate };
-  const Model = models[query.type];
+  const clientModels = { client: Client, agent: Agent, corporate: Corporate };
+  const Model = clientModels[query.type];
 
   if (Model) {
     const clientEntity = await Model.findByIdAndUpdate(
@@ -196,7 +199,7 @@ export const updateQueryService = async (queryId, data) => {
   return { query, clientEntity: null };
 };
 
-export const recomputeQueryStatusOnPayments = async (query) => {
+export const recomputeQueryStatusOnPayments = async (query, SalesTarget) => {
   let totalPaidAmount = 0;
   query.billings.forEach(({ status, amount }) => {
     if (status === "paid") {
@@ -212,6 +215,6 @@ export const recomputeQueryStatusOnPayments = async (query) => {
     query.status = "confirmed";
     const assignUsers = query.assignTo || [];
     const allUserIds = Array.from(new Set([...assignUsers, query.user]));
-    await updateSalesTargetOnConfirmed(allUserIds, query);
+    await updateSalesTargetOnConfirmed(allUserIds, query, SalesTarget);
   }
 };

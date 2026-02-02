@@ -12,8 +12,13 @@ export const isLoggedIn = async (req, res, next) => {
       } else {
         const userId = decoded?.user?.id;
         const user = await User.findById(userId).select(
-          "firstName email role branch userType _id"
+          "firstName email role branch userType company _id"
         );
+        if (!user) {
+          const error = new Error("User not found");
+          error.status = 401;
+          return next(error);
+        }
         req.userAuth = user;
         next();
       }

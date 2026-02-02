@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const paymentLinkSchema = new Schema({
+export const paymentLinkSchema = new Schema({
   query: { type: mongoose.Types.ObjectId, ref: "Query", required: true },
   razorpayPaymentLinkId: { type: String, required: true },
   linkUrl: { type: String, required: true },

@@ -5,8 +5,10 @@ import {
   getDashboardData,
 } from "../../controllers/dashboardController/dashboard.controller.js";
 
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
+
 export const dashBoardRouter = Router();
 
-dashBoardRouter.get("/get", isLoggedIn, getDashboardData);
+dashBoardRouter.get("/get", isLoggedIn, tenantResolver, getDashboardData);
 
-dashBoardRouter.get("/search", isLoggedIn, dashboardSearch);
+dashBoardRouter.get("/search", isLoggedIn, tenantResolver, dashboardSearch);

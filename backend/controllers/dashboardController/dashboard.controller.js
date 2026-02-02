@@ -1,22 +1,40 @@
 import asyncHandler from "express-async-handler";
-import { Branch } from "../../models/Branch/branch.js";
-import { Query } from "../../models/Query/query.js";
+// import { Branch } from "../../models/Branch/branch.js";
+// import { Query } from "../../models/Query/query.js";
+// import { Expense } from "../../models/Expense/expense.js";
+// import { WeatherSetting } from "../../models/AdminSettings/weatherSetting.js";
+
+import { branchSchema } from "../../models/Branch/branch.js";
+import { querySchema } from "../../models/Query/query.js";
+import { expenseSchema } from "../../models/Expense/expense.js";
+import { weatherSettingSchema } from "../../models/AdminSettings/weatherSetting.js";
+import { userSchema } from "../../models/User/user.js";
+import { roleSchema } from "../../models/Role/role.js";
+import { leadSourceSchema } from "../../models/AdminSettings/leadSource.js";
+import { followupSchema } from "../../models/Followup/followup.js";
+
 import {
   buildServiceKeys,
   getMonthName,
   getSearchQueryByModel,
   isCurrentMonth,
   isCurrentYear,
-  SEARCH_MAP,
 } from "../../utils/utils.js";
-import { Expense } from "../../models/Expense/expense.js";
-import { WeatherSetting } from "../../models/AdminSettings/weatherSetting.js";
 
 export const getDashboardData = asyncHandler(async (req, res) => {
   let { branch } = req.query;
   if (!branch) {
     branch = req.userAuth.branch;
   }
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Query = await req.getTenantModel("Query", querySchema);
+  const Expense = await req.getTenantModel("Expense", expenseSchema);
+  const WeatherSetting = await req.getTenantModel("WeatherSetting", weatherSettingSchema);
+  const User = await req.getTenantModel("User", userSchema);
+  const Role = await req.getTenantModel("Role", roleSchema);
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
+  const Followup = await req.getTenantModel("Followup", followupSchema);
+
   const branchExist = await Branch.findById(branch);
   if (!branchExist) {
     throw new Error("Branch does not exist !");
@@ -73,12 +91,42 @@ export const getDashboardData = asyncHandler(async (req, res) => {
   });
 });
 
+import { itinerarySchema } from "../../models/Itinerary/itinerary.js";
+import { agentSchema } from "../../models/Agent/agent.js";
+import { clientSchema } from "../../models/Client/client.js";
+import { corporateSchema } from "../../models/Corporate/corporate.js";
+
 export const dashboardSearch = asyncHandler(async (req, res) => {
   let { source, searchTerm } = req.query;
   if (!searchTerm) throw new Error("Search term is not provided!");
   if (!source) source = "all";
 
+  const Query = await req.getTenantModel("Query", querySchema);
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+  const Agent = await req.getTenantModel("Agent", agentSchema);
+  const Client = await req.getTenantModel("Client", clientSchema);
+  const Corporate = await req.getTenantModel("Corporate", corporateSchema);
+
+  const SEARCH_MAP = {
+    query: { query: Query },
+    itinerary: { itinerary: Itinerary },
+    agent: { agent: Agent },
+    client: { client: Client },
+    corporate: { corporate: Corporate },
+    all: {
+      query: Query,
+      itinerary: Itinerary,
+      agent: Agent,
+      client: Client,
+      corporate: Corporate,
+    },
+  };
+
   const resultsObject = {};
+
+  if (!SEARCH_MAP[source]) {
+      throw new Error("Invalid search source!");
+  }
 
   const entries = Object.entries(SEARCH_MAP[source]);
 

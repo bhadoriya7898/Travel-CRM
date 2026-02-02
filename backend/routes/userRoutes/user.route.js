@@ -11,6 +11,7 @@ import {
 } from "../../controllers/userController/user.controller.js";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
 import { checkUserType } from "../../middlewares/checkUserType.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 
 export const userRouter = express.Router();
 
@@ -21,13 +22,13 @@ userRouter.post("/login", userLogin);
 userRouter.post("/logout", isLoggedIn, userLogout);
 
 //! Register User(private)
-userRouter.post("/register", isLoggedIn, userRegister);
+userRouter.post("/register", isLoggedIn, tenantResolver, userRegister);
 
 //! Get User(private)
-userRouter.get("/get", isLoggedIn, checkUserType, getUsers);
+userRouter.get("/get", isLoggedIn, tenantResolver, checkUserType, getUsers);
 
 //! Update User By Admin(private)
-userRouter.put("/update", isLoggedIn, checkUserType, userUpdate);
+userRouter.put("/update", isLoggedIn, tenantResolver, checkUserType, userUpdate);
 
 //! Update User Profile(private)
 userRouter.put("/update/profile", isLoggedIn, userProfileUpdate);
@@ -36,4 +37,4 @@ userRouter.put("/update/profile", isLoggedIn, userProfileUpdate);
 userRouter.put("/update/change-password", isLoggedIn, changePassword);
 
 //! GET Users By QUERY(private)
-userRouter.get("/get/:queryId", isLoggedIn, checkUserType, getUsersByQuery);
+userRouter.get("/get/:queryId", isLoggedIn, tenantResolver, checkUserType, getUsersByQuery);

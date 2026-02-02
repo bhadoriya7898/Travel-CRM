@@ -186,7 +186,7 @@ const voucherSchema = new Schema(
   }
 );
 
-const querySchema = new Schema(
+export const querySchema = new Schema(
   {
     count: {
       type: Number,

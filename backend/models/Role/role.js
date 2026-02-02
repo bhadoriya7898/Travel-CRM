@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const roleSchema = new Schema(
+export const roleSchema = new Schema(
   {
     name: {
       type: "String",

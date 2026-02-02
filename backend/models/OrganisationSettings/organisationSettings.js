@@ -52,3 +52,5 @@ export const OrganisationSetting = mongoose.model(
   "organisationsettings",
   organisationSettingsSchema
 );
+
+export { organisationSettingsSchema };

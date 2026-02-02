@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const clientSchema = new Schema(
+export const clientSchema = new Schema(
   {
     firstName: {
       type: String,

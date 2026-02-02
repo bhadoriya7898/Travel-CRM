@@ -1,11 +1,12 @@
 import { v4 as uuid } from "uuid";
-import { Query } from "../models/Query/query.js";
-import { Itinerary } from "../models/Itinerary/itinerary.js";
-import { Agent } from "../models/Agent/agent.js";
-import { Client } from "../models/Client/client.js";
-import { Corporate } from "../models/Corporate/corporate.js";
-import { User } from "../models/User/user.js";
-import { AssignmentCounter } from "../models/AssignmentCounter/assignmentCounter.js";
+// Imports removed for DI
+// import { Query } from "../models/Query/query.js";
+// import { Itinerary } from "../models/Itinerary/itinerary.js";
+// import { Agent } from "../models/Agent/agent.js";
+// import { Client } from "../models/Client/client.js";
+// import { Corporate } from "../models/Corporate/corporate.js";
+// import { User } from "../models/User/user.js";
+// import { AssignmentCounter } from "../models/AssignmentCounter/assignmentCounter.js";
 import mongoose from "mongoose";
 
 export const checkNumber = (num) => {
@@ -124,20 +125,7 @@ export const MONTHS = [
   "December",
 ];
 
-export const SEARCH_MAP = {
-  query: { query: Query },
-  itinerary: { itinerary: Itinerary },
-  agent: { agent: Agent },
-  client: { client: Client },
-  corporate: { corporate: Corporate },
-  all: {
-    query: Query,
-    itinerary: Itinerary,
-    agent: Agent,
-    client: Client,
-    corporate: Corporate,
-  },
-};
+
 
 export const getSearchQueryByModel = (model, searchTerm, notNumber) => {
   const searchString = { $regex: searchTerm, $options: "i" };
@@ -225,7 +213,8 @@ export async function getDescendantRoleIds(rootId, rolesByBranch) {
   return collect;
 }
 
-export const getAssignments = async (rolesInBranch, branch) => {
+export const getAssignments = async (rolesInBranch, branch, models) => {
+  const { User, AssignmentCounter } = models;
   const DEPARTMENT_ROOTS = ["Sales", "Operations", "Accountant"];
   const departmentAssignments = [];
 

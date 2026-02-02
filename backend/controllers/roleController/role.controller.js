@@ -1,9 +1,14 @@
 import asyncHandler from "express-async-handler";
-import { Role } from "../../models/Role/role.js";
-import { Branch } from "../../models/Branch/branch.js";
+// import { Role } from "../../models/Role/role.js";
+// import { Branch } from "../../models/Branch/branch.js";
+import { roleSchema } from "../../models/Role/role.js";
+import { branchSchema } from "../../models/Branch/branch.js";
 
 export const createRole = asyncHandler(async (req, res) => {
   const { name, branch: branchId, parent: parentId, status } = req.body;
+  
+  const Role = await req.getTenantModel("Role", roleSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
 
   if (!name || !branchId || !parentId) {
     throw new Error("Name & Branch & Parent is required !");
@@ -62,6 +67,7 @@ export const createRole = asyncHandler(async (req, res) => {
 });
 
 export const getRoles = asyncHandler(async (req, res) => {
+  const Role = await req.getTenantModel("Role", roleSchema);
   if (req?.userAuth?.userType === "admin") {
     const allRoles = await Role.find();
     res
@@ -120,6 +126,9 @@ export const getRoles = asyncHandler(async (req, res) => {
 
 export const updateRole = asyncHandler(async (req, res) => {
   const { name, parent: parentId, status, _id } = req.body;
+  
+  const Role = await req.getTenantModel("Role", roleSchema);
+  
   if (!parentId || !_id) {
     throw new Error("Parent & _id are required!");
   }

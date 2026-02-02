@@ -1,14 +1,46 @@
 import asyncHandler from "express-async-handler";
-import { Branch } from "../../models/Branch/branch.js";
-import { Role } from "../../models/Role/role.js";
-import { OrganisationSetting } from "../../models/OrganisationSettings/organisationSettings.js";
-import { DefaultSetting } from "../../models/DefaultSettings/defaultSettings.js";
-import { InclusionExclusion } from "../../models/inclusionExclusion/inclusionExclusion.js";
-import { WeatherSetting } from "../../models/AdminSettings/weatherSetting.js";
-import { AdditionalFeature } from "../../models/AdminSettings/additionalFeatures.js";
+// import { Branch } from "../../models/Branch/branch.js";
+// import { Role } from "../../models/Role/role.js";
+// import { OrganisationSetting } from "../../models/OrganisationSettings/organisationSettings.js";
+// import { DefaultSetting } from "../../models/DefaultSettings/defaultSettings.js";
+// import { InclusionExclusion } from "../../models/inclusionExclusion/inclusionExclusion.js";
+// import { WeatherSetting } from "../../models/AdminSettings/weatherSetting.js";
+// import { AdditionalFeature } from "../../models/AdminSettings/additionalFeatures.js";
+
+import { branchSchema } from "../../models/Branch/branch.js";
+import { roleSchema } from "../../models/Role/role.js";
+import { organisationSettingsSchema as organisationSettingSchema } from "../../models/OrganisationSettings/organisationSettings.js";
+import { defaultSettingsSchema as defaultSettingSchema } from "../../models/DefaultSettings/defaultSettings.js";
+import { inclusionExclusionSchema } from "../../models/inclusionExclusion/inclusionExclusion.js";
+import { weatherSettingSchema } from "../../models/AdminSettings/weatherSetting.js";
+import { additionalFeaturesSchema as additionalFeatureSchema } from "../../models/AdminSettings/additionalFeatures.js";
+
+import { Company } from "../../models/Company/company.js";
 
 export const createBranch = asyncHandler(async (req, res) => {
   const { name, destination, status } = req.body;
+  
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Role = await req.getTenantModel("Role", roleSchema);
+  const OrganisationSetting = await req.getTenantModel("OrganisationSetting", organisationSettingSchema);
+  const DefaultSetting = await req.getTenantModel("DefaultSetting", defaultSettingSchema);
+  const InclusionExclusion = await req.getTenantModel("InclusionExclusion", inclusionExclusionSchema);
+  const WeatherSetting = await req.getTenantModel("WeatherSetting", weatherSettingSchema);
+  const AdditionalFeature = await req.getTenantModel("AdditionalFeature", additionalFeatureSchema);
+
+  // Check Branch Limit
+  if (req.userAuth && req.userAuth.company) {
+    const company = await Company.findById(req.userAuth.company);
+    if (company) {
+      const currentBranchCount = await Branch.countDocuments();
+      if (currentBranchCount >= company.branch) {
+        throw new Error(
+          `Branch creation limit reached. Your plan allows only ${company.branch} branches.`
+        );
+      }
+    }
+  }
+
   if (!name || !destination) {
     throw new Error("Name and Destination is required !");
   }
@@ -23,10 +55,14 @@ export const createBranch = asyncHandler(async (req, res) => {
     throw new Error("Failed to create branch !");
   }
 
-  const adminRole = await Role.findOne({ name: "Admin" });
+  let adminRole = await Role.findOne({ name: "Admin" });
 
   if (!adminRole) {
-    throw new Error("Admin role not found !");
+    adminRole = await Role.create({
+      name: "Admin",
+      status: "active",
+      // No parent for Admin
+    });
   }
 
   //! Create Roles :
@@ -132,6 +168,7 @@ export const createBranch = asyncHandler(async (req, res) => {
 });
 
 export const getBranch = asyncHandler(async (req, res) => {
+  const Branch = await req.getTenantModel("Branch", branchSchema);
   if (req?.userAuth?.userType === "admin") {
     const allBranches = await Branch.find().populate({
       path: "roles",
@@ -158,6 +195,7 @@ export const getBranch = asyncHandler(async (req, res) => {
 });
 
 export const updateBranch = asyncHandler(async (req, res) => {
+  const Branch = await req.getTenantModel("Branch", branchSchema);
   const { branchId } = req.body;
   if (!branchId) {
     throw new Error("Branch id is required !");

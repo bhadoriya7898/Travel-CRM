@@ -4,10 +4,12 @@ import {
   editClientValidator,
 } from "../../validators/client.validate.js";
 import { zodError } from "../../utils/zodError.js";
-import { Client } from "../../models/Client/client.js";
+import { clientSchema } from "../../models/Client/client.js";
+import { querySchema } from "../../models/Query/query.js";
 import { getClientDetails } from "../../services/clientDetails.service.js";
 
 export const createClient = asyncHandler(async (req, res, next) => {
+  const Client = await req.getTenantModel("Client", clientSchema);
   const branch = req.body.branch;
   if (!branch) {
     throw new Error("Branch is required to add client !");
@@ -32,6 +34,7 @@ export const createClient = asyncHandler(async (req, res, next) => {
 });
 
 export const getClients = asyncHandler(async (req, res, next) => {
+  const Client = await req.getTenantModel("Client", clientSchema);
   if (req?.userAuth?.userType === "admin") {
     const clients = await Client.find()
       .populate({
@@ -82,12 +85,14 @@ export const getClients = asyncHandler(async (req, res, next) => {
   }
 });
 export const getClientById = asyncHandler(async (req, res) => {
+  const Client = await req.getTenantModel("Client", clientSchema);
+  const Query = await req.getTenantModel("Query", querySchema);
   const { clientId } = req.params;
   const client = await Client.findById(clientId);
   if (!client) {
     throw new Error("Client not found !");
   }
-  const clientDetails = await getClientDetails(clientId);
+  const clientDetails = await getClientDetails(clientId, Query);
   res.json({
     success: true,
     message: "Client fetched successfully !",
@@ -97,6 +102,7 @@ export const getClientById = asyncHandler(async (req, res) => {
 });
 
 export const editClient = asyncHandler(async (req, res, next) => {
+  const Client = await req.getTenantModel("Client", clientSchema);
   const { clientId } = req.params;
   const result = editClientValidator.safeParse(req.body);
   if (!result.success) {
