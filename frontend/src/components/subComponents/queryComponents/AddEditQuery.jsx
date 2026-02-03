@@ -62,13 +62,14 @@ const AddQuery = ({ onChange, branch, reFetchData = () => {} }) => {
   useEffect(() => {
     const fetchLeadSource = async () => {
       try {
-        const res = await axiosInstance.get("admin-settings/lead-source/get");
+        const res = await axiosInstance.get(
+          `admin-settings/lead-source/get/${branch._id}`
+        );
+        // Assuming the branch-specific endpoint filters on the backend and returns relevant data
         const allLeadSources = res.data.leadSources;
 
         const filteredLeadSources = allLeadSources
-          .filter(
-            (ls) => ls.status === "active" && ls.branch?._id === branch?._id
-          )
+          .filter((ls) => ls.status === "active")
           .map((ls) => ({ label: ls.name, value: ls._id }));
 
         setLeadSourceDetails(filteredLeadSources);
@@ -79,16 +80,19 @@ const AddQuery = ({ onChange, branch, reFetchData = () => {} }) => {
 
     const fetchDestinationDetails = async () => {
       try {
-        const res = await axiosInstance.get("admin-settings/destination/get");
+        const res = await axiosInstance.get(
+          `admin-settings/destination/get/${branch._id}`
+        );
         const allDestinations = res?.data?.destinations || [];
 
-        const filterDestinations = allDestinations
-          .filter((des) => des?.branch?._id === branch?._id)
-          .map((des) => ({ label: des?.name || "", value: des?.name || "" }));
+        const filterDestinations = allDestinations.map((des) => ({
+          label: des?.name || "",
+          value: des?.name || "",
+        }));
 
         setDestinations(filterDestinations);
       } catch (error) {
-        console.error("Error fetching users:", error);
+        console.error("Error fetching destinations:", error);
       }
     };
     if (branch?._id) {

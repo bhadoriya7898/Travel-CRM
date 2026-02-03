@@ -80,7 +80,7 @@ export const createQueryService = async ({ body, user, branchId }, models) => {
   if (!queryResult.success)
     throw zodError("Query validation failed!", queryResult.error);
 
-  const assignments = await getAssignmentUsers(branchId, Role);
+  const assignments = await getAssignmentUsers(branchId, Role, User, AssignmentCounter);
   if (queryResult.data.priority === "hot") {
     queryResult.data.status = "hot_lead";
   }
@@ -138,7 +138,7 @@ export const insertSingleQueryFromExcelService = async (
   const queryResult = addQueryValidate.safeParse(queryData);
   if (!queryResult.success) throw new Error("Query validation failed!");
 
-  const assignments = await getAssignmentUsers(branchId, Role);
+  const assignments = await getAssignmentUsers(branchId, Role, User, AssignmentCounter);
 
   const query = await Query.create({
     ...queryResult.data,

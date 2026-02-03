@@ -7,33 +7,35 @@ import {
   editLeadSource,
   getLeadSource,
   getLeadSourceByBranch,
+  deleteLeadSource,
 } from "../../controllers/adminSettingsControllers/leadSource.controller.js";
 import { uploadExcel } from "../../config/excelFileHandler.js";
 import { isAdmin } from "../../middlewares/isAdmin.js";
-import { deleteHotel } from "../../controllers/adminSettingsControllers/hotel.controller.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 
 export const leadSourceRouter = express.Router();
 
 //! Get Lead Sources (private)
-leadSourceRouter.get("/get", isLoggedIn, getLeadSource);
+leadSourceRouter.get("/get", isLoggedIn, tenantResolver, getLeadSource);
 
 //! Get Lead Sources By Branch (private)
-leadSourceRouter.get("/get/:branchId", isLoggedIn, getLeadSourceByBranch);
+leadSourceRouter.get("/get/:branchId", isLoggedIn, tenantResolver, getLeadSourceByBranch);
 
 //! Add Lead Sources (private)
-leadSourceRouter.post("/create", isLoggedIn, addLeadSource);
+leadSourceRouter.post("/create", isLoggedIn, tenantResolver, addLeadSource);
 
 //! Add Lead Sources By Excel (private)
 leadSourceRouter.post(
   "/create/excel/:branchId",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   uploadExcel.single("excel"),
   addLeadSourcesByExcel
 );
 
 //! Edit Lead Sources (private)
-leadSourceRouter.put("/update", isLoggedIn, checkUserType, editLeadSource);
+leadSourceRouter.put("/update", isLoggedIn, tenantResolver, checkUserType, editLeadSource);
 
 //! Delete Lead Source (private)
-leadSourceRouter.delete("/delete", isLoggedIn, isAdmin, deleteHotel);
+leadSourceRouter.delete("/delete", isLoggedIn, tenantResolver, isAdmin, deleteLeadSource);

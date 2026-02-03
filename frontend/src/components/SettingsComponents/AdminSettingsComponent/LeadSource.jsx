@@ -29,31 +29,27 @@ const LeadSource = () => {
   );
   const fetchLeadSource = async () => {
     try {
-      const res = await axiosInstance.get("admin-settings/lead-source/get");
+      const url = selectedBranch
+        ? `admin-settings/lead-source/get/${selectedBranch._id}`
+        : "admin-settings/lead-source/get";
+        
+      const res = await axiosInstance.get(url);
       console.log(res.data);
-      setLeadSourceDetails(res.data.leadSources);
-      setSelectedBranch(
-        selectedBranch ? selectedBranch : res.data.leadSources[0].branch
-      );
+      if (res.data.success) {
+        setLeadSourceDetails(res.data.leadSources);
+        setFilteredBraches(res.data.leadSources);
+      }
     } catch (error) {
-      console.error("Error fetching users:", error);
+      console.error("Error fetching lead sources:", error);
     }
   };
 
   useEffect(() => {
     fetchLeadSource();
-  }, []);
+  }, [selectedBranch]);
 
   const filterByBranch = () => {
     let filtered = leadSourceDetails;
-
-    // Filter by branch if selected
-    if (selectedBranch?._id) {
-      filtered = filtered.filter(
-        ({ branch }) =>
-          branch?._id?.toString() === selectedBranch._id?.toString()
-      );
-    }
 
     // Filter by search text (companyName or supplierName)
     if (searchQuery.trim()) {
@@ -68,7 +64,7 @@ const LeadSource = () => {
 
   useEffect(() => {
     filterByBranch();
-  }, [selectedBranch, leadSourceDetails, searchQuery]);
+  }, [leadSourceDetails, searchQuery]);
 
   const tbColumns = [
     { key: "name", label: "Name" },

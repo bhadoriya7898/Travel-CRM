@@ -41,25 +41,10 @@ export const getDashboardData = asyncHandler(async (req, res) => {
   }
   const weatherSettings = await WeatherSetting.findOne({ branch });
   const expenses = await Expense.find({ branch });
-  const queries = await Query.find({ branch })
-    .sort({ createdAt: -1 })
-    .populate({
-      path: "followups",
-      model: "Followup",
-      populate: {
-        path: "user",
-        model: "User",
-      },
-    })
-    .populate({
-      path: "assignTo",
-      model: "User",
-    })
-    .populate({
-      path: "leadSource",
-      model: "LeadSource",
-    })
-    .lean();
+  console.log("Dashboard: DB URI:", req?.tenant?.dbUri);
+  console.log("Dashboard: Branch ID:", branch);
+
+  const queries = await Query.find({ branch }).sort({ createdAt: -1 });
   if (queries.length === 0) {
     return res
       .status(404)

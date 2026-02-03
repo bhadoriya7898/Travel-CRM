@@ -79,22 +79,24 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
   useEffect(() => {
     const fetchDestinationDetails = async () => {
       try {
-        const res = await axiosInstance.get("admin-settings/destination/get");
+        const res = await axiosInstance.get(
+          `admin-settings/destination/get/${branch._id}`
+        );
         const allDestinations = res?.data?.destinations || [];
 
-        const filterDestinations = allDestinations
-          .filter((des) => des?.branch?._id === branch?._id)
-          .map((des) => ({
-            value: des?.name || "",
-            label: des?.name || "",
-          }));
+        const filterDestinations = allDestinations.map((des) => ({
+          value: des?.name || "",
+          label: des?.name || "",
+        }));
 
         setDestinations(filterDestinations);
       } catch (error) {
         console.error("Error fetching destinations:", error);
       }
     };
-    fetchDestinationDetails();
+    if (branch?._id) {
+      fetchDestinationDetails();
+    }
   }, [branch?._id]);
   console.log(queryDetails);
   return (

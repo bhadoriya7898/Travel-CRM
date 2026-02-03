@@ -21,6 +21,7 @@ import { organisationSettingsSchema as organisationSettingSchema } from "../mode
 import { defaultSettingsSchema as defaultSettingSchema } from "../models/DefaultSettings/defaultSettings.js";
 import { inclusionExclusionSchema } from "../models/inclusionExclusion/inclusionExclusion.js";
 import { additionalFeaturesSchema } from "../models/AdminSettings/additionalFeatures.js";
+import { destinationSchema } from "../models/AdminSettings/destination.js";
 
 const connections = {};
 
@@ -46,6 +47,7 @@ const schemas = {
   DefaultSetting: defaultSettingSchema,
   InclusionExclusion: inclusionExclusionSchema,
   AdditionalFeature: additionalFeaturesSchema,
+  Destination: destinationSchema,
 };
 
 /**

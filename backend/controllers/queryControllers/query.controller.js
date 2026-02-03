@@ -89,11 +89,13 @@ export const addQuery = asyncHandler(async (req, res) => {
     const itinerariesFound = await findItinerariesByDestination(
       query.destination
     );
+    const ApiToken = await req.getTenantModel("ApiToken", apiTokenSchema);
     await sendWhatsappMessage(
       branchData._id,
       itinerariesFound,
       `whatsapp:${query.mobile}`,
-      query.destination
+      query.destination,
+      ApiToken
     );
   } catch (error) {
     console.log("Error in sending whatsapp message:", error);
@@ -432,9 +434,11 @@ export const sendMailToClient = asyncHandler(async (req, res, next) => {
 });
 
 export const getAllQueries = asyncHandler(async (req, res) => {
+  console.log("getAllQueries hit. User:", req.userAuth?.email, "Type:", req.userAuth?.userType, "Role:", req.userAuth?.role);
   const Query = await req.getTenantModel("Query", querySchema);
 
-  if (req.userAuth?.userType === "admin") {
+  if (req.userAuth?.userType === "admin" || req.userAuth?.userType === "superAdmin") {
+    console.log("Fetching all queries for admin/superAdmin");
     const queries = await Query.find()
       .populate({
         path: "branch",
@@ -473,12 +477,14 @@ export const getAllQueries = asyncHandler(async (req, res) => {
           select: "-password",
         },
       });
+    console.log(`Found ${queries.length} queries`);
     res.json({
       success: true,
       message: "Queries fetched successfully !",
       queries,
     });
   } else {
+    console.log("Fetching queries for non-admin");
     const branch = req?.userAuth.branch;
     if (!branch) {
       throw new Error("Branch is required !");
@@ -516,6 +522,7 @@ export const getAllQueries = asyncHandler(async (req, res) => {
           select: "-password",
         },
       });
+    console.log(`Found ${queries.length} queries for branch/user`);
     res.json({
       success: true,
       message: "Queries fetched successfully !",

@@ -1,12 +1,13 @@
 import asyncHandler from "express-async-handler";
-import { Destination } from "../../models/AdminSettings/destination.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { destinationSchema } from "../../models/AdminSettings/destination.js";
+import { branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restrucutreDestinationsData,
 } from "../../utils/parseExcelToJson.js";
 
 export const addDestination = asyncHandler(async (req, res) => {
+  const Destination = await req.getTenantModel("Destination", destinationSchema);
   const { name, branch } = req.body;
 
   if (!name || !branch) {
@@ -26,6 +27,7 @@ export const addDestination = asyncHandler(async (req, res) => {
 });
 
 export const editDestination = asyncHandler(async (req, res) => {
+  const Destination = await req.getTenantModel("Destination", destinationSchema);
   const { name, _id } = req.body;
   if (!name || !_id) throw new Error("Name and destinationId is required !");
 
@@ -48,11 +50,18 @@ export const editDestination = asyncHandler(async (req, res) => {
 });
 
 export const getDestinations = asyncHandler(async (req, res) => {
+  const Destination = await req.getTenantModel("Destination", destinationSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
+  console.log("getDestinations: UserType:", req?.userAuth?.userType);
+  console.log("getDestinations: DB URI:", req?.tenant?.dbUri);
+
   if (req?.userAuth?.userType === "admin") {
     const destinations = await Destination.find().populate({
       path: "branch",
       model: "Branch",
     });
+    console.log("getDestinations: Found count:", destinations.length);
     res.json({
       success: true,
       message: "All destinations fetched successfully !",
@@ -73,14 +82,19 @@ export const getDestinations = asyncHandler(async (req, res) => {
 });
 
 export const getDestinationsByBranch = asyncHandler(async (req, res) => {
+  const Destination = await req.getTenantModel("Destination", destinationSchema);
+  // Branch schema validation might be tricky if cross-db, so skipping populate for now
+  // await req.getTenantModel("Branch", branchSchema); 
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
   }
-  const destinations = await Destination.find({ branch }).populate({
-    path: "branch",
-    model: "Branch",
-  });
+
+  // Simple find by branch ID. 
+  // If branch ID matches the one in DB, it will return the destination.
+  const destinations = await Destination.find({ branch });
+
   res.json({
     success: true,
     message: "Destinations fetched successfully !",
@@ -89,6 +103,9 @@ export const getDestinationsByBranch = asyncHandler(async (req, res) => {
 });
 
 export const addDestinationsByExcel = asyncHandler(async (req, res) => {
+  const Destination = await req.getTenantModel("Destination", destinationSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -110,6 +127,8 @@ export const addDestinationsByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteDestination = asyncHandler(async (req, res) => {
+  const Destination = await req.getTenantModel("Destination", destinationSchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

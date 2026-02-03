@@ -28,30 +28,30 @@ const Destinations = () => {
 
   const fetchDestinationDetails = async () => {
     try {
-      const res = await axiosInstance.get("admin-settings/destination/get");
-      setDestinations(res.data.destinations);
-      setSelectedBranch(
-        selectedBranch ? selectedBranch : res?.data?.destinations[0]?.branch
-      );
+      console.log("Fetching Destinations for Branch:", selectedBranch);
+      const url = selectedBranch
+        ? `admin-settings/destination/get/${selectedBranch._id}`
+        : "admin-settings/destination/get";
+      console.log("Fetching URL:", url);
+      
+      const { data } = await axiosInstance.get(url);
+      console.log("API Response Data:", data);
+
+      if (data.success) {
+        setDestinations(data.destinations);
+      }
     } catch (error) {
-      console.error("Error fetching users:", error);
+      console.log("Error fetching destinations:", error);
     }
   };
 
   useEffect(() => {
+    console.log("Effect triggered. Branch:", selectedBranch, "Destinations:", destinations);
     fetchDestinationDetails();
-  }, []);
+  }, [selectedBranch]);
 
   const filterByBranch = () => {
     let filtered = destinations;
-
-    // Filter by branch if selected
-    if (selectedBranch?._id) {
-      filtered = filtered.filter(
-        ({ branch }) =>
-          branch?._id?.toString() === selectedBranch._id?.toString()
-      );
-    }
 
     // Filter by search text (companyName or supplierName)
     if (searchQuery.trim()) {
@@ -63,6 +63,8 @@ const Destinations = () => {
 
     setFilteredDestinations(filtered);
   };
+
+
 
   useEffect(() => {
     filterByBranch();

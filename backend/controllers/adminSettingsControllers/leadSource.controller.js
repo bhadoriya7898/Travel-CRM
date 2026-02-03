@@ -1,12 +1,13 @@
 import asyncHandler from "express-async-handler";
-import { LeadSource } from "../../models/AdminSettings/leadSource.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { leadSourceSchema } from "../../models/AdminSettings/leadSource.js";
+import { branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureLeadSourceData,
 } from "../../utils/parseExcelToJson.js";
 
 export const addLeadSource = asyncHandler(async (req, res) => {
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
   const { name, branch, status } = req.body;
 
   if (!name || !branch) {
@@ -28,6 +29,7 @@ export const addLeadSource = asyncHandler(async (req, res) => {
 });
 
 export const editLeadSource = asyncHandler(async (req, res) => {
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
   const { name, _id, status } = req.body;
 
   const updatedLeadSource = await LeadSource.findByIdAndUpdate(
@@ -47,11 +49,12 @@ export const editLeadSource = asyncHandler(async (req, res) => {
 });
 
 export const getLeadSource = asyncHandler(async (req, res) => {
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
+  // Skipping populate Branch to avoid cross-db issues and match destination fix
+  // await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
-    const leadSources = await LeadSource.find().populate({
-      path: "branch",
-      model: "Branch",
-    });
+    const leadSources = await LeadSource.find();
     res.json({
       success: true,
       message: "All lead sources fetched successfully !",
@@ -59,10 +62,7 @@ export const getLeadSource = asyncHandler(async (req, res) => {
     });
   } else {
     const branch = req?.userAuth?.branch;
-    const leadSources = await LeadSource.find({ branch }).populate({
-      path: "branch",
-      model: "Branch",
-    });
+    const leadSources = await LeadSource.find({ branch });
     res.json({
       success: true,
       message: "Lead sources fetched successfully !",
@@ -72,14 +72,15 @@ export const getLeadSource = asyncHandler(async (req, res) => {
 });
 
 export const getLeadSourceByBranch = asyncHandler(async (req, res) => {
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
   const { branchId } = req.params;
+  
   if (!branchId) {
     throw new Error("Branch is required !");
   }
-  const leadSources = await LeadSource.find({ branch: branchId }).populate({
-    path: "branch",
-    model: "Branch",
-  });
+  
+  const leadSources = await LeadSource.find({ branch: branchId });
+  
   res.json({
     success: true,
     message: "Lead sources fetched successfully !",
@@ -88,6 +89,9 @@ export const getLeadSourceByBranch = asyncHandler(async (req, res) => {
 });
 
 export const addLeadSourcesByExcel = asyncHandler(async (req, res) => {
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -122,6 +126,7 @@ export const addLeadSourcesByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteLeadSource = asyncHandler(async (req, res) => {
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
   if (!req.body._id) {
     throw new Error("Id not found !");
   }
