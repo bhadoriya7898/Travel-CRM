@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
 import { getAllowedRoles } from "../../middlewares/dataAccessRoles.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 import {
   getCorporateById,
   getCorporates,
@@ -8,5 +9,5 @@ import {
 
 export const corporateRouter = Router();
 
-corporateRouter.get("/get", isLoggedIn, getAllowedRoles, getCorporates);
-corporateRouter.get("/get/:corporateId", isLoggedIn, getCorporateById);
+corporateRouter.get("/get", isLoggedIn, tenantResolver, getAllowedRoles, getCorporates);
+corporateRouter.get("/get/:corporateId", isLoggedIn, tenantResolver, getCorporateById);

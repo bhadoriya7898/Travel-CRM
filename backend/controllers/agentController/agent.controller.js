@@ -1,8 +1,10 @@
 import asyncHandler from "express-async-handler";
-import { Agent } from "../../models/Agent/agent.js";
+import { agentSchema } from "../../models/Agent/agent.js";
+import { querySchema } from "../../models/Query/query.js";
 import { getClientDetails } from "../../services/clientDetails.service.js";
 
 export const getAgents = asyncHandler(async (req, res) => {
+  const Agent = await req.getTenantModel("Agent", agentSchema);
   if (req?.userAuth?.userType === "admin") {
     const agents = await Agent.find()
       .populate({
@@ -53,12 +55,14 @@ export const getAgents = asyncHandler(async (req, res) => {
 });
 
 export const getAgentById = asyncHandler(async (req, res) => {
+  const Agent = await req.getTenantModel("Agent", agentSchema);
+  const Query = await req.getTenantModel("Query", querySchema);
   const { agentId } = req.params;
   const agent = await Agent.findById(agentId);
   if (!agent) {
     throw new Error("Agent not found !");
   }
-  const agentDetails = await getClientDetails(agentId);
+  const agentDetails = await getClientDetails(agentId, Query);
   res.json({
     success: true,
     message: "Agent fetched successfully !",

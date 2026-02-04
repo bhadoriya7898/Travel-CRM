@@ -18,8 +18,8 @@ import {
   recalculateActivityPricing,
   recalculateTransportPricing,
 } from "../../../utils/build.utils.js";
-import { DefaultSetting } from "../../../models/DefaultSettings/defaultSettings.js";
-import { InclusionExclusion } from "../../../models/inclusionExclusion/inclusionExclusion.js";
+// import { DefaultSetting } from "../../../models/DefaultSettings/defaultSettings.js";
+// import { InclusionExclusion } from "../../../models/inclusionExclusion/inclusionExclusion.js";
 
 export const createInitialBuild = (startDate, endDate) => {
   const build = [];
@@ -44,7 +44,11 @@ export const createInitialBuild = (startDate, endDate) => {
   return build;
 };
 
-export const getDefaultPackageTerms = async (branch) => {
+export const getDefaultPackageTerms = async (
+  branch,
+  DefaultSetting,
+  InclusionExclusion
+) => {
   if (!branch) return [];
   const packageTerms = [];
   const defaultSettings = await DefaultSetting.findOne({ branch });

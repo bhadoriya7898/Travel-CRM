@@ -1,8 +1,10 @@
 import asyncHandler from "express-async-handler";
-import { Corporate } from "../../models/Corporate/corporate.js";
+import { corporateSchema } from "../../models/Corporate/corporate.js";
+import { querySchema } from "../../models/Query/query.js";
 import { getClientDetails } from "../../services/clientDetails.service.js";
 
 export const getCorporates = asyncHandler(async (req, res) => {
+  const Corporate = await req.getTenantModel("Corporate", corporateSchema);
   if (req?.userAuth?.userType === "admin") {
     const corporates = await Corporate.find()
       .populate({
@@ -53,12 +55,14 @@ export const getCorporates = asyncHandler(async (req, res) => {
 });
 
 export const getCorporateById = asyncHandler(async (req, res) => {
+  const Corporate = await req.getTenantModel("Corporate", corporateSchema);
+  const Query = await req.getTenantModel("Query", querySchema);
   const { corporateId } = req.params;
   const corporate = await Corporate.findById(corporateId);
   if (!corporate) {
     throw new Error("Corporate not found !");
   }
-  const corporateDetails = await getClientDetails(corporateId);
+  const corporateDetails = await getClientDetails(corporateId, Query);
   res.json({
     success: true,
     message: "Corporate fetched successfully !",
