@@ -165,3 +165,26 @@ export const toggleCompanyStatus = asyncHandler(async (req, res) => {
     company,
   });
 });
+
+export const updateCompany = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const { branch, employees } = req.body;
+
+  const company = await Company.findById(id);
+
+  if (!company) {
+    res.status(404);
+    throw new Error("Company not found");
+  }
+
+  if (branch) company.branch = branch;
+  if (employees) company.employees = employees;
+
+  await company.save();
+
+  res.status(200).json({
+    success: true,
+    message: "Company updated successfully",
+    company,
+  });
+});
