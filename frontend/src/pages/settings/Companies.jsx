@@ -236,11 +236,106 @@ const CreateCompany = ({ onClose, refreshList }) => {
   );
 };
 
+/* EDIT COMPANY MODAL */
+const EditCompany = ({ company, onClose, refreshList }) => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      companyName: company?.name || "",
+      branch: company?.branch || "",
+      employees: company?.employees || "",
+    },
+  });
+
+  const onSubmit = async (data) => {
+    try {
+      await axiosInstance.put(`/companies/${company._id}/update`, {
+        branch: Number(data.branch),
+        employees: Number(data.employees),
+      });
+
+      toast.success("Company updated successfully");
+      onClose();
+      refreshList();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || "Failed to update company");
+    }
+  };
+
+  return (
+    <ModalContainer>
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[40px]"
+      >
+        <div className="flex justify-between items-center">
+          <h1 className="font-outfit font-bold text-[32px] text-text-primary">
+            Edit Company
+          </h1>
+          <Button onClick={onClose}>X</Button>
+        </div>
+
+        <div className="flex flex-col gap-[30px] ml-5">
+
+          <span className="flex gap-[22px]">
+            <InputBox
+              label="Branches"
+              id="branch"
+              type="number"
+              register={register}
+              registerOptions={{
+                required: "Branch count is required",
+                min: { value: 1, message: "At least 1 branch is required" },
+              }}
+              errorMessage={errors?.branch?.message}
+              className="w-full"
+              bg="bg-white"
+            />
+            <InputBox
+              label="Employees"
+              id="employees"
+              type="number"
+              register={register}
+              registerOptions={{
+                required: "Employee count is required",
+                min: { value: 1, message: "At least 1 employee is required" },
+              }}
+              errorMessage={errors?.employees?.message}
+              className="w-full"
+              bg="bg-white"
+            />
+          </span>
+        </div>
+
+        <div className="flex justify-end gap-[10px]">
+          <Button
+            onClick={onClose}
+            className="border-1 border-border-color !w-[50%] justify-center"
+          >
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            loading={isSubmitting}
+            className="bg-primary text-white !w-[50%] justify-center"
+          >
+            Update
+          </Button>
+        </div>
+      </form>
+    </ModalContainer>
+  );
+};
+
 /*COMPANIES PAGE*/
 const Companies = () => {
   const [loading, setLoading] = useState(true);
   const [companies, setCompanies] = useState([]);
   const [open, setOpen] = useState(false);
+  const [editCompany, setEditCompany] = useState(null); // For handling edit modal
 
   const fetchCompanies = async () => {
     try {
@@ -254,53 +349,53 @@ const Companies = () => {
     }
   };
 
-const toggleStatus = (id, currentStatus) => {
-  toast.warn(
-    ({ closeToast }) => (
-      <div className="flex flex-col gap-2">
-        <p className="text-sm font-medium">
-          Are you sure you want to{" "}
-          <span className="font-semibold">
-            {currentStatus === "active" ? "deactivate" : "activate"}
-          </span>{" "}
-          this company?
-        </p>
+  const toggleStatus = (id, currentStatus) => {
+    toast.warn(
+      ({ closeToast }) => (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-medium">
+            Are you sure you want to{" "}
+            <span className="font-semibold">
+              {currentStatus === "active" ? "deactivate" : "activate"}
+            </span>{" "}
+            this company?
+          </p>
 
-        <div className="flex justify-end gap-2 mt-2">
-          <button
-            className="px-3 py-1 text-xs rounded border"
-            onClick={closeToast}
-          >
-            Cancel
-          </button>
+          <div className="flex justify-end gap-2 mt-2">
+            <button
+              className="px-3 py-1 text-xs rounded border"
+              onClick={closeToast}
+            >
+              Cancel
+            </button>
 
-          <button
-            className="px-3 py-1 text-xs rounded bg-primary text-white"
-            onClick={async () => {
-              closeToast();
-              try {
-                const res = await axiosInstance.put(
-                  `/companies/${id}/status`
-                );
-                toast.success(res.data.message);
-                fetchCompanies();
-              } catch {
-                toast.error("Failed to update status");
-              }
-            }}
-          >
-            Confirm
-          </button>
+            <button
+              className="px-3 py-1 text-xs rounded bg-primary text-white"
+              onClick={async () => {
+                closeToast();
+                try {
+                  const res = await axiosInstance.put(
+                    `/companies/${id}/status`
+                  );
+                  toast.success(res.data.message);
+                  fetchCompanies();
+                } catch {
+                  toast.error("Failed to update status");
+                }
+              }}
+            >
+              Confirm
+            </button>
+          </div>
         </div>
-      </div>
-    ),
-    {
-      autoClose: false,
-      closeOnClick: false,
-      draggable: false,
-    }
-  );
-};
+      ),
+      {
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
+      }
+    );
+  };
 
   useEffect(() => {
     fetchCompanies();
@@ -324,17 +419,17 @@ const toggleStatus = (id, currentStatus) => {
               <th className="px-4 py-3 text-left">Company</th>
               <th className="px-4 py-3 text-left">Admin</th>
               <th className="px-4 py-3 text-left">Email</th>
-              <th className="px-4 py-3 text-left">DB URI</th>
               <th className="px-4 py-3 text-left">Branches</th>
               <th className="px-4 py-3 text-left">Employees</th>
               <th className="px-4 py-3 text-center">Status</th>
+              <th className="px-4 py-3 text-center">Action</th>
             </tr>
           </thead>
 
           <tbody>
             {companies.length === 0 && (
               <tr>
-                <td colSpan="7" className="text-center py-6 text-gray-400">
+                <td colSpan="8" className="text-center py-6 text-gray-400">
                   No companies found
                 </td>
               </tr>
@@ -351,23 +446,27 @@ const toggleStatus = (id, currentStatus) => {
                     {admin.firstName} {admin.lastName}
                   </td>
                   <td className="px-4 py-3">{admin.email}</td>
-                  <td className="px-4 py-3 text-xs truncate max-w-[220px]">
-                    {company.DB_URI}
-                  </td>
                   <td className="px-4 py-3">{company.branch}</td>
                   <td className="px-4 py-3">{company.employees}</td>
                   <td className="px-4 py-3 text-center">
                     <button
-  onClick={() => toggleStatus(company._id, company.status)}
-  className={`px-3 py-1 rounded-full text-xs font-semibold ${
-    company.status === "active"
-      ? "bg-green-100 text-green-700"
-      : "bg-red-100 text-red-600"
-  }`}
->
-  {company.status}
-</button>
-
+                      onClick={() => toggleStatus(company._id, company.status)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                        company.status === "active"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-red-100 text-red-600"
+                      }`}
+                    >
+                      {company.status}
+                    </button>
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    <button
+                      onClick={() => setEditCompany(company)}
+                      className="text-blue-600 hover:text-blue-800 font-medium text-xs"
+                    >
+                      Edit
+                    </button>
                   </td>
                 </tr>
               );
@@ -379,6 +478,14 @@ const toggleStatus = (id, currentStatus) => {
       {open && (
         <CreateCompany
           onClose={() => setOpen(false)}
+          refreshList={fetchCompanies}
+        />
+      )}
+
+      {editCompany && (
+        <EditCompany
+          company={editCompany}
+          onClose={() => setEditCompany(null)}
           refreshList={fetchCompanies}
         />
       )}
