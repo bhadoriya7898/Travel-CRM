@@ -19,9 +19,11 @@ import WeatherClocksRow from "./components/WeatherClocksRow";
 import TopDestinationsRow from "./components/TopDestinationsRow";
 import FinanceReportCardList from "./components/FinanceReportCardList";
 import FinanceYearSummaryRow from "./components/FinanceYearSummaryRow";
+import CompanySelector from "../../components/ui/CompanySelector.jsx";
 
 const Dashboard = () => {
   const [selectedBranch, setSelectedBranch] = useState();
+  const [selectedCompany, setSelectedCompany] = useState();
   const { user, dashboardDetails, chartData, chartOptions, formattedDate } =
     useDashboardData(selectedBranch);
 
@@ -41,18 +43,40 @@ const Dashboard = () => {
       <PushNotification />
 
       <section className="flex flex-col gap-[20px]">
-        {(user?.userType === "admin" ||
-  user?.userType === "superAdmin") && (
-          <BranchSelector
-            className="!w-[200px]"
-            setSelectedBranch={setSelectedBranch}
-            selectedBranch={selectedBranch}
-            filterByBranch={() => {}}
-          />
-        )}
-        <DashboardGreeting />
-        <SummaryCardsRow />
-      </section>
+
+  {/* SUPER ADMIN */}
+  {user?.userType === "superAdmin" && (
+    <>
+      <CompanySelector
+        className="!w-[200px]"
+        selectedCompany={selectedCompany}
+        setSelectedCompany={setSelectedCompany}
+      />
+
+      {selectedCompany && (
+        <BranchSelector
+          className="!w-[200px]"
+          selectedCompany={selectedCompany}
+          selectedBranch={selectedBranch}
+          setSelectedBranch={setSelectedBranch}
+        />
+      )}
+    </>
+  )}
+
+  {/* ADMIN */}
+  {user?.userType === "admin" && (
+    <BranchSelector
+      className="!w-[200px]"
+      selectedBranch={selectedBranch}
+      setSelectedBranch={setSelectedBranch}
+    />
+  )}
+
+  <DashboardGreeting />
+  <SummaryCardsRow />
+</section>
+
 
       <section className="flex flex-col gap-[20px]">
         <QueryStatsCardsRow

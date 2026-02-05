@@ -34,12 +34,15 @@ const authSlice = createSlice({
     error: null,
   },
   reducers: {
-    logout: (state) => {
-      state.user = null;
-      state.token = null;
-      state.branches = null;
-      localStorage.removeItem("auth");
-    },
+   logout: (state) => {
+  state.user = null;
+  state.token = null;
+  state.branches = null;
+  state.rolesByBranch = null;
+  state.error = null;
+  localStorage.removeItem("auth");
+},
+
     setUser: (state, action) => {
       state.user = action.payload.user;
       state.token = action.payload.token;

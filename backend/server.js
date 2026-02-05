@@ -38,6 +38,7 @@ import { notesRouter } from "./routes/reportsRoutes/notes.route.js";
 import { toursRouter } from "./routes/reportsRoutes/tours.route.js";
 import { roleRouter } from "./routes/roleRoutes/role.route.js";
 import { userRouter } from "./routes/userRoutes/user.route.js";
+import { authRouter } from "./routes/auth/auth.routes.js";
 
 import { additionalFeaturesRouter } from "./routes/adminSettingsRoutes/additionalFeatures.route.js";
 import { salesTargetRouter } from "./routes/adminSettingsRoutes/salesTarget.route.js";
@@ -106,6 +107,7 @@ app.use("/api/v1/pixabay", pixabayRouter);
 
 //? Settings Routes :
 app.use("/api/v1/users", userRouter);
+app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/companies", companyRouter);
 app.use("/api/v1/branches", branchRouter);
 app.use("/api/v1/api-token", apiTokenRouter);
@@ -163,6 +165,9 @@ app.use("/api/v1/reports/tours", toursRouter);
 app.use("/api/v1/reports/notes", notesRouter);
 app.use("/api/v1/reports/mis", misRouter);
 app.use("/api/v1/reports/profit-loss", profitLossRouter);
+
+//
+
 
 //? Notification Routes:
 app.use("/api/v1/notification", notificationSubscriptionRouter);

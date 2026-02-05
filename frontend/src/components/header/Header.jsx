@@ -1,4 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { logout,setUser } from "../../redux/features/authSlice";
+
 import { CiSearch } from "react-icons/ci";
 import { FaAngleDown } from "react-icons/fa6";
 import {
@@ -11,7 +14,7 @@ import {
 } from "react-icons/fi";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { LuNotepadText, LuSettings } from "react-icons/lu";
-import { useSelector } from "react-redux";
+// import { useSelector } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { logo } from "../../assets/images/index.js";
 import axiosInstance from "../../utils/axiosInstance.js";
@@ -23,6 +26,36 @@ import Button from "../ui/Button.jsx";
 import OverlayContainer from "../ui/OverlayContainer.jsx";
 
 const Header = ({ toggleMaximize }) => {
+  const dispatch = useDispatch();
+   const handleExitImpersonation = () => {
+  const backup = localStorage.getItem("superadmin_backup");
+
+  if (!backup) {
+    // fallback safety
+    dispatch(logout());
+    window.location.href = "/login";
+    return;
+  }
+
+  const superAdminAuth = JSON.parse(backup);
+
+  //  Restore super admin
+  dispatch(
+    setUser({
+      user: superAdminAuth.user,
+      token: superAdminAuth.token,
+      branches: superAdminAuth.branches,
+      rolesByBranch: superAdminAuth.rolesByBranch,
+    })
+  );
+
+  //  Cleanup
+  localStorage.removeItem("superadmin_backup");
+
+  // Back to dashboard
+  window.location.href = "/";
+};
+
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate();
   const [searchCategory, setSearchCategory] = useState("all");
@@ -39,11 +72,13 @@ const Header = ({ toggleMaximize }) => {
     { label: "Agents", value: "agents", icon: <FiUser /> },
     { label: "Corporate", value: "corporate", icon: <FiBriefcase /> },
   ];
+  
 
   const onCloseHandler = useCallback(() => {
     setProfileCard(false);
   }, []);
-
+  
+  
   useEffect(() => {
     if (search.length > 0) {
       const fetchSearchDetails = async () => {
@@ -60,6 +95,7 @@ const Header = ({ toggleMaximize }) => {
       fetchSearchDetails();
     }
   }, [search]);
+ 
 
   return (
     <>
@@ -366,6 +402,22 @@ const Header = ({ toggleMaximize }) => {
               </NavLink>
             )}
           </div>
+          {/* Exit Impersonation (ONLY for superAdmin impersonation) */}
+{user?.impersonated && (
+  <button
+    onClick={handleExitImpersonation}
+    className="hidden md:flex items-center
+               px-4 py-2 rounded-lg
+               bg-red-100 text-red-600
+               border border-red-300
+               hover:bg-red-200 transition
+               text-sm font-medium"
+  >
+    Exit Impersonation
+  </button>
+)}
+
+
           <OverlayContainer onClose={onCloseHandler}>
             <div className="relative">
               <div

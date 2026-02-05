@@ -35,9 +35,6 @@ const LABELS = [
 
 export const useDashboardData = (selectedBranch) => {
   const { user } = useSelector((state) => state.auth);
-  const activeCompany = useSelector(
-    (state) => state.company.activeCompany
-  );
 
   const [dashboardDetails, setDashboardDetails] = useState({});
   const [chartData, setChartData] = useState(null);
@@ -47,123 +44,101 @@ export const useDashboardData = (selectedBranch) => {
   const todaysDate = new Date();
   const formattedDate = todaysDate.toISOString().split("T")[0];
 
-  // FETCH DASHBOARD DATA
-
   const fetchDashboardDetails = async (branchId) => {
+    if (!branchId) return; // HARD GUARD
+
     try {
-      const params = {};
-      if (branchId) params.branch = branchId;
+      const res = await axiosInstance.get("/dashboard/get", {
+        params: { branch: branchId },
+      });
 
-      const res = await axiosInstance.get("/dashboard/get", { params });
       const data = res?.data || {};
-
       setDashboardDetails(data);
 
-      // Chart Data
       const queryChart = data.queryChart;
-      if (queryChart) {
-        const confirmedData = monthOrder.map(
-          (m) => queryChart[m]?.confirmedQueries || 0
-        );
-        const notConfirmedData = monthOrder.map(
-          (m) => queryChart[m]?.notConfirmedQueries || 0
-        );
-
-        const totalData = confirmedData.map(
-          (v, i) => v + notConfirmedData[i]
-        );
-
-        const maxTotal = Math.max(...totalData);
-        setMaxScale(maxTotal + 10);
-
-        setChartData({
-          labels: LABELS,
-          datasets: [
-            {
-              label: "Confirmed Queries",
-              data: confirmedData,
-              backgroundColor: "#673EE2",
-              stack: "combined",
-              borderRadius: 8,
-            },
-            {
-              label: "Not Confirmed Queries",
-              data: notConfirmedData,
-              backgroundColor: "#D9D9D9",
-              stack: "combined",
-              borderRadius: 8,
-            },
-          ],
-        });
-      } else {
+      if (!queryChart) {
         setChartData(null);
+        return;
       }
+
+      const confirmedData = monthOrder.map(
+        (m) => queryChart[m]?.confirmedQueries || 0
+      );
+      const notConfirmedData = monthOrder.map(
+        (m) => queryChart[m]?.notConfirmedQueries || 0
+      );
+
+      const totalData = confirmedData.map(
+        (v, i) => v + notConfirmedData[i]
+      );
+
+      const maxTotal = Math.max(...totalData);
+      setMaxScale(maxTotal + 10);
+
+      setChartData({
+        labels: LABELS,
+        datasets: [
+          {
+            label: "Confirmed Queries",
+            data: confirmedData,
+            backgroundColor: "#673EE2",
+            stack: "combined",
+            borderRadius: 8,
+          },
+          {
+            label: "Not Confirmed Queries",
+            data: notConfirmedData,
+            backgroundColor: "#D9D9D9",
+            stack: "combined",
+            borderRadius: 8,
+          },
+        ],
+      });
     } catch (error) {
-      const errorMessage =
+      const msg =
         error.response?.data?.message ||
         error.message ||
-        "Something went wrong";
-      toast.error(errorMessage);
+        "Dashboard load failed";
+      toast.error(msg);
       setDashboardDetails({});
     }
   };
 
-
-  // DATA FETCH TRIGGER
-
+  //  ONLY BRANCH DRIVEN
   useEffect(() => {
-    // ADMIN → branch based
-    if (user?.userType === "admin") {
+    if (!user?.userType) return;
+
+    if (
+      user.userType === "admin" ||
+      user.userType === "superAdmin"
+    ) {
       if (selectedBranch?._id) {
         fetchDashboardDetails(selectedBranch._id);
       }
       return;
     }
 
-    // SUPER ADMIN → company based
-    if (user?.userType === "superAdmin") {
-      if (activeCompany) {
-        fetchDashboardDetails(); // company resolved via header
-      }
-      return;
-    }
-
-    // MANAGER / EMPLOYEE
-    fetchDashboardDetails();
-  }, [selectedBranch?._id, activeCompany, user?.userType]);
-
-
-  // CHART OPTIONS
+    // manager / employee
+    fetchDashboardDetails(user?.branch);
+  }, [selectedBranch?._id, user?.userType]);
 
   useEffect(() => {
     setChartOptions({
       responsive: true,
       maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-      },
+      plugins: { legend: { display: false } },
       scales: {
-        x: {
-          stacked: true,
-          grid: { display: false },
-          ticks: { padding: 30 },
-        },
+        x: { stacked: true, grid: { display: false } },
         y: {
           stacked: true,
           min: 0,
           max: maxScale,
-          grid: {
-            display: true,
-            borderDash: [20, 20],
-            lineWidth: 1,
-            color: "rgba(0,0,0,0.1)",
-          },
+          grid: { borderDash: [20, 20] },
         },
       },
     });
   }, [maxScale]);
 
-  // RETURN
   return {
     user,
     dashboardDetails,
