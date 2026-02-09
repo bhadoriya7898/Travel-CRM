@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const supplierPaymentsSchema = new Schema(
+export const supplierPaymentsSchema = new Schema(
   {
     serviceId: {
       type: String,
@@ -47,3 +47,4 @@ export const SupplierPayment = mongoose.model(
   "SupplierPayment",
   supplierPaymentsSchema
 );
+

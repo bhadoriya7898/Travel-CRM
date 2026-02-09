@@ -171,6 +171,7 @@ export const getProposalItineraryPublicLink = asyncHandler(async (req, res) => {
     .populate({
       path: "user",
       model: "User",
+      model: User,
       select: "-password",
     })
     .lean();
@@ -210,6 +211,9 @@ export const updateProposalBuildDayInfo = asyncHandler(async (req, res) => {
   if (!queryId || !proposalId) {
     throw new Error("Query id and ProposalId is required !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(queryId);
   if (!query) {
     throw new Error("Query not found !");

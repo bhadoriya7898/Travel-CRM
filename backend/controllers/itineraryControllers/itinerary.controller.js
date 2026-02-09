@@ -114,14 +114,11 @@ export const getItinerariesByBranch = asyncHandler(async (req, res) => {
 
 export const getItineraryById = asyncHandler(async (req, res) => {
   const { itineraryId } = req.params;
-  console.log("getItineraryById Start:", itineraryId);
   
   try {
     const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
-    console.log("Itinerary Model Resolved");
     
     const User = await req.getTenantModel("User", userSchema);
-    console.log("User Model Resolved");
 
     const itinerary = await Itinerary.findById(itineraryId)
       .populate({
@@ -131,7 +128,6 @@ export const getItineraryById = asyncHandler(async (req, res) => {
       })
       .lean();
     
-    console.log("Itinerary Found:", itinerary ? "Yes" : "No");
 
     if (!itinerary) {
         throw new Error("Itinerary not found !");

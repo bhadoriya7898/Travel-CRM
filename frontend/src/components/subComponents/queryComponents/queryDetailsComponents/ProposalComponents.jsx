@@ -57,7 +57,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                   <span className="flex flex-col">
                     <h1>{proposal?.itinerary?.itineraryName}</h1>
                     <h3 className="text-wrap">
-                      {proposal?.itinerary?.destinations?.join(",")}
+                      {proposal?.itinerary?.destinations?.join(",") || proposal?.itinerary?.destination}
                     </h3>
                   </span>
 
@@ -367,7 +367,7 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
               </span>
               <span className="font-semibold">Destination:</span>
               <span>
-                {proposalDetails?.itinerary?.destinations.slice().toString()}
+                {proposalDetails?.itinerary?.destinations?.slice()?.toString() || proposalDetails?.itinerary?.destination}
               </span>
               <span className="font-semibold">Query Date:</span>
               <span>{formatDate(queryDetails?.createdAt)}</span>
@@ -504,7 +504,7 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
   useEffect(() => {
     reset({
       ...defaultData?.itinerary,
-      destinations: defaultData?.itinerary?.destinations.toString(),
+      destinations: defaultData?.itinerary?.destinations?.toString() || defaultData?.itinerary?.destination || "",
     });
   }, [defaultData?.itinerary, reset]);
 

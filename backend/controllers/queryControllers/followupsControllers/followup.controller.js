@@ -1,6 +1,6 @@
-import { Followup } from "../../../models/Followup/followup.js";
-import { Query } from "../../../models/Query/query.js";
-import { User } from "../../../models/User/user.js";
+// import { followupSchema } from "../../../models/Followup/followup.js";
+// import { querySchema } from "../../../models/Query/query.js";
+// import { userSchema } from "../../../models/User/user.js";
 import { scheduleTaskNotification } from "../../../services/notification.service.js";
 import { updateSalesTargetOnFollowup } from "../../../services/salesTarget.service.js";
 import { formateDateTime } from "../../../utils/utils.js";
@@ -21,6 +21,12 @@ export const addFollowup = asyncHandler(async (req, res) => {
   if (!_id) {
     throw new Error("Query id is required !");
   }
+
+  const Query = await req.getTenantModel("Query");
+  const User = await req.getTenantModel("User");
+  const Followup = await req.getTenantModel("Followup");
+  const SalesTarget = await req.getTenantModel("SalesTarget");
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query not found !");
@@ -54,7 +60,7 @@ export const addFollowup = asyncHandler(async (req, res) => {
   const assignUsers = query.assignTo;
   const allUserIds = Array.from(new Set([...assignUsers, query.user]));
 
-  await updateSalesTargetOnFollowup(allUserIds);
+  await updateSalesTargetOnFollowup(allUserIds, SalesTarget);
   await query.save();
 
   res.status(201).json({
@@ -70,6 +76,8 @@ export const confirmFollowup = asyncHandler(async (req, res) => {
   if (!followupId) {
     throw new Error("Query id and followup id is required !");
   }
+
+  const Followup = await req.getTenantModel("Followup");
 
   const followup = await Followup.findByIdAndUpdate(followupId, {
     confirmed: true,

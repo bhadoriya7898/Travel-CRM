@@ -53,15 +53,11 @@ export const getDestinations = asyncHandler(async (req, res) => {
   const Destination = await req.getTenantModel("Destination", destinationSchema);
   await req.getTenantModel("Branch", branchSchema);
 
-  console.log("getDestinations: UserType:", req?.userAuth?.userType);
-  console.log("getDestinations: DB URI:", req?.tenant?.dbUri);
-
   if (req?.userAuth?.userType === "admin") {
     const destinations = await Destination.find().populate({
       path: "branch",
       model: "Branch",
     });
-    console.log("getDestinations: Found count:", destinations.length);
     res.json({
       success: true,
       message: "All destinations fetched successfully !",

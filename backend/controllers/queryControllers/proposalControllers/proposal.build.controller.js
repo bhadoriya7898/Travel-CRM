@@ -1,4 +1,4 @@
-import { Query } from "../../../models/Query/query.js";
+import { querySchema } from "../../../models/Query/query.js";
 import {
   addAccommodationCore,
   addActivityCore,
@@ -16,6 +16,8 @@ import asyncHandler from "express-async-handler";
 export const addAccommodationProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId } = req.params;
   const { data, day, insertionType } = req.body;
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(queryId);
   if (!query) {
@@ -59,6 +61,8 @@ export const editAccommodationProposal = asyncHandler(
     const { queryId, proposalId, accommodationId } = req.params;
     const { data, day } = req.body;
 
+    const Query = await req.getTenantModel("Query", querySchema);
+
     const query = await Query.findById(queryId);
     if (!query) {
       return next(new Error("Query not found"));
@@ -101,6 +105,8 @@ export const addActivityProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId } = req.params;
   const { data, day, insertionType } = req.body;
 
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(queryId);
   if (!query) {
     return next(new Error("Query not found"));
@@ -140,6 +146,8 @@ export const addActivityProposal = asyncHandler(async (req, res, next) => {
 export const editActivityProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId, activityId } = req.params;
   const { data, day } = req.body;
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(queryId);
   if (!query) {
@@ -182,6 +190,8 @@ export const addTransportProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId } = req.params;
   const { data, day, insertionType } = req.body;
 
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(queryId);
   if (!query) {
     return next(new Error("Query not found"));
@@ -221,6 +231,8 @@ export const addTransportProposal = asyncHandler(async (req, res, next) => {
 export const editTransportProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId, transportId } = req.params;
   const { data, day } = req.body;
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(queryId);
   if (!query) {
@@ -263,6 +275,8 @@ export const addInsuranceProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId } = req.params;
   const { data, day, insertionType } = req.body;
 
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(queryId);
   if (!query) {
     return next(new Error("Query not found"));
@@ -302,6 +316,8 @@ export const addInsuranceProposal = asyncHandler(async (req, res, next) => {
 export const editInsuranceProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId, insuranceId } = req.params;
   const { data, day } = req.body;
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(queryId);
   if (!query) {
@@ -344,6 +360,8 @@ export const addFlightProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId } = req.params;
   const { data, day, insertionType } = req.body;
 
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(queryId);
   if (!query) {
     return next(new Error("Query not found"));
@@ -383,6 +401,8 @@ export const addFlightProposal = asyncHandler(async (req, res, next) => {
 export const editFlightProposal = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId, flightId } = req.params;
   const { data, day } = req.body;
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(queryId);
   if (!query) {

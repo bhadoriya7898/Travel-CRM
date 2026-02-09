@@ -1,5 +1,5 @@
 import asyncHandler from "express-async-handler";
-import { Query } from "../../../models/Query/query.js";
+import { querySchema } from "../../../models/Query/query.js";
 import {
   updateAccommodationPriceCore,
   updateActivityPriceCore,
@@ -15,6 +15,8 @@ export const updateAccommodationProposalPrice = asyncHandler(
   async (req, res, next) => {
     const { queryId, proposalId, accommodationId } = req.params;
     const { data, day, markup } = req.body;
+
+    const Query = await req.getTenantModel("Query", querySchema);
 
     const query = await Query.findById(queryId);
     if (!query) {
@@ -60,6 +62,8 @@ export const updateActivityProposalPrice = asyncHandler(
     const { queryId, proposalId, activityId } = req.params;
     const { data, day, markup } = req.body;
 
+    const Query = await req.getTenantModel("Query", querySchema);
+
     const query = await Query.findById(queryId);
     if (!query) {
       return next(new Error("Query not found"));
@@ -98,6 +102,8 @@ export const updateTransportProposalPrice = asyncHandler(
     const { queryId, proposalId, transportId } = req.params;
     const { data, day, markup } = req.body;
 
+    const Query = await req.getTenantModel("Query", querySchema);
+
     const query = await Query.findById(queryId);
     if (!query) {
       return next(new Error("Query not found"));
@@ -135,6 +141,8 @@ export const updateInsuranceProposalPrice = asyncHandler(
   async (req, res, next) => {
     const { queryId, proposalId, insuranceId } = req.params;
     const { data, day, markup } = req.body;
+
+    const Query = await req.getTenantModel("Query", querySchema);
 
     const query = await Query.findById(queryId);
     if (!query) {
@@ -175,6 +183,8 @@ export const updateFlightProposalPrice = asyncHandler(
   async (req, res, next) => {
     const { queryId, proposalId, flightId } = req.params;
     const { data, day, markup } = req.body;
+
+    const Query = await req.getTenantModel("Query", querySchema);
 
     const query = await Query.findById(queryId);
     if (!query) {
@@ -258,6 +268,8 @@ export const updateTaxAndDiscountProposal = asyncHandler(
       }
     }
 
+    const Query = await req.getTenantModel("Query", querySchema);
+
     const query = await Query.findById(queryId);
     if (!query) {
       return res.status(404).json({
@@ -323,6 +335,8 @@ export const updateExtraMarkupProposal = asyncHandler(
     if (isNaN(extraMarkup)) {
       throw new Error("Extra markup is invalid!");
     }
+
+    const Query = await req.getTenantModel("Query", querySchema);
 
     const query = await Query.findById(queryId);
     if (!query) {

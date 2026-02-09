@@ -8,7 +8,8 @@ export const itineraryInitialValidator = z.object({
   branch: z.string(),
   notes: z.string().optional(),
   child: z.number().optional(),
-  destination: z.string(),
+  destination: z.string().optional(),
+  destinations: z.array(z.string()).optional(),
 });
 
 export const itineraryBuildValidator = z.object({

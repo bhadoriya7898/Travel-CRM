@@ -1,6 +1,6 @@
 import asyncHandler from "express-async-handler";
-import { PaymentLink } from "../../../models/PaymentLink/paymentLink.js";
-import { Query } from "../../../models/Query/query.js";
+import { paymentLinkSchema } from "../../../models/PaymentLink/paymentLink.js";
+import { querySchema } from "../../../models/Query/query.js";
 import { getImagePath } from "../../../utils/getImagePath.js";
 import { billingValidate } from "../../../validators/query.validate.js";
 import { recomputeQueryStatusOnPayments } from "../../../services/query/query/query.service.js";
@@ -11,6 +11,8 @@ export const updatePayment = asyncHandler(async (req, res) => {
   if (!_id || !billingId) {
     throw new Error("Query ID and Billing ID are required!");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(_id);
   if (!query) {
@@ -54,6 +56,10 @@ export const deletePayment = asyncHandler(async (req, res) => {
   if (!_id || !billingId) {
     throw new Error("Query id and billing id is required !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+  const PaymentLink = await req.getTenantModel("PaymentLink", paymentLinkSchema);
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query not found !");
@@ -93,6 +99,8 @@ export const createSchedulePayment = asyncHandler(async (req, res) => {
   if (!_id) {
     throw new Error("Query ID is required!");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(_id);
   if (!query) {

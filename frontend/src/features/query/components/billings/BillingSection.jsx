@@ -107,7 +107,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
     });
 
     const subtotal = items.reduce((sum, i) => sum + i.amount, 0);
-    const taxAmount = getTotal(priceDetails.totalTax) || 0;
+    const taxAmount = getTotal(priceDetails?.totalTax) || 0;
     const discountAmount = priceDetails?.totalDiscount || 0;
     const totalAmountInv = priceDetails?.finalPrice || subtotal;
 

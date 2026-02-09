@@ -1,6 +1,6 @@
 import asyncHandler from "express-async-handler";
 import { voucherValidate } from "../../../validators/query.validate.js";
-import { Query } from "../../../models/Query/query.js";
+import { querySchema } from "../../../models/Query/query.js";
 import { zodError } from "../../../utils/zodError.js";
 
 export const createVoucher = asyncHandler(async (req, res) => {
@@ -14,6 +14,9 @@ export const createVoucher = asyncHandler(async (req, res) => {
     throw new Error(zodError("Voucher validation failed !", err));
   }
   const voucherData = result.data;
+
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query not found !");
@@ -39,6 +42,9 @@ export const editVoucher = asyncHandler(async (req, res) => {
   if (!_id || !voucherId) {
     throw new Error("Query id and voucher id is required !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query not found !");
@@ -51,3 +57,4 @@ export const editVoucher = asyncHandler(async (req, res) => {
     .status(201)
     .json({ success: true, message: "Voucher edited successfully !", query });
 });
+

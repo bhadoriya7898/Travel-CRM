@@ -98,7 +98,10 @@ export const itinerarySchema = new Schema(
     },
     destination: {
       type: String,
-      required: true,
+    },
+    destinations: {
+      type: [String],
+      default: [],
     },
     notes: {
       type: String,

@@ -435,45 +435,54 @@ export const sendMailToClient = asyncHandler(async (req, res, next) => {
 
 export const getAllQueries = asyncHandler(async (req, res) => {
   console.log("getAllQueries hit. User:", req.userAuth?.email, "Type:", req.userAuth?.userType, "Role:", req.userAuth?.role);
+  
   const Query = await req.getTenantModel("Query", querySchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Role = await req.getTenantModel("Role", roleSchema);
+  const Followup = await req.getTenantModel("Followup", followupSchema);
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
+  const User = await req.getTenantModel("User", userSchema);
+  const Client = await req.getTenantModel("Client", clientSchema);
+  const Agent = await req.getTenantModel("Agent", agentSchema);
+  const Corporate = await req.getTenantModel("Corporate", corporateSchema);
 
   if (req.userAuth?.userType === "admin" || req.userAuth?.userType === "superAdmin") {
     console.log("Fetching all queries for admin/superAdmin");
     const queries = await Query.find()
       .populate({
         path: "branch",
-        model: "Branch",
+        model: Branch,
         populate: {
           path: "roles",
-          model: "Role",
+          model: Role,
         },
       })
       .populate({
         path: "followups",
-        model: "Followup",
+        model: Followup,
         populate: {
           path: "user",
-          model: "User",
+          model: User,
         },
       })
       .populate({
         path: "leadSource",
-        model: "LeadSource",
+        model: LeadSource,
       })
       .populate({
         path: "assignTo",
-        model: "User",
+        model: User,
         select: "_id firstName lastName role",
         populate: {
           path: "role",
-          model: "Role",
+          model: Role,
         },
       })
       .populate({
         path: "notes",
         populate: {
           path: "user",
-          model: "User",
+          model: User,
           select: "-password",
         },
       });
@@ -496,29 +505,29 @@ export const getAllQueries = asyncHandler(async (req, res) => {
     })
       .populate({
         path: "leadSource",
-        model: "LeadSource",
+        model: LeadSource,
       })
       .populate({
         path: "branch",
-        model: "Branch",
+        model: Branch,
       })
       .populate({
         path: "assignTo",
-        model: "Role",
+        model: Role,
       })
       .populate({
         path: "followups",
-        model: "Followup",
+        model: Followup,
         populate: {
           path: "user",
-          model: "User",
+          model: User,
         },
       })
       .populate({
         path: "notes",
         populate: {
           path: "user",
-          model: "User",
+          model: User,
           select: "-password",
         },
       });
@@ -551,50 +560,61 @@ export const getQueryById = asyncHandler(async (req, res) => {
   const { queryId } = req.params;
 
   const Query = await req.getTenantModel("Query", querySchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Role = await req.getTenantModel("Role", roleSchema);
+  const Followup = await req.getTenantModel("Followup", followupSchema);
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
+  const User = await req.getTenantModel("User", userSchema);
+  const Email = await req.getTenantModel("Email", emailSchema);
+  const PaymentLink = await req.getTenantModel("PaymentLink", paymentLinkSchema);
+  // Ensure potential dynamic ref models are registered on the connection
+  await req.getTenantModel("Client", clientSchema);
+  await req.getTenantModel("Agent", agentSchema);
+  await req.getTenantModel("Corporate", corporateSchema);
 
   const query = await Query.findById(queryId)
     .populate({
       path: "branch",
-      model: "Branch",
+      model: Branch,
       populate: {
         path: "roles",
-        model: "Role",
+        model: Role,
       },
     })
     .populate({
       path: "leadSource",
-      model: "LeadSource",
+      model: LeadSource,
     })
     .populate({
       path: "assignTo",
-      model: "Role",
+      model: Role,
     })
     .populate({
       path: "mails",
-      model: "Email",
+      model: Email,
     })
     .populate({
       path: "followups",
-      model: "Followup",
+      model: Followup,
     })
     .populate({
-      path: "clientModel",
-      model: "",
+      path: "client",
+      // model is dynamic based on refPath 'clientModel'
     })
     .populate({
       path: "assignTo",
-      model: "User",
+      model: User,
       select: "_id firstName lastName role",
       populate: {
         path: "role",
-        model: "Role",
+        model: Role,
       },
     })
     .populate({
       path: "notes",
       populate: {
         path: "user",
-        model: "User",
+        model: User,
         select: "-password",
       },
     })
@@ -602,7 +622,7 @@ export const getQueryById = asyncHandler(async (req, res) => {
       path: "billings",
       populate: {
         path: "paymentLink",
-        model: "PaymentLink",
+        model: PaymentLink,
       },
     });
   if (!query) {

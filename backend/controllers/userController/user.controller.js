@@ -7,11 +7,8 @@ import { Company } from "../../models/Company/company.js";
 // import { Branch } from "../../models/Branch/branch.js"; // Not needed statically?
 
 // Schemas for Tenant DB (Data)
-import { userSchema } from "../../models/User/user.js";
-import { roleSchema } from "../../models/Role/role.js";
-import { branchSchema } from "../../models/Branch/branch.js";
-import { assignmentCounterSchema } from "../../models/AssignmentCounter/assignmentCounter.js";
-import { querySchema } from "../../models/Query/query.js";
+// import { branchSchema } from "../../models/Branch/branch.js"; 
+// import { assignmentCounterSchema } from "../../models/AssignmentCounter/assignmentCounter.js";
 
 import bcrypt from "bcryptjs";
 import { generateToken } from "../../utils/generateToken.js";
@@ -64,43 +61,105 @@ const getRolesUnderCurrentUser = async (user) => {
 };
 
 export const getUsersByQuery = asyncHandler(async (req, res) => {
-  const { queryId } = req.params;
-  if (!queryId) throw new Error("Query id is required !");
+  try {
+    const { queryId } = req.params;
+    if (!queryId) throw new Error("Query id is required !");
 
-  const currentUser = await User.findById(req.userAuth._id)
-    .populate({ path: "role", model: "Role" })
-    .select("_id firstName lastName role");
 
-  if (!currentUser) throw new Error("Unauthorized");
+    if (!req.getTenantModel) {
+      throw new Error("req.getTenantModel is not defined");
+    }
 
-  const query = await Query.findById(queryId).populate({
-    path: "assignTo",
-    model: "User",
-    select: "_id firstName lastName role",
-    populate: {
-      path: "role",
-      model: "Role",
-    },
-  });
+    // Rely on connectionManager's pre-registration of schemas
+    const User = await req.getTenantModel("User");
+    const Query = await req.getTenantModel("Query");
+    const Role = await req.getTenantModel("Role");
 
-  const users = [currentUser, ...query.assignTo];
 
-  const userType = req.userAuth.userType;
+    // Verify userAuth exists (it should via middleware, but safe check)
+    if (!req.userAuth || !req.userAuth._id) {
+       throw new Error("req.userAuth or _id is missing");
+    }
 
-  if (userType === "admin") {
-    const manager = await User.findOne({
-      userType: "manager",
-      branch: query.branch,
-    })
-      .populate({ path: "role", model: "Role" })
-      .select("_id firstName lastName role");
-    users.push(manager);
+    const currentUser = await User.findById(req.userAuth._id)
+      .populate({ path: "role", model: Role })
+      .select("_id firstName lastName role branch"); // fetching branch too
+
+
+    // if (!currentUser) throw new Error("Unauthorized");
+
+    const query = await Query.findById(queryId).populate({
+      path: "assignTo",
+      model: User,
+      select: "_id firstName lastName role",
+      populate: {
+        path: "role",
+        model: Role,
+      },
+    });
+
+    
+    if (!query) throw new Error("Query not found !");
+
+    let users = [];
+    if (currentUser) users.push(currentUser);
+
+    if (query.assignTo && Array.isArray(query.assignTo)) {
+      users = [...users, ...query.assignTo];
+    }
+    
+    // FETCH ALL USERS IN THE SAME BRANCH
+    // The user wants to see all potential assignees, not just current ones.
+    const branchId = query.branch; 
+    if (branchId) {
+        const branchUsers = await User.find({ branch: branchId })
+            .populate({ path: "role", model: Role })
+            .select("_id firstName lastName role");
+        
+        users = [...users, ...branchUsers];
+    }
+
+
+
+    // Filter out nulls and items without _id
+    users = users.filter(u => u && u._id);
+
+    // Remove duplicates based on _id
+    const uniqueUsers = Array.from(new Map(users.map(u => [u._id.toString(), u])).values());
+
+    // Manager logic (already covered by branchUsers? If Manager is in same branch, yes. If manager is cross-branch admin, maybe not?)
+    // Conserve admin-manager logic just in case:
+    const userType = req.userAuth.userType;
+
+    if (userType === "admin") {
+      const manager = await User.findOne({
+        userType: "manager",
+        branch: query.branch,
+      })
+        .populate({ path: "role", model: Role })
+        .select("_id firstName lastName role");
+      
+      if (manager) {
+         if (!uniqueUsers.find(u => u._id.toString() === manager._id.toString())) {
+           uniqueUsers.push(manager);
+         }
+      }
+    }
+    
+
+    res.status(200).json({
+      success: true,
+      message: "Users related this query fetched",
+      users: uniqueUsers,
+    });
+  } catch (error) {
+    console.error("getUsersByQuery Error:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+      stack: error.stack
+    });
   }
-  res.status(200).json({
-    success: true,
-    message: "Users related this query fetched",
-    users,
-  });
 });
 
 export const userLogin = asyncHandler(async (req, res) => {
@@ -210,11 +269,11 @@ export const userRegister = asyncHandler(async (req, res) => {
   
   // NOTE: We should also check Tenant? Assuming email uniqueness across master is sufficient.
 
-  const Role = await req.getTenantModel("Role", roleSchema);
-  const Branch = await req.getTenantModel("Branch", branchSchema);
-  // const AssignmentCounter = await req.getTenantModel("AssignmentCounter", assignmentCounterSchema); // Use DI or lookup
+  const Role = await req.getTenantModel("Role");
+  const Branch = await req.getTenantModel("Branch");
+  // const AssignmentCounter = await req.getTenantModel("AssignmentCounter"); // Use DI or lookup
   // Current AssignmentCounter import is static (removed/commented). Need dynamic.
-  const AssignmentCounter = await req.getTenantModel("AssignmentCounter", assignmentCounterSchema);
+  const AssignmentCounter = await req.getTenantModel("AssignmentCounter");
 
   const role = await Role.findById(roleId);
   if (!role) {
@@ -226,7 +285,7 @@ export const userRegister = asyncHandler(async (req, res) => {
     throw new Error("Branch not found!");
   }
 
-  const TenantUser = await req.getTenantModel("User", userSchema);
+  const TenantUser = await req.getTenantModel("User");
 
   if (rolePriority) {
     const existingUserWithPriority = await TenantUser.findOne({
@@ -335,7 +394,7 @@ export const userRegister = asyncHandler(async (req, res) => {
 });
 
 export const getUsers = asyncHandler(async (req, res) => {
-  const TenantUser = await req.getTenantModel("User", userSchema);
+  const TenantUser = await req.getTenantModel("User");
   // Need to populate from Tenant DB
   // Since we are connected to Tenant DB, populate works normally with Tenant Models (Role, Branch)
 
@@ -390,8 +449,8 @@ export const userUpdate = asyncHandler(async (req, res) => {
     throw new Error("rolePriority must be a positive integer.");
   }
   
-  const TenantUser = await req.getTenantModel("User", userSchema);
-  const Role = await req.getTenantModel("Role", roleSchema);
+  const TenantUser = await req.getTenantModel("User");
+  const Role = await req.getTenantModel("Role");
 
   // Update Tenant User (Data)
   const updatedUser = await TenantUser.findOneAndUpdate(

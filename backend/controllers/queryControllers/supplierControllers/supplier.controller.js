@@ -1,14 +1,17 @@
-import { Supplier } from "../../../models/AdminSettings/supplier.js";
-import { Email } from "../../../models/Email/email.js";
-import { Query } from "../../../models/Query/query.js";
-import { SupplierPayment } from "../../../models/SupplierPayments/supplierPayments.js";
+import { supplierSchema } from "../../../models/AdminSettings/supplier.js";
+import { emailSchema } from "../../../models/Email/email.js";
+import { querySchema } from "../../../models/Query/query.js";
+import { supplierPaymentsSchema } from "../../../models/SupplierPayments/supplierPayments.js";
 import { getImagePath } from "../../../utils/getImagePath.js";
 import { emailHtml, sendEmail } from "../../../utils/sendEmail.js";
 import { buildServiceKeys } from "../../../utils/utils.js";
 import asyncHandler from "express-async-handler";
 import { emailValidator } from "../../../validators/email.validate.js";
 
-export const addPostSalesSuppliers = asyncHandler(async (queryId) => {
+// Remove asyncHandler as it is used as a helper function, passing req to it
+export const addPostSalesSuppliers = async (queryId, req) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(queryId).lean();
   const confirmedProposal = query.proposals.find((prop) => prop.confirmed);
   if (!confirmedProposal) {
@@ -51,7 +54,7 @@ export const addPostSalesSuppliers = asyncHandler(async (queryId) => {
     { runValidators: true, new: true }
   );
   return updatedQuery.postSalesSupplier;
-});
+};
 
 export const updateSupplierPayment = asyncHandler(async (req, res) => {
   const {
@@ -78,6 +81,10 @@ export const updateSupplierPayment = asyncHandler(async (req, res) => {
   if (!(service in buildServiceKeys)) {
     throw new Error("Invalid service !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+  const SupplierPayment = await req.getTenantModel("SupplierPayment", supplierPaymentsSchema);
+
   const query = await Query.findById(queryId);
   if (!query) {
     throw new Error("Query not found !");
@@ -132,6 +139,11 @@ export const sendMailToSupplier = asyncHandler(async (req, res) => {
   if (!_id || (supplierIds && supplierIds.length === 0)) {
     throw new Error("Query id and suppiler ids is required !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+  const Email = await req.getTenantModel("Email", emailSchema);
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query not found !");
@@ -170,7 +182,7 @@ export const sendMailToSupplier = asyncHandler(async (req, res) => {
     from,
     to: supplierEmails[0],
     subject,
-    cc: cC,
+    cC: cC,
     html: html,
   };
   //! Send Email :
@@ -183,3 +195,4 @@ export const sendMailToSupplier = asyncHandler(async (req, res) => {
   await query.save();
   res.status(201).json({ success: true, message: "Email sent successfully !" });
 });
+

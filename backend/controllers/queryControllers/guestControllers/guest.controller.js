@@ -1,4 +1,4 @@
-import { Query } from "../../../models/Query/query.js";
+import { querySchema } from "../../../models/Query/query.js";
 import asyncHandler from "express-async-handler";
 import { getImagePath } from "../../../utils/getImagePath.js";
 
@@ -11,6 +11,9 @@ export const addGuestDetails = asyncHandler(async (req, res) => {
   if (!firstName || !lastName || !gender || !dateOfBirth) {
     throw new Error("All fields are required !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query not found !");
@@ -34,6 +37,9 @@ export const editGuestDetails = asyncHandler(async (req, res) => {
   if (!_id || !guestId) {
     throw new Error("guest id & query id is not required !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query is not found !");
@@ -61,6 +67,8 @@ export const updateGuestDocuments = asyncHandler(async (req, res) => {
   Object.entries(req.files).forEach(([key, value]) => {
     documents[key] = getImagePath(value[0].filename);
   });
+
+  const Query = await req.getTenantModel("Query", querySchema);
 
   const query = await Query.findById(_id);
   query.guestDetails = query.guestDetails.map((guest) => {

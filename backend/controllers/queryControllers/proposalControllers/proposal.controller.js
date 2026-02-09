@@ -1,5 +1,6 @@
-import { Itinerary } from "../../../models/Itinerary/itinerary.js";
-import { Query } from "../../../models/Query/query.js";
+import { itinerarySchema } from "../../../models/Itinerary/itinerary.js";
+import { querySchema } from "../../../models/Query/query.js";
+import { userSchema } from "../../../models/User/user.js";
 import asyncHandler from "express-async-handler";
 import { addPostSalesSuppliers } from "../supplierControllers/supplier.controller.js";
 
@@ -8,6 +9,10 @@ export const insertProposalIntoQuery = asyncHandler(async (req, res) => {
   if (!_id || !itineraryId) {
     throw new Error("Both ids are required !");
   }
+
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const itinerary = await Itinerary.findById(itineraryId);
   if (!itinerary) {
     throw new Error("Itinerary not found !");
@@ -37,6 +42,9 @@ export const confirmItinerary = asyncHandler(async (req, res) => {
   if (!_id || !proposalId) {
     throw new Error("Query id and proposal id is required !");
   }
+
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const query = await Query.findById(_id);
   if (!query) {
     throw new Error("Query not found !");
@@ -62,7 +70,9 @@ export const confirmItinerary = asyncHandler(async (req, res) => {
   await query.save();
 
   //! Add Supplier details in post sale supplier
-  const postSalesSupplier = await addPostSalesSuppliers(query._id);
+  // Note: addPostSalesSuppliers might need refactoring too if it accesses DB directly
+  // For now, passing req to it if possible or checking its implementation
+  const postSalesSupplier = await addPostSalesSuppliers(query._id, req); 
   res.status(201).json({
     success: true,
     message: "Itinerary confirmed successfully !",
@@ -76,10 +86,13 @@ export const getProposal = asyncHandler(async (req, res) => {
   if (!queryId || !proposalId)
     throw new Error("Missing required fields. (queryId, proposalId)");
 
+  const Query = await req.getTenantModel("Query", querySchema);
+  const User = await req.getTenantModel("User", userSchema);
+
   const queryDoc = await Query.findById(queryId)
     .populate({
       path: "user",
-      model: "User",
+      model: User,
       select: "firstName lastName email mobile",
     })
     .lean();
