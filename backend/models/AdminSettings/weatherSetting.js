@@ -35,3 +35,5 @@ export const WeatherSetting = mongoose.model(
   "WeatherSetting",
   weatherSettingSchema
 );
+
+

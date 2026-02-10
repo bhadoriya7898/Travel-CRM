@@ -1,16 +1,17 @@
 import asyncHandler from "express-async-handler";
-import { Activity } from "../../models/AdminSettings/activity.js";
+import { Activity, activitySchema } from "../../models/AdminSettings/activity.js";
 import { deleteOldImage, getImagePath } from "../../utils/getImagePath.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureActivityData,
 } from "../../utils/parseExcelToJson.js";
 import { activityPriceValidator } from "../../validators/adminSettingsValidators/activity.validate.js";
-import { Supplier } from "../../models/AdminSettings/supplier.js";
+import { Supplier, supplierSchema } from "../../models/AdminSettings/supplier.js";
 import { isDateRangeWithin } from "../../utils/utils.js";
 
 export const addActivity = asyncHandler(async (req, res) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
   if (!req.file) {
     throw new Error("Image is required !");
   }
@@ -35,6 +36,7 @@ export const addActivity = asyncHandler(async (req, res) => {
 });
 
 export const updateActivityPrice = asyncHandler(async (req, res, next) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
   const { activityId } = req.params;
   const { _id } = req.body;
   if (_id) {
@@ -83,6 +85,7 @@ export const updateActivityPrice = asyncHandler(async (req, res, next) => {
 });
 
 export const editActivity = asyncHandler(async (req, res) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
   const { _id } = req.body;
 
   const activityExist = await Activity.findById(_id);
@@ -120,6 +123,9 @@ export const editActivity = asyncHandler(async (req, res) => {
 });
 
 export const getActivities = asyncHandler(async (req, res) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const activities = await Activity.find().populate({
       path: "branch",
@@ -142,6 +148,9 @@ export const getActivities = asyncHandler(async (req, res) => {
 });
 
 export const getActivitiesByBranch = asyncHandler(async (req, res) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -158,6 +167,8 @@ export const getActivitiesByBranch = asyncHandler(async (req, res) => {
 });
 
 export const getActivitiesByBranchAndDate = asyncHandler(async (req, res) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
+
   const { branch, date } = req.query;
   if (!branch || !date) throw new Error("Branch and date is required !");
 
@@ -184,6 +195,10 @@ export const getActivitiesByBranchAndDate = asyncHandler(async (req, res) => {
 });
 
 export const addActivitiesByExcel = asyncHandler(async (req, res) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -226,6 +241,8 @@ export const addActivitiesByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteActivity = asyncHandler(async (req, res) => {
+  const Activity = await req.getTenantModel("Activity", activitySchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

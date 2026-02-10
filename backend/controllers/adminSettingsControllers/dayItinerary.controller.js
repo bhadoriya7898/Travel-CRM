@@ -1,14 +1,21 @@
 import asyncHandler from "express-async-handler";
-import { DayItinerary } from "../../models/AdminSettings/dayItinerary.js";
+import {
+  DayItinerary,
+  dayItinerarySchema,
+} from "../../models/AdminSettings/dayItinerary.js";
 import { deleteOldImage, getImagePath } from "../../utils/getImagePath.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureDayItineraryData,
 } from "../../utils/parseExcelToJson.js";
-import { Supplier } from "../../models/AdminSettings/supplier.js";
+import { Supplier, supplierSchema } from "../../models/AdminSettings/supplier.js";
 
 export const addItinerary = asyncHandler(async (req, res) => {
+  const DayItinerary = await req.getTenantModel(
+    "DayItinerary",
+    dayItinerarySchema
+  );
   if (!req.file) {
     throw new Error("Image is required !");
   }
@@ -29,6 +36,11 @@ export const addItinerary = asyncHandler(async (req, res) => {
 });
 
 export const editItinerary = asyncHandler(async (req, res) => {
+  const DayItinerary = await req.getTenantModel(
+    "DayItinerary",
+    dayItinerarySchema
+  );
+
   const { _id } = req.body;
 
   const dayItineraryExist = await DayItinerary.findById(_id);
@@ -66,6 +78,12 @@ export const editItinerary = asyncHandler(async (req, res) => {
 });
 
 export const getItinerary = asyncHandler(async (req, res) => {
+  const DayItinerary = await req.getTenantModel(
+    "DayItinerary",
+    dayItinerarySchema
+  );
+  await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const itineraries = await DayItinerary.find().populate({
       path: "branch",
@@ -91,6 +109,12 @@ export const getItinerary = asyncHandler(async (req, res) => {
 });
 
 export const getItineraryByBranch = asyncHandler(async (req, res) => {
+  const DayItinerary = await req.getTenantModel(
+    "DayItinerary",
+    dayItinerarySchema
+  );
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -107,6 +131,13 @@ export const getItineraryByBranch = asyncHandler(async (req, res) => {
 });
 
 export const addItinerariesByExcel = asyncHandler(async (req, res) => {
+  const DayItinerary = await req.getTenantModel(
+    "DayItinerary",
+    dayItinerarySchema
+  );
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -149,6 +180,11 @@ export const addItinerariesByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteDayItinerary = asyncHandler(async (req, res) => {
+  const DayItinerary = await req.getTenantModel(
+    "DayItinerary",
+    dayItinerarySchema
+  );
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

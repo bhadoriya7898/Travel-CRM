@@ -33,3 +33,5 @@ const roomTypeSchema = new Schema(
 );
 
 export const RoomType = mongoose.model("RoomType", roomTypeSchema);
+
+export { roomTypeSchema };

@@ -1,10 +1,15 @@
 import asyncHandler from "express-async-handler";
-import { PackageTheme } from "../../models/AdminSettings/packageTheme.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { PackageTheme, packageThemeSchema } from "../../models/AdminSettings/packageTheme.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import { parseExcelToJson } from "../../utils/parseExcelToJson.js";
 import { getImagePath } from "../../utils/getImagePath.js";
 
 export const addPackageTheme = asyncHandler(async (req, res) => {
+  const PackageTheme = await req.getTenantModel(
+    "PackageTheme",
+    packageThemeSchema
+  );
+
   const { name, branch, status } = req.body;
 
   if (!name || !branch) {
@@ -29,6 +34,11 @@ export const addPackageTheme = asyncHandler(async (req, res) => {
 });
 
 export const editPackageTheme = asyncHandler(async (req, res) => {
+  const PackageTheme = await req.getTenantModel(
+    "PackageTheme",
+    packageThemeSchema
+  );
+
   const { name, _id, status } = req.body;
 
   const updatedPackageTheme = await PackageTheme.findByIdAndUpdate(
@@ -48,6 +58,12 @@ export const editPackageTheme = asyncHandler(async (req, res) => {
 });
 
 export const getPackageTheme = asyncHandler(async (req, res) => {
+  const PackageTheme = await req.getTenantModel(
+    "PackageTheme",
+    packageThemeSchema
+  );
+  await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const pckThemes = await PackageTheme.find().populate({
       path: "branch",
@@ -73,6 +89,12 @@ export const getPackageTheme = asyncHandler(async (req, res) => {
 });
 
 export const getPackageThemeByBranch = asyncHandler(async (req, res) => {
+  const PackageTheme = await req.getTenantModel(
+    "PackageTheme",
+    packageThemeSchema
+  );
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -89,6 +111,12 @@ export const getPackageThemeByBranch = asyncHandler(async (req, res) => {
 });
 
 export const addPackageThemesByExcel = asyncHandler(async (req, res) => {
+  const PackageTheme = await req.getTenantModel(
+    "PackageTheme",
+    packageThemeSchema
+  );
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -123,6 +151,11 @@ export const addPackageThemesByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deletePackageTheme = asyncHandler(async (req, res) => {
+  const PackageTheme = await req.getTenantModel(
+    "PackageTheme",
+    packageThemeSchema
+  );
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

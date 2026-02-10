@@ -1,12 +1,14 @@
 import asyncHandler from "express-async-handler";
-import { MealPlan } from "../../models/AdminSettings/mealPlan.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { MealPlan, mealPlanSchema } from "../../models/AdminSettings/mealPlan.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureMealPlansData,
 } from "../../utils/parseExcelToJson.js";
 
 export const addMealPlan = asyncHandler(async (req, res) => {
+  const MealPlan = await req.getTenantModel("MealPlan", mealPlanSchema);
+
   const { name, branch, status } = req.body;
 
   if (!name || !branch) {
@@ -28,6 +30,8 @@ export const addMealPlan = asyncHandler(async (req, res) => {
 });
 
 export const editMealPlan = asyncHandler(async (req, res) => {
+  const MealPlan = await req.getTenantModel("MealPlan", mealPlanSchema);
+
   const { name, _id, status } = req.body;
 
   const updatedMealPlan = await MealPlan.findByIdAndUpdate(
@@ -47,6 +51,9 @@ export const editMealPlan = asyncHandler(async (req, res) => {
 });
 
 export const getMealPlans = asyncHandler(async (req, res) => {
+  const MealPlan = await req.getTenantModel("MealPlan", mealPlanSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const mealPlans = await MealPlan.find().populate({
       path: "branch",
@@ -72,6 +79,9 @@ export const getMealPlans = asyncHandler(async (req, res) => {
 });
 
 export const getMealPlansByBranch = asyncHandler(async (req, res) => {
+  const MealPlan = await req.getTenantModel("MealPlan", mealPlanSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -88,6 +98,9 @@ export const getMealPlansByBranch = asyncHandler(async (req, res) => {
 });
 
 export const addMealPlansByExcel = asyncHandler(async (req, res) => {
+  const MealPlan = await req.getTenantModel("MealPlan", mealPlanSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -122,6 +135,8 @@ export const addMealPlansByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteMealPlan = asyncHandler(async (req, res) => {
+  const MealPlan = await req.getTenantModel("MealPlan", mealPlanSchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

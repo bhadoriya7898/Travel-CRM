@@ -38,3 +38,5 @@ const taxSchema = new Schema(
 );
 
 export const Tax = mongoose.model("Tax", taxSchema);
+
+export { taxSchema };

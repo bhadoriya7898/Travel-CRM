@@ -1,55 +1,18 @@
 import asyncHandler from "express-async-handler";
-import { User } from "../../models/User/user.js";
-import { SalesTarget } from "../../models/SalesTarget/salesTarget.js";
+import { User, userSchema } from "../../models/User/user.js";
+import {
+  SalesTarget,
+  salesTargetSchema,
+} from "../../models/SalesTarget/salesTarget.js";
 import { MONTHS } from "../../utils/utils.js";
 
-// export const setTarget = asyncHandler(async (req, res) => {
-//   const { year, month, targetAmount, user: userId, incentive } = req.body;
-//   if (
-//     !year ||
-//     !month ||
-//     !targetAmount ||
-//     isNaN(targetAmount) ||
-//     !userId ||
-//     !incentive
-//   ) {
-//     throw new Error("Missing required fields !");
-//   }
-//   if (!MONTHS.includes(month)) {
-//     throw new Error(`Invalid month ${month}`);
-//   }
-//   const user = await User.findById(userId);
-//   if (!user) {
-//     throw new Error("User not found to set target for !");
-//   }
-//   let salesTarget = await SalesTarget.findOne({ year, user: user._id });
-//   if (!salesTarget) {
-//     salesTarget = await SalesTarget.create({
-//       year,
-//       user: user._id,
-//       record: [{ month, targetAmount, incentive }],
-//     });
-//   } else {
-//     const recordFound = salesTarget.record.find((rec) => rec.month === month);
-//     if (recordFound) {
-//       salesTarget.record = salesTarget.record.map((rec) =>
-//         rec.month === month
-//           ? { ...rec, targetAmount, incentive: incentive || rec.incentive }
-//           : rec
-//       );
-//     } else {
-//       salesTarget.record.push({ month, targetAmount, incentive });
-//     }
-//   }
-//   await salesTarget.save();
-//   res.status(201).json({
-//     success: true,
-//     message: "Target saved successfully !",
-//     salesTarget,
-//   });
-// });
-
 export const setTarget = asyncHandler(async (req, res) => {
+  const SalesTarget = await req.getTenantModel(
+    "SalesTarget",
+    salesTargetSchema
+  );
+  const User = await req.getTenantModel("User", userSchema);
+
   const { year, user: userId } = req.body;
 
   if (!year || !userId) {
@@ -95,6 +58,12 @@ export const setTarget = asyncHandler(async (req, res) => {
 });
 
 export const getTarget = asyncHandler(async (req, res) => {
+  const SalesTarget = await req.getTenantModel(
+    "SalesTarget",
+    salesTargetSchema
+  );
+  const User = await req.getTenantModel("User", userSchema);
+
   const { year, user } = req.query;
   if (!year || !user) throw new Error("Year and user is required !");
   const userFound = await User.findById(user);

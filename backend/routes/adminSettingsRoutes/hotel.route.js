@@ -1,6 +1,7 @@
 import express from "express";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
 import { checkUserType } from "../../middlewares/checkUserType.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 import {
   addHotel,
   addHotelsByExcel,
@@ -18,18 +19,19 @@ import { isAdmin } from "../../middlewares/isAdmin.js";
 export const hotelRouter = express.Router();
 
 //! Get Hotels (private)
-hotelRouter.get("/get", isLoggedIn, checkUserType, getHotels);
+hotelRouter.get("/get", isLoggedIn, tenantResolver, checkUserType, getHotels);
 
 //! Get Hotels By branch (private)
-hotelRouter.get("/get/:branch", isLoggedIn, getHotelsByBranch);
+hotelRouter.get("/get/:branch", isLoggedIn, tenantResolver, getHotelsByBranch);
 
 //! Get Hotels By branch & Date (private)
-hotelRouter.get("/get/branch/date", isLoggedIn, getHotelsByBranchAndDate);
+hotelRouter.get("/get/branch/date", isLoggedIn, tenantResolver, getHotelsByBranchAndDate);
 
 //! Add Hotels By Excel(private)
 hotelRouter.post(
   "/create/excel/:branchId/:supplierId",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   uploadExcel.single("excel"),
   addHotelsByExcel
@@ -39,6 +41,7 @@ hotelRouter.post(
 hotelRouter.post(
   "/create",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   upload.single("image"),
   addHotel
@@ -48,6 +51,7 @@ hotelRouter.post(
 hotelRouter.put(
   "/update",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   upload.single("image"),
   editHotel
@@ -57,9 +61,10 @@ hotelRouter.put(
 hotelRouter.put(
   "/update/:hotelId",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   updateHotelPrice
 );
 
 //! Delete Prices (private)
-hotelRouter.delete("/delete", isLoggedIn, isAdmin, deleteHotel);
+hotelRouter.delete("/delete", isLoggedIn, tenantResolver, isAdmin, deleteHotel);

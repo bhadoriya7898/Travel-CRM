@@ -50,3 +50,5 @@ const dayItinerarySchema = new Schema(
 );
 
 export const DayItinerary = mongoose.model("DayItinerary", dayItinerarySchema);
+
+export { dayItinerarySchema };

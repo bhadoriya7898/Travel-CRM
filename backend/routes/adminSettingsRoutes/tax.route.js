@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
 import { checkUserType } from "../../middlewares/checkUserType.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 import {
   addTax,
   editTax,
@@ -10,10 +11,10 @@ import {
 
 export const taxRouter = Router();
 
-taxRouter.post("/create", isLoggedIn, checkUserType, addTax);
+taxRouter.post("/create", isLoggedIn, tenantResolver, checkUserType, addTax);
 
-taxRouter.put("/update/:taxId", isLoggedIn, checkUserType, editTax);
+taxRouter.put("/update/:taxId", isLoggedIn, tenantResolver, checkUserType, editTax);
 
-taxRouter.get("/get/:branchId", isLoggedIn, getTaxesByBranch);
+taxRouter.get("/get/:branchId", isLoggedIn, tenantResolver, getTaxesByBranch);
 
-taxRouter.get("/get", isLoggedIn, getTaxes);
+taxRouter.get("/get", isLoggedIn, tenantResolver, getTaxes);

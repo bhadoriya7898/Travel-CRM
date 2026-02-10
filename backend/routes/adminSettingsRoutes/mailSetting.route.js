@@ -6,14 +6,15 @@ import {
   getMailSetting,
 } from "../../controllers/adminSettingsControllers/mailSetting.controller.js";
 import { isAdmin } from "../../middlewares/isAdmin.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 
 export const mailSettingRouter = express.Router();
 
 //! Get Mail Setting (private)
-mailSettingRouter.get("/get", isLoggedIn, getMailSetting);
+mailSettingRouter.get("/get", isLoggedIn, tenantResolver, getMailSetting);
 
 //! Edit Mail Setting (private)
-mailSettingRouter.put("/update", isLoggedIn, editMailSetting);
+mailSettingRouter.put("/update", isLoggedIn, tenantResolver, editMailSetting);
 
 //! Delete Mail Setting (private)
-mailSettingRouter.delete("/delete", isLoggedIn, isAdmin, deleteMailSetting);
+mailSettingRouter.delete("/delete", isLoggedIn, tenantResolver, isAdmin, deleteMailSetting);

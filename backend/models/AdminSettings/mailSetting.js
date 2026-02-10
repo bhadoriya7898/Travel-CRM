@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const mailSetting = new Schema(
+const mailSettingSchema = new Schema(
   {
     name: {
       type: String,
@@ -42,4 +42,6 @@ const mailSetting = new Schema(
   }
 );
 
-export const MailSetting = mongoose.model("MailSetting", mailSetting);
+export const MailSetting = mongoose.model("MailSetting", mailSettingSchema);
+
+export { mailSettingSchema };

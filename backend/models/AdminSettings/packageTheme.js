@@ -37,3 +37,5 @@ const packageThemeSchema = new Schema(
 );
 
 export const PackageTheme = mongoose.model("PackageTheme", packageThemeSchema);
+
+export { packageThemeSchema };

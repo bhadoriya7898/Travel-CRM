@@ -22,6 +22,18 @@ import { defaultSettingsSchema as defaultSettingSchema } from "../models/Default
 import { inclusionExclusionSchema } from "../models/inclusionExclusion/inclusionExclusion.js";
 import { additionalFeaturesSchema } from "../models/AdminSettings/additionalFeatures.js";
 import { destinationSchema } from "../models/AdminSettings/destination.js";
+import { activitySchema } from "../models/AdminSettings/activity.js";
+import { currencySchema } from "../models/AdminSettings/currency.js";
+import { dayItinerarySchema } from "../models/AdminSettings/dayItinerary.js";
+import { emailTemplateSchema } from "../models/AdminSettings/emailTemplate.model.js";
+import { hotelSchema } from "../models/AdminSettings/hotel.js";
+import { mailSettingSchema } from "../models/AdminSettings/mailSetting.js";
+import { mealPlanSchema } from "../models/AdminSettings/mealPlan.js";
+import { packageThemeSchema } from "../models/AdminSettings/packageTheme.js";
+import { roomTypeSchema } from "../models/AdminSettings/roomType.js";
+import { supplierSchema } from "../models/AdminSettings/supplier.js";
+import { taxSchema } from "../models/AdminSettings/tax.js";
+import { transferSchema } from "../models/AdminSettings/transfer.js";
 
 const connections = {};
 
@@ -48,6 +60,18 @@ const schemas = {
   InclusionExclusion: inclusionExclusionSchema,
   AdditionalFeature: additionalFeaturesSchema,
   Destination: destinationSchema,
+  Activity: activitySchema,
+  Currency: currencySchema,
+  DayItinerary: dayItinerarySchema,
+  EmailTemplate: emailTemplateSchema,
+  Hotel: hotelSchema,
+  MailSetting: mailSettingSchema,
+  MealPlan: mealPlanSchema,
+  PackageTheme: packageThemeSchema,
+  RoomType: roomTypeSchema,
+  Supplier: supplierSchema,
+  Tax: taxSchema,
+  Transfer: transferSchema,
 };
 
 /**

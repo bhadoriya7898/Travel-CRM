@@ -79,3 +79,5 @@ const transferSchema = new Schema(
 );
 
 export const Transfer = mongoose.model("Transfer", transferSchema);
+
+export { transferSchema };

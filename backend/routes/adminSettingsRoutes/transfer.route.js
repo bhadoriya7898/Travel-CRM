@@ -1,6 +1,7 @@
 import express from "express";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
 import { checkUserType } from "../../middlewares/checkUserType.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 import {
   addTransfer,
   addTransfersByExcel,
@@ -18,18 +19,19 @@ import { isAdmin } from "../../middlewares/isAdmin.js";
 export const transferRouter = express.Router();
 
 //! Get Transfers (private)
-transferRouter.get("/get", isLoggedIn, checkUserType, getTransfers);
+transferRouter.get("/get", isLoggedIn, tenantResolver, checkUserType, getTransfers);
 
 //! Get Transfers By Branch (private)
-transferRouter.get("/get/:branch", isLoggedIn, getTransfersByBranch);
+transferRouter.get("/get/:branch", isLoggedIn, tenantResolver, getTransfersByBranch);
 
 //! Get Transfers By Branch (private)
-transferRouter.get("/get/branch/date", isLoggedIn, getTransfersByBranchAndDate);
+transferRouter.get("/get/branch/date", isLoggedIn, tenantResolver, getTransfersByBranchAndDate);
 
 //! Add Transfers (private)
 transferRouter.post(
   "/create",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   upload.single("image"),
   addTransfer
@@ -39,6 +41,7 @@ transferRouter.post(
 transferRouter.post(
   "/create/excel/:branchId/:supplierId",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   uploadExcel.single("excel"),
   addTransfersByExcel
@@ -48,6 +51,7 @@ transferRouter.post(
 transferRouter.put(
   "/update",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   upload.single("image"),
   editTransfer
@@ -57,9 +61,10 @@ transferRouter.put(
 transferRouter.put(
   "/update/:transferId",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   updateTransferPrice
 );
 
 //! Delete Transfers (private)
-transferRouter.delete("/delete", isLoggedIn, isAdmin, deleteTransfer);
+transferRouter.delete("/delete", isLoggedIn, tenantResolver, isAdmin, deleteTransfer);

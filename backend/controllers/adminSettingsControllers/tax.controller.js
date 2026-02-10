@@ -1,7 +1,9 @@
 import asyncHandler from "express-async-handler";
-import { Tax } from "../../models/AdminSettings/tax.js";
+import { Tax, taxSchema } from "../../models/AdminSettings/tax.js";
 
 export const addTax = asyncHandler(async (req, res) => {
+  const Tax = await req.getTenantModel("Tax", taxSchema);
+
   const { branch, name, percentage, status } = req.body;
   if (!branch || !name || isNaN(percentage))
     throw new Error("Branch,name and percentage is invalid !");
@@ -20,6 +22,8 @@ export const addTax = asyncHandler(async (req, res) => {
 });
 
 export const getTaxesByBranch = asyncHandler(async (req, res) => {
+  const Tax = await req.getTenantModel("Tax", taxSchema);
+
   const { branchId } = req.params;
   if (!branchId) throw new Error("Branch id is required !");
   const taxes = await Tax.find({ branch: branchId });
@@ -27,11 +31,15 @@ export const getTaxesByBranch = asyncHandler(async (req, res) => {
 });
 
 export const getTaxes = asyncHandler(async (req, res) => {
+  const Tax = await req.getTenantModel("Tax", taxSchema);
+
   const taxes = await Tax.find({});
   res.json({ success: true, message: "Taxes fetched successfully !", taxes });
 });
 
 export const editTax = asyncHandler(async (req, res) => {
+  const Tax = await req.getTenantModel("Tax", taxSchema);
+
   const { name, percentage, status } = req.body;
   const { taxId } = req.params;
 

@@ -34,3 +34,5 @@ const mealPlanSchema = new Schema(
 );
 
 export const MealPlan = mongoose.model("MealPlan", mealPlanSchema);
+
+export { mealPlanSchema };

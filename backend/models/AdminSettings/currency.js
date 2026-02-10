@@ -28,3 +28,5 @@ const currencySchema = new Schema(
 );
 
 export const Currency = mongoose.model("Currency", currencySchema);
+
+export { currencySchema };

@@ -1,6 +1,7 @@
 import express from "express";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
 import { checkUserType } from "../../middlewares/checkUserType.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 import {
   addActivitiesByExcel,
   addActivity,
@@ -18,15 +19,16 @@ import { isAdmin } from "../../middlewares/isAdmin.js";
 export const activityRouter = express.Router();
 
 //! Get Activities (private)
-activityRouter.get("/get", isLoggedIn, checkUserType, getActivities);
+activityRouter.get("/get", isLoggedIn, tenantResolver, checkUserType, getActivities);
 
 //! Get Activities By Branch (private)
-activityRouter.get("/get/:branch", isLoggedIn, getActivitiesByBranch);
+activityRouter.get("/get/:branch", isLoggedIn, tenantResolver, getActivitiesByBranch);
 
 //! Get Activities By Branch & Date (private)
 activityRouter.get(
   "/get/branch/date",
   isLoggedIn,
+  tenantResolver,
   getActivitiesByBranchAndDate
 );
 
@@ -34,6 +36,7 @@ activityRouter.get(
 activityRouter.post(
   "/create",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   upload.single("image"),
   addActivity
@@ -43,6 +46,7 @@ activityRouter.post(
 activityRouter.post(
   "/create/excel/:branchId/:supplierId",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   uploadExcel.single("excel"),
   addActivitiesByExcel
@@ -52,6 +56,7 @@ activityRouter.post(
 activityRouter.put(
   "/update",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   upload.single("image"),
   editActivity
@@ -61,9 +66,10 @@ activityRouter.put(
 activityRouter.put(
   "/update/:activityId",
   isLoggedIn,
+  tenantResolver,
   checkUserType,
   updateActivityPrice
 );
 
 //! Delete Activities (private)
-activityRouter.delete("/delete", isLoggedIn, isAdmin, deleteActivity);
+activityRouter.delete("/delete", isLoggedIn, tenantResolver, isAdmin, deleteActivity);

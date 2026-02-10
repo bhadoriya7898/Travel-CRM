@@ -1,12 +1,14 @@
 import asyncHandler from "express-async-handler";
-import { RoomType } from "../../models/AdminSettings/roomType.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { RoomType, roomTypeSchema } from "../../models/AdminSettings/roomType.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureRoomTypesData,
 } from "../../utils/parseExcelToJson.js";
 
 export const addRoomType = asyncHandler(async (req, res) => {
+  const RoomType = await req.getTenantModel("RoomType", roomTypeSchema);
+
   const { name, branch, status } = req.body;
 
   if (!name || !branch) {
@@ -28,6 +30,8 @@ export const addRoomType = asyncHandler(async (req, res) => {
 });
 
 export const editRoomType = asyncHandler(async (req, res) => {
+  const RoomType = await req.getTenantModel("RoomType", roomTypeSchema);
+
   const { name, _id, status } = req.body;
 
   const updatedRoomType = await RoomType.findByIdAndUpdate(
@@ -47,6 +51,9 @@ export const editRoomType = asyncHandler(async (req, res) => {
 });
 
 export const getRoomTypes = asyncHandler(async (req, res) => {
+  const RoomType = await req.getTenantModel("RoomType", roomTypeSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const roomTypes = await RoomType.find().populate({
       path: "branch",
@@ -72,6 +79,9 @@ export const getRoomTypes = asyncHandler(async (req, res) => {
 });
 
 export const getRoomTypesByBranch = asyncHandler(async (req, res) => {
+  const RoomType = await req.getTenantModel("RoomType", roomTypeSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -88,6 +98,9 @@ export const getRoomTypesByBranch = asyncHandler(async (req, res) => {
 });
 
 export const addRoomTypesByExcel = asyncHandler(async (req, res) => {
+  const RoomType = await req.getTenantModel("RoomType", roomTypeSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -122,6 +135,8 @@ export const addRoomTypesByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteRoomType = asyncHandler(async (req, res) => {
+  const RoomType = await req.getTenantModel("RoomType", roomTypeSchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

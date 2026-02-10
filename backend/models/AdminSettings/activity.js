@@ -73,3 +73,5 @@ const activitySchema = new Schema(
 );
 
 export const Activity = mongoose.model("Activity", activitySchema);
+
+export { activitySchema };

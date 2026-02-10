@@ -1,12 +1,14 @@
 import asyncHandler from "express-async-handler";
-import { Supplier } from "../../models/AdminSettings/supplier.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { Supplier, supplierSchema } from "../../models/AdminSettings/supplier.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restrucutreSuppliersData,
 } from "../../utils/parseExcelToJson.js";
 
 export const addSupplier = asyncHandler(async (req, res) => {
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+
   const supplier = await Supplier.create({
     ...req.body,
     addBy: req.userAuth?.firstName,
@@ -20,6 +22,8 @@ export const addSupplier = asyncHandler(async (req, res) => {
 });
 
 export const editSupplier = asyncHandler(async (req, res) => {
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+
   const { _id } = req.body;
 
   const updatedSupplier = await Supplier.findByIdAndUpdate(
@@ -39,6 +43,9 @@ export const editSupplier = asyncHandler(async (req, res) => {
 });
 
 export const getSuppliers = asyncHandler(async (req, res) => {
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const suppliers = await Supplier.find().populate({
       path: "branch",
@@ -64,6 +71,9 @@ export const getSuppliers = asyncHandler(async (req, res) => {
 });
 
 export const addSuppliersByExcel = asyncHandler(async (req, res) => {
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -88,6 +98,8 @@ export const addSuppliersByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteSupplier = asyncHandler(async (req, res) => {
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }
@@ -98,6 +110,9 @@ export const deleteSupplier = asyncHandler(async (req, res) => {
 });
 
 export const getSuppliersByBranch = asyncHandler(async (req, res) => {
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");

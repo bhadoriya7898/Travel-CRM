@@ -1,7 +1,15 @@
 import asyncHandler from "express-async-handler";
-import { MailSetting } from "../../models/AdminSettings/mailSetting.js";
+import {
+  MailSetting,
+  mailSettingSchema,
+} from "../../models/AdminSettings/mailSetting.js";
 
 export const editMailSetting = asyncHandler(async (req, res) => {
+  const MailSetting = await req.getTenantModel(
+    "MailSetting",
+    mailSettingSchema
+  );
+
   const { user: userId } = req.body;
 
   if (userId.toString() !== req.userAuth?._id.toString()) {
@@ -34,6 +42,10 @@ export const editMailSetting = asyncHandler(async (req, res) => {
 });
 
 export const getMailSetting = asyncHandler(async (req, res) => {
+  const MailSetting = await req.getTenantModel(
+    "MailSetting",
+    mailSettingSchema
+  );
   const userId = req?.userAuth._id;
   const mailSetting = await MailSetting.findOne({ user: userId });
   if (!mailSetting) {
@@ -47,6 +59,10 @@ export const getMailSetting = asyncHandler(async (req, res) => {
 });
 
 export const deleteMailSetting = asyncHandler(async (req, res) => {
+  const MailSetting = await req.getTenantModel(
+    "MailSetting",
+    mailSettingSchema
+  );
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

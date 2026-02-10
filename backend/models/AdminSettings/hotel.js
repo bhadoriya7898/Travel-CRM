@@ -110,3 +110,5 @@ const hotelSchema = new Schema(
 );
 
 export const Hotel = mongoose.model("Hotel", hotelSchema);
+
+export { hotelSchema };

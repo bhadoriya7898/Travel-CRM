@@ -1,17 +1,20 @@
 import asyncHandler from "express-async-handler";
-import { Hotel } from "../../models/AdminSettings/hotel.js";
+import { Hotel, hotelSchema } from "../../models/AdminSettings/hotel.js";
 import { deleteOldImage, getImagePath } from "../../utils/getImagePath.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureMultipleHotels,
 } from "../../utils/parseExcelToJson.js";
 import { hotelPriceValidator } from "../../validators/adminSettingsValidators/hotel.validate.js";
 import { zodError } from "../../utils/zodError.js";
-import { Supplier } from "../../models/AdminSettings/supplier.js";
+import { Supplier, supplierSchema } from "../../models/AdminSettings/supplier.js";
 import { isDateRangeWithin } from "../../utils/utils.js";
+import { roomTypeSchema } from "../../models/AdminSettings/roomType.js";
+import { mealPlanSchema } from "../../models/AdminSettings/mealPlan.js";
 
 export const addHotel = asyncHandler(async (req, res) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
   if (!req.file) {
     throw new Error("Image is required !");
   }
@@ -35,6 +38,8 @@ export const addHotel = asyncHandler(async (req, res) => {
 });
 
 export const updateHotelPrice = asyncHandler(async (req, res, next) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
+
   const { hotelId } = req.params;
   const { _id } = req.body;
   if (_id) {
@@ -81,6 +86,7 @@ export const updateHotelPrice = asyncHandler(async (req, res, next) => {
 });
 
 export const editHotel = asyncHandler(async (req, res) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
   const { _id } = req.body;
 
   const hotelExist = await Hotel.findById(_id);
@@ -120,6 +126,11 @@ export const editHotel = asyncHandler(async (req, res) => {
 });
 
 export const getHotels = asyncHandler(async (req, res) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
+  await req.getTenantModel("Branch", branchSchema);
+  await req.getTenantModel("RoomType", roomTypeSchema);
+  await req.getTenantModel("MealPlan", mealPlanSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const hotels = await Hotel.find()
       .populate({
@@ -160,6 +171,9 @@ export const getHotels = asyncHandler(async (req, res) => {
 });
 
 export const getHotelsByBranch = asyncHandler(async (req, res) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -176,6 +190,10 @@ export const getHotelsByBranch = asyncHandler(async (req, res) => {
 });
 
 export const getHotelsByBranchAndDate = asyncHandler(async (req, res) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
+  await req.getTenantModel("RoomType", roomTypeSchema);
+  await req.getTenantModel("MealPlan", mealPlanSchema);
+
   const { branch, date } = req.query;
   if (!branch || !date)
     throw new Error("Branch, startDate and endDate is required !");
@@ -216,6 +234,10 @@ export const getHotelsByBranchAndDate = asyncHandler(async (req, res) => {
 });
 
 export const addHotelsByExcel = asyncHandler(async (req, res) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -254,6 +276,8 @@ export const addHotelsByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteHotel = asyncHandler(async (req, res) => {
+  const Hotel = await req.getTenantModel("Hotel", hotelSchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }

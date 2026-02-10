@@ -1,12 +1,15 @@
 import asyncHandler from "express-async-handler";
-import { Currency } from "../../models/AdminSettings/currency.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { Currency, currencySchema } from "../../models/AdminSettings/currency.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureCurrencyData,
 } from "../../utils/parseExcelToJson.js";
 
 export const getCurrencies = asyncHandler(async (req, res) => {
+  const Currency = await req.getTenantModel("Currency", currencySchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   if (req.userAuth?.userType === "admin") {
     const currencies = await Currency.find().populate({
       path: "branch",
@@ -29,6 +32,9 @@ export const getCurrencies = asyncHandler(async (req, res) => {
 });
 
 export const getCurrenciesByBranch = asyncHandler(async (req, res) => {
+  const Currency = await req.getTenantModel("Currency", currencySchema);
+  await req.getTenantModel("Branch", branchSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -45,6 +51,7 @@ export const getCurrenciesByBranch = asyncHandler(async (req, res) => {
 });
 
 export const addCurrency = asyncHandler(async (req, res) => {
+  const Currency = await req.getTenantModel("Currency", currencySchema);
   const currency = await Currency.create(req.body);
   res.json({
     success: true,
@@ -54,6 +61,7 @@ export const addCurrency = asyncHandler(async (req, res) => {
 });
 
 export const editCurrency = asyncHandler(async (req, res) => {
+  const Currency = await req.getTenantModel("Currency", currencySchema);
   const { _id } = req.body;
   const updatedCurrency = await Currency.findByIdAndUpdate(_id, req.body);
   res.json({
@@ -64,6 +72,9 @@ export const editCurrency = asyncHandler(async (req, res) => {
 });
 
 export const addCurrenciesByExcel = asyncHandler(async (req, res) => {
+  const Currency = await req.getTenantModel("Currency", currencySchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -94,6 +105,8 @@ export const addCurrenciesByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteCurrency = asyncHandler(async (req, res) => {
+  const Currency = await req.getTenantModel("Currency", currencySchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }
