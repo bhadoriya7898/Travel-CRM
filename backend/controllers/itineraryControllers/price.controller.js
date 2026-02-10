@@ -1,5 +1,5 @@
 import asyncHandler from "express-async-handler";
-import { Itinerary } from "../../models/Itinerary/itinerary.js";
+import { itinerarySchema } from "../../models/Itinerary/itinerary.js";
 import {
   updateAccommodationPriceCore,
   updateActivityPriceCore,
@@ -12,6 +12,8 @@ import {
 import { SERVICE_TYPES } from "../../utils/constants.js";
 
 export const updateAccommodationPrice = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, accommodationId } = req.params;
   if (!itineraryId || !accommodationId)
     throw new Error("itinerary id and accommodation id is required !");
@@ -40,6 +42,8 @@ export const updateAccommodationPrice = asyncHandler(async (req, res, next) => {
 });
 
 export const updateActivityPrice = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, activityId } = req.params;
   if (!itineraryId || !activityId)
     throw new Error("itinerary id and activity id is required !");
@@ -68,6 +72,8 @@ export const updateActivityPrice = asyncHandler(async (req, res, next) => {
 });
 
 export const updateTransportPrice = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, transportId } = req.params;
   if (!itineraryId || !transportId)
     throw new Error("itinerary id and transport id is required !");
@@ -96,6 +102,8 @@ export const updateTransportPrice = asyncHandler(async (req, res, next) => {
 });
 
 export const updateInsurancePrice = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, insuranceId } = req.params;
   if (!itineraryId || !insuranceId)
     throw new Error("itinerary id and insurance id is required !");
@@ -124,6 +132,8 @@ export const updateInsurancePrice = asyncHandler(async (req, res, next) => {
 });
 
 export const updateFlightPrice = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, flightId } = req.params;
   if (!itineraryId || !flightId)
     throw new Error("itinerary id and flight id is required !");
@@ -153,6 +163,8 @@ export const updateFlightPrice = asyncHandler(async (req, res, next) => {
 });
 
 export const updateTaxAndDiscount = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId } = req.params;
 
   if (!itineraryId) {
@@ -220,6 +232,8 @@ export const updateTaxAndDiscount = asyncHandler(async (req, res, next) => {
 });
 
 export const updateExtraMarkup = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId } = req.params;
 
   if (!itineraryId) {

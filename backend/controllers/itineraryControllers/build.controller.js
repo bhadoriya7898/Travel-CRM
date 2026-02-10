@@ -1,5 +1,6 @@
 import asyncHandler from "express-async-handler";
-import { Itinerary } from "../../models/Itinerary/itinerary.js";
+
+import { itinerarySchema } from "../../models/Itinerary/itinerary.js";
 import {
   addAccommodationCore,
   addActivityCore,
@@ -14,28 +15,37 @@ import {
 } from "../../services/itinerary/build/build.service.js";
 
 export const addAccommodation = asyncHandler(async (req, res, next) => {
-  const { itineraryId } = req.params;
-  const { data, day, insertionType } = req.body;
+  try {
+    const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
 
-  const itinerary = await Itinerary.findById(itineraryId);
-  if (!itinerary) throw new Error("Itinerary not found");
+    const { itineraryId } = req.params;
+    const { data, day, insertionType } = req.body;
 
-  const { itinerary: updatedItinerary, error } = await addAccommodationCore(
-    itinerary,
-    { ...data, insertionType },
-    day
-  );
-  if (error) return next(error);
+    const itinerary = await Itinerary.findById(itineraryId);
+    if (!itinerary) throw new Error("Itinerary not found");
 
-  await updatedItinerary.save();
+    const { itinerary: updatedItinerary, error } = await addAccommodationCore(
+      itinerary,
+      { ...data, insertionType },
+      day
+    );
+    if (error) return next(error);
 
-  res.status(201).json({
-    success: true,
-    message: "Accommodation added successfully!",
-    itinerary: updatedItinerary,
-  });
+    await updatedItinerary.save();
+
+    res.status(201).json({
+      success: true,
+      message: "Accommodation added successfully!",
+      itinerary: updatedItinerary,
+    });
+  } catch (error) {
+    next(error);
+  }
 });
+
 export const editAccommodation = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, accommodationId } = req.params;
   const { data, day } = req.body;
 
@@ -63,6 +73,8 @@ export const editAccommodation = asyncHandler(async (req, res, next) => {
 });
 
 export const addActivity = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId } = req.params;
   if (!itineraryId) throw new Error("Itinerary id is required !");
 
@@ -86,7 +98,10 @@ export const addActivity = asyncHandler(async (req, res, next) => {
     itinerary: updatedItinerary,
   });
 });
+
 export const editActivity = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, activityId } = req.params;
   const { data, day } = req.body;
 
@@ -118,6 +133,8 @@ export const editActivity = asyncHandler(async (req, res, next) => {
 });
 
 export const addTransport = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId } = req.params;
   if (!itineraryId) throw new Error("Itinerary not found !");
 
@@ -140,7 +157,10 @@ export const addTransport = asyncHandler(async (req, res, next) => {
     itinerary: updatedItinerary,
   });
 });
+
 export const editTransport = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, transportId } = req.params;
   const { data, day } = req.body;
 
@@ -169,6 +189,8 @@ export const editTransport = asyncHandler(async (req, res, next) => {
 });
 
 export const addInsurance = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId } = req.params;
   if (!itineraryId) throw new Error("Itinerary id is required !");
 
@@ -191,7 +213,10 @@ export const addInsurance = asyncHandler(async (req, res, next) => {
     itinerary: updatedItinerary,
   });
 });
+
 export const editInsurance = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, insuranceId } = req.params;
   const { data, day } = req.body;
 
@@ -219,6 +244,8 @@ export const editInsurance = asyncHandler(async (req, res, next) => {
 });
 
 export const addFlight = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId } = req.params;
   if (!itineraryId) throw new Error("Itinerary id is required !");
 
@@ -241,7 +268,10 @@ export const addFlight = asyncHandler(async (req, res, next) => {
     itinerary: updatedItinerary,
   });
 });
+
 export const editFlight = asyncHandler(async (req, res, next) => {
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+
   const { itineraryId, flightId } = req.params;
   const { data, day } = req.body;
 

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 import {
   addAccommodation,
   addActivity,
@@ -15,30 +16,63 @@ import {
 
 export const buildRouter = Router();
 
-buildRouter.post("/:itineraryId/accommodation", isLoggedIn, addAccommodation);
+buildRouter.post(
+  "/:itineraryId/accommodation",
+  isLoggedIn,
+  tenantResolver,
+  addAccommodation
+);
 
 buildRouter.put(
   "/:itineraryId/accommodation/:accommodationId",
   isLoggedIn,
+  tenantResolver,
   editAccommodation
 );
 
-buildRouter.post("/:itineraryId/activity", isLoggedIn, addActivity);
-buildRouter.put("/:itineraryId/activity/:activityId", isLoggedIn, editActivity);
+buildRouter.post(
+  "/:itineraryId/activity",
+  isLoggedIn,
+  tenantResolver,
+  addActivity
+);
+buildRouter.put(
+  "/:itineraryId/activity/:activityId",
+  isLoggedIn,
+  tenantResolver,
+  editActivity
+);
 
-buildRouter.post("/:itineraryId/transport", isLoggedIn, addTransport);
+buildRouter.post(
+  "/:itineraryId/transport",
+  isLoggedIn,
+  tenantResolver,
+  addTransport
+);
 buildRouter.put(
   "/:itineraryId/transport/:transportId",
   isLoggedIn,
+  tenantResolver,
   editTransport
 );
 
-buildRouter.post("/:itineraryId/insurance", isLoggedIn, addInsurance);
+buildRouter.post(
+  "/:itineraryId/insurance",
+  isLoggedIn,
+  tenantResolver,
+  addInsurance
+);
 buildRouter.put(
   "/:itineraryId/insurance/:insuranceId",
   isLoggedIn,
+  tenantResolver,
   editInsurance
 );
 
-buildRouter.post("/:itineraryId/flight", isLoggedIn, addFlight);
-buildRouter.put("/:itineraryId/flight/:flightId", isLoggedIn, editFlight);
+buildRouter.post("/:itineraryId/flight", isLoggedIn, tenantResolver, addFlight);
+buildRouter.put(
+  "/:itineraryId/flight/:flightId",
+  isLoggedIn,
+  tenantResolver,
+  editFlight
+);
