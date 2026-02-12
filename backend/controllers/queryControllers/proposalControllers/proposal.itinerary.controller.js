@@ -2,7 +2,7 @@ import ejs from "ejs";
 import asyncHandler from "express-async-handler";
 import path from "path";
 import puppeteer from "puppeteer";
-import { Query } from "../../../models/Query/query.js";
+import { Query, querySchema } from "../../../models/Query/query.js";
 import { formateDayWiseBuildItems } from "../../../services/itinerary/itinerary/itinerary.service.js";
 import { deleteOldImage, getImagePath } from "../../../utils/getImagePath.js";
 import { emailHtml, sendEmail } from "../../../utils/sendEmail.js";
@@ -293,6 +293,9 @@ export const getProposalItineraryPDF = asyncHandler(async (req, res) => {
   if (!queryId || !proposalId) {
     throw new Error("Query id and ProposalId is required !");
   }
+  
+  const Query = await req.getTenantModel("Query", querySchema);
+
   const { hidePrice } = req.body;
   const query = await Query.findById(queryId)
     .populate({
