@@ -14,7 +14,8 @@ export const createProposalItinerary = asyncHandler(async (req, res, next) => {
   const { state } = req.query;
   if (!state) return next(new Error("State required!"));
 
-  const queryDoc = await Query.findById(queryId);
+  const TenantQuery = await req.getTenantModel("Query", querySchema);
+  const queryDoc = await TenantQuery.findById(queryId);
   if (!queryDoc) return next(new Error("Query not found!"));
   const proposal = queryDoc.proposals.id(proposalId);
   if (!proposal) return next(new Error("Proposal not found!"));
@@ -51,7 +52,8 @@ export const createProposalItinerary = asyncHandler(async (req, res, next) => {
 export const updateProposalItinerary = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId } = req.params;
   const { state } = req.query;
-  const queryDoc = await Query.findById(queryId);
+  const TenantQuery = await req.getTenantModel("Query", querySchema);
+  const queryDoc = await TenantQuery.findById(queryId);
   if (!queryDoc) return next(new Error("Query not found!"));
   const proposal = queryDoc.proposals.id(proposalId);
   if (!proposal) return next(new Error("Proposal not found!"));
@@ -85,7 +87,8 @@ export const editProposalBuildImages = asyncHandler(async (req, res) => {
   if (!req.file) throw new Error("Image is required!");
   const imgUrl = getImagePath(req.file.filename);
 
-  const queryDoc = await Query.findById(queryId);
+  const TenantQuery = await req.getTenantModel("Query", querySchema);
+  const queryDoc = await TenantQuery.findById(queryId);
   if (!queryDoc) throw new Error("Query not found!");
 
   const proposal = queryDoc.proposals.id(proposalId);
@@ -115,7 +118,8 @@ export const editProposalItineraryCoverImage = asyncHandler(
     if (!req.file) throw new Error("Cover image is required!");
     const imgUrl = getImagePath(req.file.filename);
 
-    const queryDoc = await Query.findById(queryId);
+    const TenantQuery = await req.getTenantModel("Query", querySchema);
+  const queryDoc = await TenantQuery.findById(queryId);
     if (!queryDoc) throw new Error("Query not found!");
 
     const proposal = queryDoc.proposals.id(proposalId);
@@ -143,7 +147,8 @@ export const toggleProposalItineraryLinkSharing = asyncHandler(
   async (req, res) => {
     const { queryId, proposalId } = req.params;
 
-    const queryDoc = await Query.findById(queryId);
+    const TenantQuery = await req.getTenantModel("Query", querySchema);
+  const queryDoc = await TenantQuery.findById(queryId);
     if (!queryDoc) throw new Error("Query not found!");
 
     const proposal = queryDoc.proposals.id(proposalId);
@@ -257,7 +262,8 @@ export const shareProposalItineraryPrivately = asyncHandler(
         "Query and Proposal id and cc is required.(cc must be an array)"
       );
     }
-    const query = await Query.findById(_id);
+    const TenantQuery = await req.getTenantModel("Query", querySchema);
+    const query = await TenantQuery.findById(_id);
     if (!query) {
       throw new Error("Query not found !");
     }
@@ -281,7 +287,7 @@ export const shareProposalItineraryPrivately = asyncHandler(
       subject: "Your Trip Quotation is Ready!",
       html,
     };
-    sendEmail(emailTemplate, req.userAuth._id);
+    sendEmail(emailTemplate, req.userAuth._id, req);
     res
       .status(200)
       .json({ success: true, message: "Email send successfully !" });

@@ -226,7 +226,8 @@ export const generatePaymentReceiptBuffer = async ({
 export const sendReceiptByEmail = async (
   paymentLinkPayload,
   paymentLink,
-  queryDoc
+  queryDoc,
+  req
 ) => {
   try {
     const bufferPDF = await generatePaymentReceiptBuffer({
@@ -252,7 +253,7 @@ export const sendReceiptByEmail = async (
         },
       ],
     };
-    sendEmail(message, queryDoc.user);
+    sendEmail(message, queryDoc.user, req);
   } catch (error) {
     console.log("Error generating reciept :", error);
   }

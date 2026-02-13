@@ -105,11 +105,11 @@ const adminSettinngSubRoutes = [
     title: "Lead Source",
     path: "/setting/admin/lead-source",
   },
-  // {
-  //   icon: FaEnvelope,
-  //   title: "Mail Setting",
-  //   path: "/setting/admin/mail-setting",
-  // },
+  {
+    icon: FaEnvelope,
+    title: "Mail Setting",
+    path: "/setting/admin/mail-setting",
+  },
   {
     icon: FaCloudSun,
     title: "Weather Setting",

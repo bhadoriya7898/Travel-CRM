@@ -375,7 +375,7 @@ export const userRegister = asyncHandler(async (req, res) => {
     html,
   };
 
-  sendEmail(message, req.userAuth._id);
+  sendEmail(message, req.userAuth._id, req);
 
   const hashedPassword = await hashPassword(temporaryPassword);
   
@@ -501,7 +501,7 @@ export const userUpdate = asyncHandler(async (req, res) => {
       subject: "Password reset",
       html,
     };
-    await sendEmail(message, req.userAuth._id);
+    await sendEmail(message, req.userAuth._id, req);
     const hashedPassword = await hashPassword(temporaryPassword);
     
     updatedUser.password = hashedPassword;

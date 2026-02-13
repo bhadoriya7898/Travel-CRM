@@ -74,7 +74,7 @@ export const createPaymentLink = asyncHandler(async (req, res) => {
     html,
   };
 
-  await sendEmail(message, req.userAuth._id);
+  await sendEmail(message, req.userAuth._id, req);
   res.status(201).json({
     success: true,
     message: "Payment link generated successfully !",

@@ -424,7 +424,7 @@ export const sendMailToClient = asyncHandler(async (req, res, next) => {
     attachments: attachments,
   };
   //! Send Email :
-  await sendEmail(message, req.userAuth._id);
+  await sendEmail(message, req.userAuth._id, req);
   //! Add mail id to query mails array :
   query.mails.push(mail._id);
   //! Save query :

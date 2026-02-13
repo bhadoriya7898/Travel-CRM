@@ -186,7 +186,7 @@ export const sendMailToSupplier = asyncHandler(async (req, res) => {
     html: html,
   };
   //! Send Email :
-  await sendEmail(message, req.userAuth._id);
+  await sendEmail(message, req.userAuth._id, req);
 
   query.suppliersCommunication.push({
     supplier: supplierIds,

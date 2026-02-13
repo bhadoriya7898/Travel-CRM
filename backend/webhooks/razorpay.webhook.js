@@ -77,7 +77,7 @@ export const razorpayWebhookHandler = asyncHandler(async (req, res) => {
           );
           await updateSalesTargetOnConfirmed(allUserIds, queryDoc);
         }
-        sendReceiptByEmail(paymentLinkPayload, paymentLink, queryDoc);
+        sendReceiptByEmail(paymentLinkPayload, paymentLink, queryDoc, req);
         break;
 
       case "payment_link.failed":

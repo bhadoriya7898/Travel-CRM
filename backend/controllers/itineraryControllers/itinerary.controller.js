@@ -310,7 +310,7 @@ export const shareItineraryPrivately = asyncHandler(async (req, res) => {
     subject: "Your Trip Quotation is Ready!",
     html,
   };
-  sendEmail(emailTemplate, req.userAuth._id);
+  sendEmail(emailTemplate, req.userAuth._id, req);
   res.status(200).json({ success: true, message: "Email send successfully !" });
 });
 
