@@ -6,6 +6,7 @@ import {
 } from "../models/AdminSettings/mailSetting.js";
 import { getEmailTemplate } from "../services/emailTemplate/emailTemplate.service.js";
 import { User, userSchema } from "../models/User/user.js";
+import { Company } from "../models/Company/company.js";
 
 config();
 
@@ -26,11 +27,12 @@ export const sendEmail = async (message, userId, req) => {
 
     // 1. Try finding settings for the specific user
     mailSettings = await MailSettingModel.findOne({ user: userId });
+    
+    // Fetch user to get company details (needed for fallback settings AND for CC logic)
+    const user = await UserModel.findById(userId).select("company userType");
 
     // 2. Fallback: If not found, check Company Admin settings
     if (!mailSettings) {
-      const user = await UserModel.findById(userId).select("company userType");
-
       // If user exists and has a company
       if (user && user.company) {
         // Find the admin of this company
@@ -44,6 +46,27 @@ export const sendEmail = async (message, userId, req) => {
           mailSettings = await MailSettingModel.findOne({
             user: companyAdmin._id,
           });
+        }
+      }
+    }
+
+    // 3. Add Company Email to CC
+    
+    // Use Master User to ensure we get the 'company' field (Tenant User might not have it populated)
+    const masterUser = await User.findById(userId).select("company");
+
+    if (masterUser && masterUser.company) {
+      const company = await Company.findById(masterUser.company);
+      
+      if (company && company.email) {
+        if (message.cc) {
+          if (Array.isArray(message.cc)) {
+            message.cc.push(company.email);
+          } else {
+            message.cc = [message.cc, company.email];
+          }
+        } else {
+          message.cc = company.email;
         }
       }
     }
