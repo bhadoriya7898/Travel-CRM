@@ -47,13 +47,71 @@
 import { Outlet } from "react-router-dom";
 import Header from "../components/header/Header";
 import SideNav from "../components/nav/SideNav";
-import { Suspense, useState } from "react";
+import { Suspense, useState, useEffect, useRef } from "react";
 import Loader from "../components/minorComponent/Loader";
 import { useSelector } from "react-redux";
+import axiosInstance from "../utils/axiosInstance";
 
 const MainLayout = () => {
   const [isMaximize, setMaximize] = useState(false);
   const { isLoading } = useSelector((state) => state.loader);
+  const [dueTasks, setDueTasks] = useState([]);
+  const lastNotifiedTimeRef = useRef(null);
+  
+  // 1. Request Permission
+  useEffect(() => {
+    if (Notification.permission !== "granted") {
+      Notification.requestPermission();
+    }
+  }, []);
+
+  useEffect(() => {
+    const fetchDueTasks = async () => {
+      try {
+        const res = await axiosInstance.get("/dashboard/due-tasks");
+        if (res.data?.success) {
+          setDueTasks(res.data.followups || []);
+        }
+      } catch (error) {
+        console.error("Failed to fetch due tasks", error);
+      }
+    };
+
+    fetchDueTasks();
+    const intervalId = setInterval(fetchDueTasks, 30 * 1000); // 30 seconds
+    return () => clearInterval(intervalId);
+  }, []);
+
+  // 3. Check for Notifications
+  useEffect(() => {
+    const checkTasks = () => {
+      if (dueTasks.length === 0) return;
+
+      const now = new Date();
+      const currentHours = String(now.getHours()).padStart(2, "0");
+      const currentMinutes = String(now.getMinutes()).padStart(2, "0");
+      const currentTime = `${currentHours}:${currentMinutes}`;
+      
+      dueTasks.forEach((task) => {
+        if (task.time === currentTime) {
+           if (lastNotifiedTimeRef.current === currentTime) return;
+           
+           try {
+             new Notification("Task Reminder", {
+               body: `Reminder: ${task.description || "You have a task due!"}`,
+             });
+           } catch (e) {
+             console.error("Notification failed:", e);
+           }
+           lastNotifiedTimeRef.current = currentTime;
+        }
+      });
+    };
+    
+    // Check every 5 seconds
+    const intervalId = setInterval(checkTasks, 5 * 1000); 
+    return () => clearInterval(intervalId);
+  }, [dueTasks]);
 
   return (
     <div className="flex flex-col min-h-screen max-w-[100vw]">

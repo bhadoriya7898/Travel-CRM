@@ -76,6 +76,58 @@ export const getDashboardData = asyncHandler(async (req, res) => {
   });
 });
 
+// CORRECTED IMPLEMENTATION: Fetch from Queries (like Dashboard)
+export const getDueFollowups = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+
+  const todayStr = new Date().toISOString().split("T")[0]; 
+  
+  // Fetch Queries with populated followups
+  const queries = await Query.find({ 
+    $or: [
+        { assignTo: req.userAuth._id },
+        { user: req.userAuth._id }
+    ]
+  })
+  .sort({ createdAt: -1 })
+  .populate("followups"); 
+
+  let dueTasks = [];
+  
+  queries.forEach(query => {
+      if (!query.followups || !Array.isArray(query.followups)) return;
+
+      query.followups.forEach(task => {
+          // Check Date
+          let isDateMatch = false;
+          if (task.reminderDate === todayStr) isDateMatch = true;
+          else {
+              const tDate = new Date(task.reminderDate);
+              if (!isNaN(tDate.getTime())) {
+                  isDateMatch = tDate.toISOString().split("T")[0] === todayStr;
+              }
+          }
+
+          if (isDateMatch && !task.confirmed) {
+             dueTasks.push({
+                 _id: task._id,
+                 description: task.description,
+                 time: task.time,
+                 reminderDate: task.reminderDate,
+                 queryId: query._id,
+                 clientName: `${query.firstName} ${query.lastName}`
+             });
+          }
+      });
+  });
+
+  res.json({
+    success: true,
+    message: "Due followups fetched successfully",
+    followups: dueTasks,
+  });
+});
+
 import { itinerarySchema } from "../../models/Itinerary/itinerary.js";
 import { agentSchema } from "../../models/Agent/agent.js";
 import { clientSchema } from "../../models/Client/client.js";
