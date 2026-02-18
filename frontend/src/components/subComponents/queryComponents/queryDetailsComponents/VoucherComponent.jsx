@@ -11,7 +11,8 @@ import axiosInstance from "../../../../utils/axiosInstance.js";
 import { toast } from "react-toastify";
 import formatDate from "../../../../utils/formateDate.js";
 import { CiFileOn } from "react-icons/ci";
-
+import { useNavigate } from "react-router-dom";
+import { BuildBanner, logo } from "../../../../assets/images";
 const AddVoucher = ({
   onClose,
   queryDetails,
@@ -53,19 +54,23 @@ const AddVoucher = ({
       queryDetails?.lastName || ""
     }`.trim();
     setValue("leadPaxName", fullName);
-    setValue(
-      "title",
-      `Dear Mr. Pratyush 
+    const clientName = `${queryDetails?.firstName || ""} ${queryDetails?.lastName || ""}`.trim();
+
+setValue(
+  "title",
+  `Dear ${clientName},
+
 Thank you for choosing Tripocio!
 We are delighted to confirm your reservation as follows:`
-    );
+);
+
   }, [queryDetails]);
   // When user selects a hotel, prefill the fields
   useEffect(() => {
-    if (!selectedHotelId) return;
     const selectedHotel = accommodations.find(
-      (acc) => acc._id === selectedHotelId
-    );
+  (acc) => acc._id?.toString() === selectedHotelId?.toString()
+);
+
     if (selectedHotel) {
       // Prefill relevant fields
       setValue(
@@ -74,19 +79,32 @@ We are delighted to confirm your reservation as follows:`
           selectedHotel?.supplier?.lastName || ""
         }` || ""
       );
-      const a = daysFromDate(
-        selectedHotel?.checkInDate,
-        selectedHotel?.checkOutDate
-      );
-      console.log(a);
+      // const a = daysFromDate(
+      //   selectedHotel?.checkInDate,
+      //   selectedHotel?.checkOutDate
+      // );
+      // console.log(a);
       // setValue("destination", selectedHotel?.destination || "");
-      setValue("checkInDate", selectedHotel?.checkInDate || "");
-      setValue("checkOutDate", selectedHotel?.checkOutDate || "");
-      setValue(
-        "nights",
-        daysFromDate(selectedHotel?.checkInDate, selectedHotel?.checkOutDate) -
-          1 || 0
-      );
+     setValue(
+  "checkInDate",
+  selectedHotel?.checkInDate?.split("T")[0] || ""
+);
+
+setValue(
+  "checkOutDate",
+  selectedHotel?.checkOutDate?.split("T")[0] || ""
+);
+
+if (selectedHotel?.checkInDate && selectedHotel?.checkOutDate) {
+  const totalDays = daysFromDate(
+    selectedHotel.checkInDate,
+    selectedHotel.checkOutDate
+  );
+
+  setValue("nights", Math.max(totalDays - 1, 0));
+}
+
+
       // setValue("totalNoOfRooms", selectedHotel?.totalRooms || 1);
       setValue(
         "noOfPax",
@@ -96,25 +114,15 @@ We are delighted to confirm your reservation as follows:`
       setValue("mealPlan", selectedHotel?.mealName || "");
       setValue("transferMode", selectedHotel?.transferMode || "");
       setValue("destination", selectedHotel?.destination || "");
-      setValue(
-        "terms",
-        queryDetails?.proposals
-          ?.find(({ confirmed }) => confirmed)
-          ?.itinerary?.packageTerms?.find(
-            ({ title }) => title == "inclusionAndExclusion"
-          )?.description || ""
-      );
+      const inclusionTerms =
+  queryDetails?.proposals
+    ?.find(({ confirmed }) => confirmed)
+    ?.itinerary?.packageTerms?.find(
+      ({ title }) => title === "inclusionAndExclusion"
+    )?.description || "";
 
-      document.getElementById(
-        "terms"
-      ).innerHTML = `<h1 class="font-semibold text-[16px] my-[10px] text-text-primary">
-Inclusions & Exclusions </h1> ${
-        queryDetails?.proposals
-          ?.find(({ confirmed }) => confirmed)
-          ?.itinerary?.packageTerms?.find(
-            ({ title }) => title == "inclusionAndExclusion"
-          )?.description || ""
-      }`;
+setValue("terms", inclusionTerms);
+
     }
   }, [selectedHotelId, accommodations, setValue]);
 
@@ -149,6 +157,7 @@ Inclusions & Exclusions </h1> ${
     try {
       const res = await axiosInstance.post(`query/voucher/create`, payload);
       toast.success(res.data.message);
+       onClose();  
     } catch (error) {
       console.error(error);
     }
@@ -306,7 +315,13 @@ Inclusions & Exclusions </h1> ${
           </div>
           <div className="flex flex-col gap-[10px]">
             <label className="font-bold">Terms</label>
-            <div id="terms">{/* {getValues("terms")} */}</div>
+            {getValues("terms") && (
+  <div
+    className="text-sm text-gray-700 leading-relaxed"
+    dangerouslySetInnerHTML={{ __html: getValues("terms") }}
+  />
+)}
+
 
             {/* <Editor
               control={control}
@@ -388,13 +403,17 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
           selectedHotel?.supplier?.lastName || ""
         }`
       );
-      setValue("checkInDate", selectedHotel?.checkInDate || "");
-      setValue("checkOutDate", selectedHotel?.checkOutDate || "");
-      setValue(
-        "nights",
-        daysFromDate(selectedHotel?.checkInDate, selectedHotel?.checkOutDate) -
-          1 || 0
-      );
+     if (selectedHotel?.checkInDate && selectedHotel?.checkOutDate) {
+  const totalDays = daysFromDate(
+    selectedHotel.checkInDate,
+    selectedHotel.checkOutDate
+  );
+
+  setValue("nights", Math.max(totalDays - 1, 0));
+}
+
+
+
       setValue("roomType", selectedHotel?.roomName || "");
       setValue("mealPlan", selectedHotel?.mealName || "");
       setValue("transferMode", selectedHotel?.transferMode || "");
@@ -411,9 +430,11 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
       ? [data.transports]
       : [];
 
-    const selectedTransports = transportOptions.filter((t) =>
-      transportIds.includes(t._id)
-    );
+    const selectedTransports =
+  queryDetails?.postSalesSupplier?.transport?.filter((t) =>
+    transportIds.includes(t._id)
+  ) || [];
+
 
     const payload = {
       ...data,
@@ -596,81 +617,74 @@ const ViewVoucher = ({ onClose, voucher }) => {
     window.print();
   };
 
-  console.log(voucher);
   return (
-    <ModalContainer id="print-section" className="voucher-content">
-      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px] min-w-[700px] max-h-[90vh] overflow-y-auto  ">
+    <ModalContainer id="print-section">
+      <div className="w-[961px] max-w-[90%] bg-white rounded-[40px] p-[30px] flex flex-col gap-[25px]">
+
         {/* Header */}
-        <span className="flex flex-row justify-between items-center">
-          <h2 className="text-2xl font-semibold">View Voucher</h2>
-          <Button onClick={onClose}> X</Button>
-        </span>
-
-        {/* Title */}
-        <div className="text-center mb-[10px]">
-          <h3 className="font-semibold underline text-lg">
-            RESERVATION VOUCHER
-          </h3>
+        <div className="flex flex-row justify-between items-center">
+          <h1 className="font-outfit font-bold text-[30px] text-text-primary">
+            Reservation Voucher
+          </h1>
+          <Button onClick={onClose}>X</Button>
         </div>
 
-        {/* Greeting / Intro */}
-        <p className="text-sm leading-relaxed text-gray-700">
+        {/* Company Logo */}
+        <div className="flex justify-center">
+          <img
+            src={logo}   //
+            alt="Company Logo"
+            className="w-[200px]"
+          />
+        </div>
+
+        {/* Greeting Section */}
+        <div className="text-[15px] text-gray-700 leading-relaxed">
           {voucher?.title}
-        </p>
-
-        {/* Voucher Details */}
-        <div className="grid grid-cols-2 gap-y-[8px] mt-[10px] text-sm">
-          <VoucherField
-            label="Confirmation No"
-            value={voucher?.confirmationNo}
-          />
-          <VoucherField
-            label="Supplier"
-            value={
-              `${voucher?.supplier?.firstName} ${voucher?.supplier?.lastName}` ||
-              "-"
-            }
-          />
-
-          <VoucherField label="Hotel" value={voucher?.hotel?.name || "-"} />
-          <VoucherField
-            label="Destination"
-            value={voucher?.destination || "-"}
-          />
-
-          <VoucherField
-            label="Lead Pax Name"
-            value={voucher?.leadPaxName || "-"}
-          />
-          <VoucherField label="Check In" value={voucher?.checkInDate || "-"} />
-
-          <VoucherField
-            label="Check Out"
-            value={voucher?.checkOutDate || "-"}
-          />
-          <VoucherField label="Nights" value={voucher?.nights || "-"} />
-
-          <VoucherField
-            label="Total No. Of Rooms"
-            value={voucher?.totalRooms || "-"}
-          />
-          <VoucherField label="Room Type" value={voucher?.roomType || "-"} />
-
-          <VoucherField label="No. of Pax" value={voucher?.noOfPax || "-"} />
-          <VoucherField
-            label="Transfer Mode"
-            value={voucher?.transferMode || "-"}
-          />
-
-          <VoucherField label="Meal Plan" value={voucher?.mealPlan || "-"} />
-          <VoucherField label="Remarks" value={voucher?.remarks || "-"} />
         </div>
 
-        {/* Transports Section */}
+        {/* Main Info Box (Quotation Style) */}
+        <div className="bg-[#F2F3F7] p-[20px] rounded-[15px]">
+          <div className="grid grid-cols-2 gap-y-3 gap-x-6 text-[15px]">
+
+            <VoucherField label="Confirmation No" value={voucher?.confirmationNo} />
+            <VoucherField
+              label="Supplier"
+              value={
+                voucher?.supplier
+                  ? `${voucher.supplier.firstName} ${voucher.supplier.lastName}`
+                  : "-"
+              }
+            />
+
+            <VoucherField label="Hotel" value={voucher?.hotel?.name || "-"} />
+            <VoucherField label="Destination" value={voucher?.destination || "-"} />
+
+            <VoucherField label="Lead Pax Name" value={voucher?.leadPaxName || "-"} />
+            <VoucherField label="Check In" value={voucher?.checkInDate || "-"} />
+
+            <VoucherField label="Check Out" value={voucher?.checkOutDate || "-"} />
+            <VoucherField label="Nights" value={voucher?.nights || "-"} />
+
+            <VoucherField label="Total No. Of Rooms" value={voucher?.totalRooms || "-"} />
+            <VoucherField label="Room Type" value={voucher?.roomType || "-"} />
+
+            <VoucherField label="No. of Pax" value={voucher?.noOfPax || "-"} />
+            <VoucherField label="Transfer Mode" value={voucher?.transferMode || "-"} />
+
+            <VoucherField label="Meal Plan" value={voucher?.mealPlan || "-"} />
+            <VoucherField label="Remarks" value={voucher?.remarks || "-"} />
+
+          </div>
+        </div>
+
+        {/* Transport Section */}
         {voucher?.transports?.length > 0 && (
-          <div className="mt-[20px]">
-            <h4 className="font-semibold mb-[8px]">Transports Included:</h4>
-            <ul className="list-disc list-inside text-sm text-gray-700">
+          <div className="bg-[#E9F7EF] p-[15px] rounded-[12px]">
+            <h4 className="font-semibold text-[16px] text-green-700 mb-[10px]">
+              Transports Included
+            </h4>
+            <ul className="list-disc list-inside text-sm">
               {voucher.transports.map((t, idx) => (
                 <li key={idx}>{t?.name || "Unnamed Transport"}</li>
               ))}
@@ -678,32 +692,40 @@ const ViewVoucher = ({ onClose, voucher }) => {
           </div>
         )}
 
-        {/* Terms */}
+        {/* Terms Section */}
         {voucher?.terms && (
-          <div className="mt-[20px]">
-            <h4 className="font-semibold mb-[8px]">Inclusions & Exclusions:</h4>
+          <div className="bg-[#FFF8E1] p-[15px] rounded-[12px]">
+            <h4 className="font-semibold text-[16px] mb-[8px]">
+              Inclusions & Exclusions
+            </h4>
             <div
-              className="text-sm text-gray-700 leading-relaxed"
+              className="text-sm leading-relaxed"
               dangerouslySetInnerHTML={{ __html: voucher.terms }}
-            ></div>
+            />
           </div>
         )}
 
         {/* Footer */}
-        <div className="text-center mt-[20px] border-t pt-[10px] text-xs text-gray-500 italic">
-          Thank you for booking with us!
+        <div className="border-t pt-[15px] text-center text-sm text-gray-500 italic">
+          Thank you for choosing our company.  
+          We wish you a pleasant stay!
         </div>
 
+        {/* Action Buttons */}
         <div className="flex justify-end gap-[10px]">
           <Button className="bg-primary text-white" onClick={handlePrint}>
-            Print{" "}
+            Print
           </Button>
-          <Button className="bg-primary text-white">Send Mail </Button>
+          <Button className="bg-primary text-white">
+            Send Mail
+          </Button>
         </div>
+
       </div>
     </ModalContainer>
   );
 };
+
 
 // Helper component for consistent label/value rendering
 const VoucherField = ({ label, value }) => (
@@ -714,6 +736,10 @@ const VoucherField = ({ label, value }) => (
 );
 
 const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
+  // console.log(queryDetails);
+  
+  const navigate = useNavigate();
+
   const {
     register,
     formState: { isSubmitting },
@@ -731,7 +757,27 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
         <h1 className="font-outfit font-bold text-[20px]">
           Customer/Query Details
         </h1>
-        <Button className="bg-primary text-white">View Proposal</Button>
+        <Button
+  className="bg-primary text-white"
+  onClick={() => {
+    const confirmedProposal = queryDetails?.proposals?.find(
+      (p) => p.confirmed
+    ) || queryDetails?.proposals?.[0];
+
+    if (!confirmedProposal?._id) {
+      toast.error("No proposal found for this query");
+      return;
+    }
+
+    navigate(
+      `/proposal-build/${confirmedProposal._id}/${queryDetails._id}`
+    );
+  }}
+>
+  View Proposal
+</Button>
+
+
       </div>
 
       {/* Customer Details Div */}
@@ -756,14 +802,15 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
               {queryDetails?.count}
             </h1>
           </div>{" "}
-          <div className="flex flex-col">
-            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-              Enquriy For
-            </h1>
-            <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              ---
-            </h1>
-          </div>
+         <div className="flex flex-col">
+  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+    Enquiry For
+  </h1>
+  <h1 className="font-inter font-normal text-[15px] text-text-primary">
+    {queryDetails?.destination || "-"}
+  </h1>
+</div>
+
         </div>
       </div>
 
@@ -790,41 +837,23 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
             </h1>
           </div>
           <div className="flex flex-col">
-            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-              Nights
-            </h1>
-            <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              4
-            </h1>
-          </div>
+  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+    Nights
+  </h1>
+  <h1 className="font-inter font-normal text-[15px] text-text-primary">
+    {queryDetails?.fromDate && queryDetails?.toDate
+      ? Math.max(
+          daysFromDate(queryDetails.fromDate, queryDetails.toDate),
+          0
+        )
+      : 0}
+  </h1>
+</div>
+
+
         </div>
 
-        <div className="flex flex-row flex-wrap justify-between">
-          <div className="flex flex-col">
-            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-              From City
-            </h1>
-            <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              Dubai
-            </h1>
-          </div>
-          <div className="flex flex-col ">
-            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-              Destination
-            </h1>
-            <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              8965860734
-            </h1>
-          </div>
-          <div className="flex flex-col">
-            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-              Total Pax
-            </h1>
-            <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              2 Adult-1 Child
-            </h1>
-          </div>
-        </div>
+      
       </div>
 
       <div className="flex justify-between w-full">
@@ -838,7 +867,9 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
       </div>
 
       <div className="flex flex-col gap-[10px]">
-        {queryDetails?.vouchers.map((voucher) => (
+        {queryDetails?.vouchers?.length > 0 &&
+  queryDetails.vouchers.map((voucher) => (
+
           <div className="flex border-1 p-2 border-border-color rounded-[20px] w-full justify-between">
             <div className="flex h-full flex-row gap-[10px]">
               <div className="h-full">
@@ -876,7 +907,11 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
 
       {addVoucher && (
         <AddVoucher
-          onClose={() => setAddVoucher(false)}
+          onClose={() => {
+      setAddVoucher(false);
+      refetchQueryDetails();   
+    }}
+          
           queryDetails={queryDetails}
           defaultData={{}}
           hotels={[]}

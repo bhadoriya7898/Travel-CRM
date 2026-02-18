@@ -19,6 +19,8 @@ const QueryDetailsSection = ({ queryDetails, refetchQueryDetails }) => {
     formState: { isSubmitting },
   } = useForm();
 
+  console.log("AssignTo Data:", queryDetails?.assignTo);
+
   const onFormSubmit = async (data) => {
     try {
       const payload = {
@@ -105,24 +107,27 @@ const QueryDetailsSection = ({ queryDetails, refetchQueryDetails }) => {
             </h1>
           </div>
           <div className="flex flex-col">
-            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-              Treval Month
-            </h1>
-            <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              {new Date(queryDetails?.fromDate).toLocaleString("default", {
-                month: "long",
-              })}
-            </h1>
-          </div>
+  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+    Travel Month
+  </h1>
+  <h1 className="font-inter font-normal text-[15px] text-text-primary">
+    {queryDetails?.fromDate
+      ? new Date(queryDetails.fromDate).toLocaleString("default", {
+          month: "long",
+        })
+      : "-"}
+  </h1>
+</div>
+
         </div>
 
         <div className="flex flex-row flex-wrap justify-between">
           <div className="flex flex-col">
             <h1 className="font-inter font-normal text-[15px] text-text-secondary ">
-              Led Source
+              Lead Source
             </h1>
             <h1 className="font-inter font-normal text-[15px] text-text-primary capitalize">
-              {queryDetails?.leadSource?.name}d
+              {queryDetails?.leadSource?.name || "-"}
             </h1>
           </div>
           <div className="flex flex-col">
@@ -138,17 +143,24 @@ const QueryDetailsSection = ({ queryDetails, refetchQueryDetails }) => {
               Pax
             </h1>
             <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              dakshg393@gmail.com
+              {queryDetails?.adult || 0} Adult, {queryDetails?.child || 0}{" "}
+              Child, {queryDetails?.infant || 0} Infant
             </h1>
           </div>
           <div className="flex flex-col">
-            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-              Assign To
-            </h1>
-            <h1 className="font-inter font-normal text-[15px] text-text-primary">
-              dakshg393@gmail.com
-            </h1>
-          </div>
+  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+    Assign To
+  </h1>
+  <h1 className="font-inter font-normal text-[15px] text-text-primary">
+    {queryDetails?.assignTo?.length > 0
+  ? queryDetails.assignTo
+      .map(user => `${user.firstName} ${user.lastName}`)
+      .join(", ")
+  : "-"}
+
+  </h1>
+</div>
+
         </div>
       </div>
 

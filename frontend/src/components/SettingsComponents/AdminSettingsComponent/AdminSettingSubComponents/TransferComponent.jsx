@@ -10,8 +10,12 @@ import InputBox from "../../../ui/InputBox";
 import ModalContainer from "../../../ui/ModalContainer";
 import TextAreaBox from "../../../ui/TextAreaBox";
 import Selector from "../../../ui/Selector";
+import useBranchDestinations from "../../../../features/itinerary/hooks/useBranchDestinations";
+
 
 const AddTransfer = ({ onChange, branch, reFetchDetails }) => {
+  const destinationOptions = useBranchDestinations(branch);
+
   const {
     register,
     handleSubmit,
@@ -23,9 +27,11 @@ const AddTransfer = ({ onChange, branch, reFetchDetails }) => {
   const onFormSubmit = async (transferData) => {
     try {
       const payload = {
-        ...transferData,
-        branch,
-      };
+  ...transferData,
+  branch,
+  destination: transferData.destination?.value || transferData.destination,
+};
+
       console.log(payload);
       const { data } = await axiosInstance.post(
         `admin-settings/transfer/create`,
@@ -77,17 +83,16 @@ const AddTransfer = ({ onChange, branch, reFetchDetails }) => {
               className="w-full"
               bg="bg-white"
             />
-            <InputBox
-              id="destination"
-              label="Destination"
-              register={register}
-              registerOptions={{ required: "Destination is required" }}
-              errorMessage={errors?.destination?.message}
-              type="text"
-              placeholder="Indore"
-              className="w-full"
-              bg="bg-white"
-            />
+            <Selector
+  control={control}
+  id="destination"
+  label="Destination"
+  options={destinationOptions}
+  setValue={setValue}
+  register={register}
+  required
+/>
+
           </span>
           <TextAreaBox
             label="Transfer Details"
@@ -135,20 +140,35 @@ const AddTransfer = ({ onChange, branch, reFetchDetails }) => {
 };
 
 const EditTransfer = ({ onChange, branch, defaultData, reFetchDetails }) => {
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    control,
-    formState: { isSubmitting, errors },
-  } = useForm({ defaultValues: { ...defaultData } });
+  const destinationOptions = useBranchDestinations(branch);
+const {
+  register,
+  handleSubmit,
+  setValue,
+  control,
+  formState: { isSubmitting, errors },
+} = useForm({
+  defaultValues: { ...defaultData },
+});
+
+useEffect(() => {
+  if (defaultData && destinationOptions.length > 0) {
+    const selected = destinationOptions.find(
+      (opt) => opt.value === defaultData.destination
+    );
+
+    setValue("destination", selected || null);
+  }
+}, [defaultData, destinationOptions, setValue]);
+
 
   const onFormSubmit = async (data) => {
     try {
       const payload = {
-        ...data,
-        branch,
-      };
+  ...data,
+  branch,
+  destination: data.destination?.value || data.destination,
+};
 
       await axiosInstance.put(`admin-settings/transfer/update`, payload, {
         headers: { "Content-Type": "multipart/form-data" },
@@ -191,17 +211,16 @@ const EditTransfer = ({ onChange, branch, defaultData, reFetchDetails }) => {
               className="w-full"
               bg="bg-white"
             />
-            <InputBox
-              id="destination"
-              label="Destination"
-              register={register}
-              registerOptions={{ required: "Destination is required" }}
-              errorMessage={errors?.destination?.message}
-              type="text"
-              placeholder="Indore"
-              className="w-full"
-              bg="bg-white"
-            />
+            <Selector
+  control={control}
+  id="destination"
+  label="Destination"
+  options={destinationOptions}
+  setValue={setValue}
+  register={register}
+  required
+/>
+
           </span>
           <TextAreaBox
             label="Transfer Details"

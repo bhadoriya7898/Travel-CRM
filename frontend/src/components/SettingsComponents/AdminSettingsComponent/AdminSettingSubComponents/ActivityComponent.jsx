@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import TableLayout from "../../../../layout/TableLayout";
@@ -9,8 +10,11 @@ import FileDropper from "../../../ui/FilesDropper";
 import InputBox from "../../../ui/InputBox";
 import ModalContainer from "../../../ui/ModalContainer";
 import TextAreaBox from "../../../ui/TextAreaBox";
+import useBranchDestinations from "../../../../features/itinerary/hooks/useBranchDestinations";
+import Selector from "../../../ui/Selector";
 
 const AddActivity = ({ onChange, branch, reFetchDetails }) => {
+  const destinationOptions = useBranchDestinations(branch);
   const {
     register,
     handleSubmit,
@@ -22,9 +26,11 @@ const AddActivity = ({ onChange, branch, reFetchDetails }) => {
   const onFormSubmit = async (data) => {
     try {
       const payload = {
-        ...data,
-        branch,
-      };
+  ...data,
+  branch,
+  destination: data.destination?.value || data.destination,
+};
+
       delete payload.ActivityFiles;
 
       const res = await axiosInstance.post(
@@ -72,17 +78,16 @@ const AddActivity = ({ onChange, branch, reFetchDetails }) => {
               className="w-full"
               bg="bg-white"
             />
-            <InputBox
-              label="Destination"
-              id="destination"
-              register={register}
-              registerOptions={{ required: "Destination is required" }}
-              errorMessage={errors?.destination?.message}
-              type="text"
-              placeholder="Indore"
-              className="w-full"
-              bg="bg-white"
-            />
+            <Selector
+  control={control}
+  id="destination"
+  label="Destination"
+  options={destinationOptions}
+  setValue={setValue}
+  register={register}
+  required
+/>
+
           </span>
           <TextAreaBox
             label="Activity Details"
@@ -129,6 +134,10 @@ const AddActivity = ({ onChange, branch, reFetchDetails }) => {
 };
 
 const EditActivity = ({ onChange, branch, defaultData, reFetchDetails }) => {
+  const destinationOptions = useBranchDestinations(branch);
+
+
+
   const {
     register,
     handleSubmit,
@@ -137,12 +146,24 @@ const EditActivity = ({ onChange, branch, defaultData, reFetchDetails }) => {
     formState: { isSubmitting, errors },
   } = useForm({ defaultValues: { ...defaultData } });
 
+    useEffect(() => {
+  if (defaultData && destinationOptions.length > 0) {
+    const selected = destinationOptions.find(
+      (opt) => opt.value === defaultData.destination
+    );
+
+    setValue("destination", selected || null);
+  }
+}, [defaultData, destinationOptions, setValue]);
+
   const onFormSubmit = async (data) => {
     try {
       const payload = {
-        ...data,
-        branch,
-      };
+  ...data,
+  branch,
+  destination: data.destination?.value || data.destination,
+};
+
       const res = await axiosInstance.put(
         `admin-settings/activity/update`,
         payload,
@@ -188,17 +209,16 @@ const EditActivity = ({ onChange, branch, defaultData, reFetchDetails }) => {
               className="w-full"
               bg="bg-white"
             />
-            <InputBox
-              label="Destination"
-              id="destination"
-              register={register}
-              registerOptions={{ required: "Destination is required" }}
-              errorMessage={errors?.destination?.message}
-              type="text"
-              placeholder="Indore"
-              className="w-full"
-              bg="bg-white"
-            />
+            <Selector
+  control={control}
+  id="destination"
+  label="Destination"
+  options={destinationOptions}
+  setValue={setValue}
+  register={register}
+  required
+/>
+
           </span>
           <TextAreaBox
             label="Activity Details"

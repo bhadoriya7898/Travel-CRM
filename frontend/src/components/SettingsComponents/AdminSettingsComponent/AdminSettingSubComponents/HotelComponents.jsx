@@ -10,8 +10,11 @@ import InputBox from "../../../ui/InputBox";
 import ModalContainer from "../../../ui/ModalContainer";
 import Selector from "../../../ui/Selector";
 import TextAreaBox from "../../../ui/TextAreaBox";
+import useBranchDestinations from "../../../../features/itinerary/hooks/useBranchDestinations";
 
 const AddHotel = ({ onChange, branch, fetchHotelDetails }) => {
+  const destinationOptions = useBranchDestinations(branch);
+
   const {
     register,
     handleSubmit,
@@ -96,17 +99,17 @@ const AddHotel = ({ onChange, branch, fetchHotelDetails }) => {
             />
           </span>
 
-          <InputBox
-            label="Destination"
-            id="destination"
-            register={register}
-            type="text"
-            placeholder="Indore"
-            className="w-full"
-            bg="bg-white"
-            registerOptions={{ required: "Destination is required" }}
-            errorMessage={errors.destination?.message}
-          />
+          <Selector
+  control={control}
+  id="destination"
+  label="Destination"
+  options={destinationOptions}
+  setValue={setValue}
+  register={register}
+  className="w-full"
+  required
+/>
+
 
           <TextAreaBox
             label="Hotel Details"
@@ -193,6 +196,8 @@ const AddHotel = ({ onChange, branch, fetchHotelDetails }) => {
 };
 
 const EditHotel = ({ onChange, data, branch, fetchHotelDetails }) => {
+  const destinationOptions = useBranchDestinations(branch);
+
   const {
     register,
     handleSubmit,
@@ -214,6 +219,19 @@ const EditHotel = ({ onChange, data, branch, fetchHotelDetails }) => {
       status: "inactive",
     },
   });
+useEffect(() => {
+  if (data && destinationOptions.length > 0) {
+    const selected = destinationOptions.find(
+      (opt) => opt.value === data.destination
+    );
+
+    reset({
+      ...data,
+      destination: selected || null,
+    });
+  }
+}, [data, destinationOptions, reset]);
+
 
   useEffect(() => {
     if (data) {
@@ -290,17 +308,17 @@ const EditHotel = ({ onChange, data, branch, fetchHotelDetails }) => {
             />
           </span>
 
-          <InputBox
-            label="Destination"
-            id="destination"
-            register={register}
-            type="text"
-            placeholder="Indore"
-            className="w-full"
-            bg="bg-white"
-            registerOptions={{ required: "Destination name is required" }}
-            errorMessage={errors.destination?.message}
-          />
+          <Selector
+  control={control}
+  id="destination"
+  label="Destination"
+  options={destinationOptions}
+  setValue={setValue}
+  register={register}
+  className="w-full"
+  required
+/>
+
 
           <TextAreaBox
             label="Hotel Details"
