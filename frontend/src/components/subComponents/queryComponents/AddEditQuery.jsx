@@ -13,7 +13,7 @@ import CountryCodeSelector from "../../majorComponent/CountryCodeSelector";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-const AddQuery = ({ onChange, branch, reFetchData = () => {} }) => {
+const AddQuery = ({ onChange, branch, reFetchData = () => { } }) => {
   const {
     register,
     handleSubmit,
@@ -48,8 +48,8 @@ const AddQuery = ({ onChange, branch, reFetchData = () => {} }) => {
       };
       const res = await axiosInstance.post("query/create", payload);
       toast.success(res.data.message);
-      onChange();
       reFetchData();
+      onChange();
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
@@ -407,7 +407,7 @@ const AddQuery = ({ onChange, branch, reFetchData = () => {} }) => {
 const EditQuery = ({
   onChange,
   branch,
-  reFetchData = () => {},
+  reFetchData = () => { },
   defaultData,
 }) => {
   const {
@@ -436,8 +436,8 @@ const EditQuery = ({
         payload
       );
       toast.success(res.data.message);
-      onChange();
       reFetchData();
+      onChange();
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
@@ -509,19 +509,19 @@ const EditQuery = ({
           <div className="w-full flex flex-row gap-[22px]">
             {(defaultData?.type === "agent" ||
               defaultData?.type === "corporate") && (
-              <>
-                <InputBox
-                  label="Company"
-                  id="companyName"
-                  register={register}
-                  type="text"
-                  placeholder="Enter Company Name"
-                  className="w-full"
-                  bg="bg-white"
-                  required
-                />
-              </>
-            )}
+                <>
+                  <InputBox
+                    label="Company"
+                    id="companyName"
+                    register={register}
+                    type="text"
+                    placeholder="Enter Company Name"
+                    className="w-full"
+                    bg="bg-white"
+                    required
+                  />
+                </>
+              )}
           </div>
 
           <div className="w-full flex flex-row gap-[22px] justify-between">
@@ -724,7 +724,7 @@ const EditQuery = ({
 const DeleteQuery = ({
   queryId,
   onChange,
-  reFetchData = () => {},
+  reFetchData = () => { },
   closeEdit,
 }) => {
   const userType = useSelector((state) => state.auth.user.userType);

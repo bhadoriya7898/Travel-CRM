@@ -48,8 +48,8 @@ const AddHotel = ({ onChange, branch, fetchHotelDetails }) => {
         { headers: { "Content-Type": "multipart/form-data" } }
       );
       console.log(res);
-      onChange();
       fetchHotelDetails();
+      onChange();
     } catch (error) {
       console.error("Error creating Hotel:", error);
     }
@@ -100,15 +100,15 @@ const AddHotel = ({ onChange, branch, fetchHotelDetails }) => {
           </span>
 
           <Selector
-  control={control}
-  id="destination"
-  label="Destination"
-  options={destinationOptions}
-  setValue={setValue}
-  register={register}
-  className="w-full"
-  required
-/>
+            control={control}
+            id="destination"
+            label="Destination"
+            options={destinationOptions}
+            setValue={setValue}
+            register={register}
+            className="w-full"
+            required
+          />
 
 
           <TextAreaBox
@@ -219,18 +219,18 @@ const EditHotel = ({ onChange, data, branch, fetchHotelDetails }) => {
       status: "inactive",
     },
   });
-useEffect(() => {
-  if (data && destinationOptions.length > 0) {
-    const selected = destinationOptions.find(
-      (opt) => opt.value === data.destination
-    );
+  useEffect(() => {
+    if (data && destinationOptions.length > 0) {
+      const selected = destinationOptions.find(
+        (opt) => opt.value === data.destination
+      );
 
-    reset({
-      ...data,
-      destination: selected || null,
-    });
-  }
-}, [data, destinationOptions, reset]);
+      reset({
+        ...data,
+        destination: selected || null,
+      });
+    }
+  }, [data, destinationOptions, reset]);
 
 
   useEffect(() => {
@@ -252,8 +252,8 @@ useEffect(() => {
       );
 
       toast.success(res.data.message);
-      onChange();
       fetchHotelDetails();
+      onChange();
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
@@ -309,15 +309,15 @@ useEffect(() => {
           </span>
 
           <Selector
-  control={control}
-  id="destination"
-  label="Destination"
-  options={destinationOptions}
-  setValue={setValue}
-  register={register}
-  className="w-full"
-  required
-/>
+            control={control}
+            id="destination"
+            label="Destination"
+            options={destinationOptions}
+            setValue={setValue}
+            register={register}
+            className="w-full"
+            required
+          />
 
 
           <TextAreaBox

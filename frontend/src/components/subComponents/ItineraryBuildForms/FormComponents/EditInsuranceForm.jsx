@@ -33,9 +33,9 @@ const EditInsuranceForm = ({
         toast.error(res.data.message);
         return;
       }
-      onClose();
-      fetchItinerary();
       toast.success(res.data.message);
+      fetchItinerary();
+      onClose();
     } catch (error) {
       console.log(error);
       toast.error("Failed to update insurance");

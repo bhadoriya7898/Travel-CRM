@@ -16,6 +16,7 @@ import { BuildBanner, logo } from "../../../../assets/images";
 const AddVoucher = ({
   onClose,
   queryDetails,
+  refetchQueryDetails,
   defaultData,
   hotels = [],
   suppliers = [],
@@ -23,6 +24,8 @@ const AddVoucher = ({
   roomTypes,
   transferModes,
 }) => {
+  // ... (inside AddVoucher)
+
   const {
     register,
     control,
@@ -48,35 +51,67 @@ const AddVoucher = ({
   const selectedHotelId = watch("hotel");
   console.log(queryDetails);
 
+  const [roomTypesData, setRoomTypesData] = useState([]);
+  const [mealPlansData, setMealPlansData] = useState([]);
+  const [destinationsData, setDestinationsData] = useState([]);
+
   useEffect(() => {
     setValue("confirmationNo", queryDetails?.count);
-    const fullName = `${queryDetails?.firstName || ""} ${
-      queryDetails?.lastName || ""
-    }`.trim();
+    const fullName = `${queryDetails?.firstName || ""} ${queryDetails?.lastName || ""
+      }`.trim();
     setValue("leadPaxName", fullName);
     const clientName = `${queryDetails?.firstName || ""} ${queryDetails?.lastName || ""}`.trim();
 
-setValue(
-  "title",
-  `Dear ${clientName},
+    setValue(
+      "title",
+      `Dear ${clientName},
 
 Thank you for choosing Tripocio!
 We are delighted to confirm your reservation as follows:`
-);
+    );
+
+    // Fetch Dropdown Data
+    const fetchData = async () => {
+      try {
+        const branchId = queryDetails?.branch?._id || queryDetails?.branch;
+
+        // Room Types
+        const rtRes = await axiosInstance.get("admin-settings/room-type/get");
+        if (rtRes.data.success) {
+          setRoomTypesData(rtRes.data.roomTypes.map(rt => ({ label: rt.name, value: rt.name })));
+        }
+
+        // Meal Plans
+        const mpRes = await axiosInstance.get("admin-settings/meal-plan/get");
+        if (mpRes.data.success) {
+          setMealPlansData(mpRes.data.mealPlans.map(mp => ({ label: mp.name, value: mp.name })));
+        }
+
+        // Destinations
+        if (branchId) {
+          const destRes = await axiosInstance.get(`admin-settings/destination/get/${branchId}`);
+          const allDestinations = destRes?.data?.destinations || [];
+          setDestinationsData(allDestinations.map(d => ({ label: d.name, value: d.name })));
+        }
+
+      } catch (error) {
+        console.error("Error fetching voucher dropdown data:", error);
+      }
+    };
+    fetchData();
 
   }, [queryDetails]);
   // When user selects a hotel, prefill the fields
   useEffect(() => {
     const selectedHotel = accommodations.find(
-  (acc) => acc._id?.toString() === selectedHotelId?.toString()
-);
+      (acc) => acc._id?.toString() === selectedHotelId?.toString()
+    );
 
     if (selectedHotel) {
       // Prefill relevant fields
       setValue(
         "supplier",
-        `${selectedHotel?.supplier?.firstName || ""} ${
-          selectedHotel?.supplier?.lastName || ""
+        `${selectedHotel?.supplier?.firstName || ""} ${selectedHotel?.supplier?.lastName || ""
         }` || ""
       );
       // const a = daysFromDate(
@@ -85,24 +120,24 @@ We are delighted to confirm your reservation as follows:`
       // );
       // console.log(a);
       // setValue("destination", selectedHotel?.destination || "");
-     setValue(
-  "checkInDate",
-  selectedHotel?.checkInDate?.split("T")[0] || ""
-);
+      setValue(
+        "checkInDate",
+        selectedHotel?.checkInDate?.split("T")[0] || ""
+      );
 
-setValue(
-  "checkOutDate",
-  selectedHotel?.checkOutDate?.split("T")[0] || ""
-);
+      setValue(
+        "checkOutDate",
+        selectedHotel?.checkOutDate?.split("T")[0] || ""
+      );
 
-if (selectedHotel?.checkInDate && selectedHotel?.checkOutDate) {
-  const totalDays = daysFromDate(
-    selectedHotel.checkInDate,
-    selectedHotel.checkOutDate
-  );
+      if (selectedHotel?.checkInDate && selectedHotel?.checkOutDate) {
+        const totalDays = daysFromDate(
+          selectedHotel.checkInDate,
+          selectedHotel.checkOutDate
+        );
 
-  setValue("nights", Math.max(totalDays - 1, 0));
-}
+        setValue("nights", Math.max(totalDays - 1, 0));
+      }
 
 
       // setValue("totalNoOfRooms", selectedHotel?.totalRooms || 1);
@@ -115,13 +150,13 @@ if (selectedHotel?.checkInDate && selectedHotel?.checkOutDate) {
       setValue("transferMode", selectedHotel?.transferMode || "");
       setValue("destination", selectedHotel?.destination || "");
       const inclusionTerms =
-  queryDetails?.proposals
-    ?.find(({ confirmed }) => confirmed)
-    ?.itinerary?.packageTerms?.find(
-      ({ title }) => title === "inclusionAndExclusion"
-    )?.description || "";
+        queryDetails?.proposals
+          ?.find(({ confirmed }) => confirmed)
+          ?.itinerary?.packageTerms?.find(
+            ({ title }) => title === "inclusionAndExclusion"
+          )?.description || "";
 
-setValue("terms", inclusionTerms);
+      setValue("terms", inclusionTerms);
 
     }
   }, [selectedHotelId, accommodations, setValue]);
@@ -133,8 +168,8 @@ setValue("terms", inclusionTerms);
     const transportIds = Array.isArray(data.transports)
       ? data.transports
       : data.transports
-      ? [data.transports]
-      : [];
+        ? [data.transports]
+        : [];
 
     const selectedTransports = queryDetails.postSalesSupplier.transport.filter(
       (t) => transportIds.includes(t._id)
@@ -157,7 +192,8 @@ setValue("terms", inclusionTerms);
     try {
       const res = await axiosInstance.post(`query/voucher/create`, payload);
       toast.success(res.data.message);
-       onClose();  
+      if (refetchQueryDetails) await refetchQueryDetails();
+      onClose();
     } catch (error) {
       console.error(error);
     }
@@ -206,12 +242,13 @@ setValue("terms", inclusionTerms);
             className="w-full"
           />
 
-          <InputBox
+          <Selector
+            control={control}
             id="destination"
             label="Destination"
             register={register}
-            type="text"
-            placeholder="Destination"
+            setValue={setValue}
+            options={destinationsData}
             className="w-full"
           />
           <InputBox
@@ -255,14 +292,15 @@ setValue("terms", inclusionTerms);
             className="w-full"
             min={0}
           />
-          <InputBox
+
+          <Selector
+            control={control}
             id="roomType"
             label="Room Type"
             register={register}
-            type="text"
+            setValue={setValue}
+            options={roomTypesData}
             className="w-full"
-            min={0}
-            // isfrezz
           />
 
           <InputBox
@@ -274,19 +312,26 @@ setValue("terms", inclusionTerms);
             className="w-full"
           />
 
-          <InputBox
+          <Selector
+            control={control}
             id="transferMode"
             label="Transfer Mode"
             register={register}
-            type="text"
+            setValue={setValue}
+            options={[
+              { label: "SIC", value: "SIC" },
+              { label: "PVT", value: "PVT" },
+            ]}
             className="w-full"
           />
 
-          <InputBox
+          <Selector
+            control={control}
             id="mealPlan"
             label="Meal Plan"
             register={register}
-            type="text"
+            setValue={setValue}
+            options={mealPlansData}
             className="w-full"
           />
 
@@ -316,11 +361,11 @@ setValue("terms", inclusionTerms);
           <div className="flex flex-col gap-[10px]">
             <label className="font-bold">Terms</label>
             {getValues("terms") && (
-  <div
-    className="text-sm text-gray-700 leading-relaxed"
-    dangerouslySetInnerHTML={{ __html: getValues("terms") }}
-  />
-)}
+              <div
+                className="text-sm text-gray-700 leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: getValues("terms") }}
+              />
+            )}
 
 
             {/* <Editor
@@ -345,7 +390,11 @@ setValue("terms", inclusionTerms);
   );
 };
 
-const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
+const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData = {} }) => {
+  // ...
+  // ...
+
+  // ...
   const {
     register,
     control,
@@ -368,6 +417,42 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
 
   // Watch selected hotel
   const selectedHotelId = watch("hotel");
+
+  const [roomTypesData, setRoomTypesData] = useState([]);
+  const [mealPlansData, setMealPlansData] = useState([]);
+  const [destinationsData, setDestinationsData] = useState([]);
+
+  useEffect(() => {
+    // Fetch Dropdown Data
+    const fetchData = async () => {
+      try {
+        const branchId = queryDetails?.branch?._id || queryDetails?.branch;
+
+        // Room Types
+        const rtRes = await axiosInstance.get("admin-settings/room-type/get");
+        if (rtRes.data.success) {
+          setRoomTypesData(rtRes.data.roomTypes.map(rt => ({ label: rt.name, value: rt.name })));
+        }
+
+        // Meal Plans
+        const mpRes = await axiosInstance.get("admin-settings/meal-plan/get");
+        if (mpRes.data.success) {
+          setMealPlansData(mpRes.data.mealPlans.map(mp => ({ label: mp.name, value: mp.name })));
+        }
+
+        // Destinations
+        if (branchId) {
+          const destRes = await axiosInstance.get(`admin-settings/destination/get/${branchId}`);
+          const allDestinations = destRes?.data?.destinations || [];
+          setDestinationsData(allDestinations.map(d => ({ label: d.name, value: d.name })));
+        }
+
+      } catch (error) {
+        console.error("Error fetching voucher dropdown data:", error);
+      }
+    };
+    fetchData();
+  }, [queryDetails]);
 
   // Prefill form with existing voucher data
   useEffect(() => {
@@ -399,18 +484,17 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
     if (selectedHotel) {
       setValue(
         "supplier",
-        `${selectedHotel?.supplier?.firstName || ""} ${
-          selectedHotel?.supplier?.lastName || ""
+        `${selectedHotel?.supplier?.firstName || ""} ${selectedHotel?.supplier?.lastName || ""
         }`
       );
-     if (selectedHotel?.checkInDate && selectedHotel?.checkOutDate) {
-  const totalDays = daysFromDate(
-    selectedHotel.checkInDate,
-    selectedHotel.checkOutDate
-  );
+      if (selectedHotel?.checkInDate && selectedHotel?.checkOutDate) {
+        const totalDays = daysFromDate(
+          selectedHotel.checkInDate,
+          selectedHotel.checkOutDate
+        );
 
-  setValue("nights", Math.max(totalDays - 1, 0));
-}
+        setValue("nights", Math.max(totalDays - 1, 0));
+      }
 
 
 
@@ -427,13 +511,13 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
     const transportIds = Array.isArray(data.transports)
       ? data.transports
       : data.transports
-      ? [data.transports]
-      : [];
+        ? [data.transports]
+        : [];
 
     const selectedTransports =
-  queryDetails?.postSalesSupplier?.transport?.filter((t) =>
-    transportIds.includes(t._id)
-  ) || [];
+      queryDetails?.postSalesSupplier?.transport?.filter((t) =>
+        transportIds.includes(t._id)
+      ) || [];
 
 
     const payload = {
@@ -497,12 +581,13 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
             className="w-full"
           />
 
-          <InputBox
+          <Selector
+            control={control}
             id="destination"
             label="Destination"
             register={register}
-            type="text"
-            placeholder="Destination"
+            setValue={setValue}
+            options={destinationsData}
             className="w-full"
           />
           <InputBox
@@ -543,11 +628,13 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
             className="w-full"
             min={0}
           />
-          <InputBox
+          <Selector
+            control={control}
             id="roomType"
             label="Room Type"
             register={register}
-            type="text"
+            setValue={setValue}
+            options={roomTypesData}
             className="w-full"
           />
           <InputBox
@@ -557,18 +644,25 @@ const EditVoucher = ({ onClose, queryDetails, voucherData = {} }) => {
             type="number"
             className="w-full"
           />
-          <InputBox
+          <Selector
+            control={control}
             id="transferMode"
             label="Transfer Mode"
             register={register}
-            type="text"
+            setValue={setValue}
+            options={[
+              { label: "SIC", value: "SIC" },
+              { label: "PVT", value: "PVT" },
+            ]}
             className="w-full"
           />
-          <InputBox
+          <Selector
+            control={control}
             id="mealPlan"
             label="Meal Plan"
             register={register}
-            type="text"
+            setValue={setValue}
+            options={mealPlansData}
             className="w-full"
           />
 
@@ -707,7 +801,7 @@ const ViewVoucher = ({ onClose, voucher }) => {
 
         {/* Footer */}
         <div className="border-t pt-[15px] text-center text-sm text-gray-500 italic">
-          Thank you for choosing our company.  
+          Thank you for choosing our company.
           We wish you a pleasant stay!
         </div>
 
@@ -737,7 +831,7 @@ const VoucherField = ({ label, value }) => (
 
 const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
   // console.log(queryDetails);
-  
+
   const navigate = useNavigate();
 
   const {
@@ -758,24 +852,24 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
           Customer/Query Details
         </h1>
         <Button
-  className="bg-primary text-white"
-  onClick={() => {
-    const confirmedProposal = queryDetails?.proposals?.find(
-      (p) => p.confirmed
-    ) || queryDetails?.proposals?.[0];
+          className="bg-primary text-white"
+          onClick={() => {
+            const confirmedProposal = queryDetails?.proposals?.find(
+              (p) => p.confirmed
+            ) || queryDetails?.proposals?.[0];
 
-    if (!confirmedProposal?._id) {
-      toast.error("No proposal found for this query");
-      return;
-    }
+            if (!confirmedProposal?._id) {
+              toast.error("No proposal found for this query");
+              return;
+            }
 
-    navigate(
-      `/proposal-build/${confirmedProposal._id}/${queryDetails._id}`
-    );
-  }}
->
-  View Proposal
-</Button>
+            navigate(
+              `/proposal-build/${confirmedProposal._id}/${queryDetails._id}`
+            );
+          }}
+        >
+          View Proposal
+        </Button>
 
 
       </div>
@@ -802,14 +896,14 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
               {queryDetails?.count}
             </h1>
           </div>{" "}
-         <div className="flex flex-col">
-  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-    Enquiry For
-  </h1>
-  <h1 className="font-inter font-normal text-[15px] text-text-primary">
-    {queryDetails?.destination || "-"}
-  </h1>
-</div>
+          <div className="flex flex-col">
+            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+              Enquiry For
+            </h1>
+            <h1 className="font-inter font-normal text-[15px] text-text-primary">
+              {queryDetails?.destination || "-"}
+            </h1>
+          </div>
 
         </div>
       </div>
@@ -837,23 +931,23 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
             </h1>
           </div>
           <div className="flex flex-col">
-  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-    Nights
-  </h1>
-  <h1 className="font-inter font-normal text-[15px] text-text-primary">
-    {queryDetails?.fromDate && queryDetails?.toDate
-      ? Math.max(
-          daysFromDate(queryDetails.fromDate, queryDetails.toDate),
-          0
-        )
-      : 0}
-  </h1>
-</div>
+            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+              Nights
+            </h1>
+            <h1 className="font-inter font-normal text-[15px] text-text-primary">
+              {queryDetails?.fromDate && queryDetails?.toDate
+                ? Math.max(
+                  daysFromDate(queryDetails.fromDate, queryDetails.toDate),
+                  0
+                )
+                : 0}
+            </h1>
+          </div>
 
 
         </div>
 
-      
+
       </div>
 
       <div className="flex justify-between w-full">
@@ -868,50 +962,47 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
 
       <div className="flex flex-col gap-[10px]">
         {queryDetails?.vouchers?.length > 0 &&
-  queryDetails.vouchers.map((voucher) => (
+          queryDetails.vouchers.map((voucher) => (
 
-          <div className="flex border-1 p-2 border-border-color rounded-[20px] w-full justify-between">
-            <div className="flex h-full flex-row gap-[10px]">
-              <div className="h-full">
-                <CiFileOn size={40} className="h-[50px]" />
+            <div className="flex border-1 p-2 border-border-color rounded-[20px] w-full justify-between">
+              <div className="flex h-full flex-row gap-[10px]">
+                <div className="h-full">
+                  <CiFileOn size={40} className="h-[50px]" />
+                </div>
+
+                <div>
+                  <h3>Voucher - {formatDate(voucher?.createdAt)}</h3>
+                  <h1>ID : {voucher?.count}</h1>
+                </div>
               </div>
 
-              <div>
-                <h3>Voucher - {formatDate(voucher?.createdAt)}</h3>
-                <h1>ID : {voucher?.count}</h1>
+              <div className="flex flex-row flex-wrap gap-[20px]">
+                <Button
+                  onClick={() => {
+                    setViewVoucher(true);
+                    setSelectedVoucher(voucher);
+                  }}
+                  className="bg-primary text-white"
+                >
+                  View
+                </Button>
+                <Button
+                  onClick={() => {
+                    setEditVoucher(true);
+                    setSelectedVoucher(voucher);
+                  }}
+                >
+                  Edit
+                </Button>
               </div>
             </div>
-
-            <div className="flex flex-row flex-wrap gap-[20px]">
-              <Button
-                onClick={() => {
-                  setViewVoucher(true);
-                  setSelectedVoucher(voucher);
-                }}
-                className="bg-primary text-white"
-              >
-                View
-              </Button>
-              <Button
-                onClick={() => {
-                  setEditVoucher(true);
-                  setSelectedVoucher(voucher);
-                }}
-              >
-                Edit
-              </Button>
-            </div>
-          </div>
-        ))}
+          ))}
       </div>
 
       {addVoucher && (
         <AddVoucher
-          onClose={() => {
-      setAddVoucher(false);
-      refetchQueryDetails();   
-    }}
-          
+          onClose={() => setAddVoucher(false)}
+          refetchQueryDetails={refetchQueryDetails}
           queryDetails={queryDetails}
           defaultData={{}}
           hotels={[]}
@@ -926,6 +1017,7 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
         <EditVoucher
           onClose={() => setEditVoucher(false)}
           queryDetails={queryDetails}
+          refetchQueryDetails={refetchQueryDetails}
           voucherData={selectedVoucher} // pass full voucher object here
         />
       )}

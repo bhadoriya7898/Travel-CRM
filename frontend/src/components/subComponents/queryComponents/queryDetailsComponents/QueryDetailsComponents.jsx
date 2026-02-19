@@ -30,9 +30,9 @@ const QueryDetailsSection = ({ queryDetails, refetchQueryDetails }) => {
       console.log(payload);
       const res = await axiosInstance.post("query/create/note", payload);
       toast.success(res.data.message);
-      setAddNote(false);
       reset();
       refetchQueryDetails();
+      setAddNote(false);
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
@@ -107,17 +107,17 @@ const QueryDetailsSection = ({ queryDetails, refetchQueryDetails }) => {
             </h1>
           </div>
           <div className="flex flex-col">
-  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-    Travel Month
-  </h1>
-  <h1 className="font-inter font-normal text-[15px] text-text-primary">
-    {queryDetails?.fromDate
-      ? new Date(queryDetails.fromDate).toLocaleString("default", {
-          month: "long",
-        })
-      : "-"}
-  </h1>
-</div>
+            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+              Travel Month
+            </h1>
+            <h1 className="font-inter font-normal text-[15px] text-text-primary">
+              {queryDetails?.fromDate
+                ? new Date(queryDetails.fromDate).toLocaleString("default", {
+                  month: "long",
+                })
+                : "-"}
+            </h1>
+          </div>
 
         </div>
 
@@ -148,18 +148,18 @@ const QueryDetailsSection = ({ queryDetails, refetchQueryDetails }) => {
             </h1>
           </div>
           <div className="flex flex-col">
-  <h1 className="font-inter font-normal text-[15px] text-text-secondary">
-    Assign To
-  </h1>
-  <h1 className="font-inter font-normal text-[15px] text-text-primary">
-    {queryDetails?.assignTo?.length > 0
-  ? queryDetails.assignTo
-      .map(user => `${user.firstName} ${user.lastName}`)
-      .join(", ")
-  : "-"}
+            <h1 className="font-inter font-normal text-[15px] text-text-secondary">
+              Assign To
+            </h1>
+            <h1 className="font-inter font-normal text-[15px] text-text-primary">
+              {queryDetails?.assignTo?.length > 0
+                ? queryDetails.assignTo
+                  .map(user => `${user.firstName} ${user.lastName}`)
+                  .join(", ")
+                : "-"}
 
-  </h1>
-</div>
+            </h1>
+          </div>
 
         </div>
       </div>

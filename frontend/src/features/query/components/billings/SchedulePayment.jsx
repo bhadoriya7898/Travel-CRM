@@ -47,8 +47,8 @@ const SchedulePayment = ({
           }
         );
         toast.success(res.data.message);
-        onChange();
         refetchQueryDetails();
+        onChange();
       } else {
         // delete payload?._id
         delete payload?.billingId;
@@ -59,8 +59,8 @@ const SchedulePayment = ({
         );
 
         toast.success(res.data.message);
-        onChange();
         refetchQueryDetails();
+        onChange();
       }
     } catch (error) {
       const errorMessage =

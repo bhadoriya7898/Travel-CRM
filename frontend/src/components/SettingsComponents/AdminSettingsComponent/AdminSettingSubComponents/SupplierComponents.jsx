@@ -28,8 +28,8 @@ const AddSupplier = ({ onChange, branch, fetchSupplierDetails }) => {
         return;
       }
       toast.success(data.message);
-      onChange();
       fetchSupplierDetails();
+      onChange();
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
@@ -186,8 +186,8 @@ const EditSupplier = ({ onChange, data, branch, fetchSupplierDetails }) => {
       );
       toast.success(res.data.message);
 
-      onChange();
       fetchSupplierDetails();
+      onChange();
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
