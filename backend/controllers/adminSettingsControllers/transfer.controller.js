@@ -1,7 +1,7 @@
 import asyncHandler from "express-async-handler";
-import { Transfer } from "../../models/AdminSettings/transfer.js";
+import { Transfer, transferSchema } from "../../models/AdminSettings/transfer.js";
 import { deleteOldImage, getImagePath } from "../../utils/getImagePath.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { Branch, branchSchema } from "../../models/Branch/branch.js";
 import {
   parseExcelToJson,
   restructureTransferData,
@@ -9,8 +9,11 @@ import {
 import { transferPriceValidator } from "../../validators/adminSettingsValidators/transfer.validate.js";
 import { zodError } from "../../utils/zodError.js";
 import { isDateRangeWithin } from "../../utils/utils.js";
+import { supplierSchema } from "../../models/AdminSettings/supplier.js";
 
 export const addTransfer = asyncHandler(async (req, res) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
+
   if (!req.file) {
     throw new Error("Image is required !");
   }
@@ -31,6 +34,7 @@ export const addTransfer = asyncHandler(async (req, res) => {
 });
 
 export const updateTransferPrice = asyncHandler(async (req, res, next) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
   const { transferId } = req.params;
   const { _id } = req.body;
   if (_id) {
@@ -81,6 +85,8 @@ export const updateTransferPrice = asyncHandler(async (req, res, next) => {
 });
 
 export const editTransfer = asyncHandler(async (req, res) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
+
   const { _id } = req.body;
 
   const transferExist = await Transfer.findById(_id);
@@ -118,6 +124,8 @@ export const editTransfer = asyncHandler(async (req, res) => {
 });
 
 export const getTransfers = asyncHandler(async (req, res) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const transfers = await Transfer.find().populate({
       path: "branch",
@@ -143,6 +151,8 @@ export const getTransfers = asyncHandler(async (req, res) => {
 });
 
 export const getTransfersByBranch = asyncHandler(async (req, res) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
+
   const { branch } = req.params;
   if (!branch) {
     throw new Error("Branch is required !");
@@ -159,6 +169,8 @@ export const getTransfersByBranch = asyncHandler(async (req, res) => {
 });
 
 export const getTransfersByBranchAndDate = asyncHandler(async (req, res) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
+
   const { branch, date } = req.query;
   if (!branch || !date) throw new Error("Branch and date is required !");
 
@@ -185,6 +197,10 @@ export const getTransfersByBranchAndDate = asyncHandler(async (req, res) => {
 });
 
 export const addTransfersByExcel = asyncHandler(async (req, res) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Supplier = await req.getTenantModel("Supplier", supplierSchema);
+
   if (!req.file || !req.file.buffer) {
     throw new Error("File not found. Please reupload !");
   }
@@ -199,7 +215,7 @@ export const addTransfersByExcel = asyncHandler(async (req, res) => {
   }
 
   const branchExist = await Branch.findById(branchId);
-  const supplierExist = await Branch.findById(supplierId);
+  const supplierExist = await Supplier.findById(supplierId);
 
   if (!branchExist) {
     throw new Error("Branch does not exist !");
@@ -227,6 +243,8 @@ export const addTransfersByExcel = asyncHandler(async (req, res) => {
 });
 
 export const deleteTransfer = asyncHandler(async (req, res) => {
+  const Transfer = await req.getTenantModel("Transfer", transferSchema);
+
   if (!req.body._id) {
     throw new Error("Id not found !");
   }
