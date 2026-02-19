@@ -57,9 +57,12 @@ const QueryStatsCardsRow = ({ dashboardDetails, formattedDate }) => {
                   {stats?.proposalSent || 0}
                 </h3>
               </span>
-              <span className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]">
+              <Link
+                to="/queries?status=proposal_sent"
+                className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]"
+              >
                 <LuSquareArrowOutUpRight className="h-full w-full" />
-              </span>
+              </Link>
             </div>
           </div>
 
@@ -73,9 +76,12 @@ const QueryStatsCardsRow = ({ dashboardDetails, formattedDate }) => {
                   {stats?.totalProposalConfirmed || 0}
                 </h3>
               </span>
-              <span className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]">
+              <Link
+                to="/queries?status=confirmed"
+                className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]"
+              >
                 <LuSquareArrowOutUpRight className="h-full w-full" />
-              </span>
+              </Link>
             </div>
           </div>
 
@@ -89,9 +95,12 @@ const QueryStatsCardsRow = ({ dashboardDetails, formattedDate }) => {
                   {stats?.totalQueryConfirmed || 0}
                 </h3>
               </span>
-              <span className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]">
+              <Link
+                to="/queries?status=confirmed"
+                className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]"
+              >
                 <LuSquareArrowOutUpRight className="h-full w-full" />
-              </span>
+              </Link>
             </div>
           </div>
 
@@ -105,9 +114,12 @@ const QueryStatsCardsRow = ({ dashboardDetails, formattedDate }) => {
                   {stats?.totalQueryLost || 0}
                 </h3>
               </span>
-              <span className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]">
+              <Link
+                to="/queries?status=cancelled"
+                className="w-[46px] h-[46px] bg-secondery p-[5px] flex items-center justify-center rounded-[10px]"
+              >
                 <LuSquareArrowOutUpRight className="h-full w-full" />
-              </span>
+              </Link>
             </div>
           </div>
         </div>
