@@ -1,4 +1,6 @@
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import axiosInstance from "../../../../utils/axiosInstance";
 import Editor from "../../../majorComponent/Editor";
 import InputBox from "../../../ui/InputBox";
 import Selector from "../../../ui/Selector";
@@ -20,6 +22,38 @@ const EditAccommodationForm = ({
     handleSubmit,
     formState: { isSubmitting, errors },
   } = useForm({ defaultValues: { ...defaultData } });
+
+  const [roomTypesData, setRoomTypesData] = useState([]);
+  const [mealPlansData, setMealPlansData] = useState([]);
+
+  useEffect(() => {
+    // Fetch Room Types
+    const fetchRoomTypes = async () => {
+      try {
+        const { data } = await axiosInstance.get("admin-settings/room-type/get");
+        if (data.success) {
+          setRoomTypesData(data.roomTypes.map(rt => ({ label: rt.name, value: rt.name })));
+        }
+      } catch (error) {
+        console.error("Error fetching room types:", error);
+      }
+    };
+
+    // Fetch Meal Plans
+    const fetchMealPlans = async () => {
+      try {
+        const { data } = await axiosInstance.get("admin-settings/meal-plan/get");
+        if (data.success) {
+          setMealPlansData(data.mealPlans.map(mp => ({ label: mp.name, value: mp.name })));
+        }
+      } catch (error) {
+        console.error("Error fetching meal plans:", error);
+      }
+    };
+
+    fetchRoomTypes();
+    fetchMealPlans();
+  }, []);
 
   const onFormSubmit = async (data) => {
     const payload = {
@@ -77,39 +111,47 @@ const EditAccommodationForm = ({
             options={
               defaultData?.insertionType === "auto"
                 ? [
-                    {
-                      label: String(defaultData.category),
-                      value: defaultData.category,
-                    },
-                  ]
+                  {
+                    label: String(defaultData.category),
+                    value: defaultData.category,
+                  },
+                ]
                 : [
-                    { label: "1", value: 1 },
-                    { label: "2", value: 2 },
-                    { label: "3", value: 3 },
-                    { label: "4", value: 4 },
-                    { label: "5", value: 5 },
-                  ]
+                  { label: "1", value: 1 },
+                  { label: "2", value: 2 },
+                  { label: "3", value: 3 },
+                  { label: "4", value: 4 },
+                  { label: "5", value: 5 },
+                ]
             }
             className={"!w-full"}
             required
           />
 
-          <InputBox
+          <Selector
             id={"roomType"}
-            label={"Room Type"}
+            label="Room Type"
+            control={control}
             register={register}
-            type="text"
-            placeholder="--"
-            isfrezz={defaultData?.insertionType === "auto"}
+            setValue={setValue}
+            options={roomTypesData}
+            defaultValue={defaultData?.roomType}
+            // isfrezz={defaultData?.insertionType === "auto"}
+            required
+            className={"!max-w-full"}
           />
 
-          <InputBox
+          <Selector
             id={"mealPlan"}
-            label={"Meal Plan"}
+            label="Meal Plan"
+            control={control}
             register={register}
-            type="text"
-            placeholder="--"
-            isfrezz={defaultData?.insertionType === "auto"}
+            setValue={setValue}
+            options={mealPlansData}
+            defaultValue={defaultData?.mealPlan}
+            // isfrezz={defaultData?.insertionType === "auto"}
+            required
+            className={"!max-w-full"}
           />
         </div>
         <div className="w-full flex flex-col justify-between gap-[20px]   px-[10px] py-[20px]  rounded-[20px] bg-secondery flex-wrap md:flex-wrap">

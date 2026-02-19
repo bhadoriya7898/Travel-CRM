@@ -179,16 +179,39 @@ const ActivityForm = ({
               className="!w-full"
               required
             />
-            <InputBox
-              id="name"
-              label="Activity Name"
-              register={register}
-              type="text"
-              isfrezz={selectedSuggestion?.name}
-              className="!w-full"
-              registerOptions={{ required: "Activity name is required" }}
-              errorMessage={errors?.name?.message}
-            />
+            {suggestionsData && suggestionsData.length > 0 ? (
+              <Selector
+                control={control}
+                id="name"
+                label="Activity Name"
+                register={register}
+                setValue={setValue}
+                options={suggestionsData.map((a) => ({
+                  label: a.name,
+                  value: a.name,
+                }))}
+                onChange={(name) => {
+                  const activity = suggestionsData.find((a) => a.name === name);
+                  if (activity) {
+                    setSelectedSuggestion(activity);
+                  }
+                }}
+                className="!w-full"
+                required
+              />
+            ) : (
+              <InputBox
+                id="name"
+                label="Activity Name"
+                register={register}
+                type="text"
+                isfrezz={selectedSuggestion?.name}
+                className="!w-full"
+                defaultValue={selectedSuggestion?.name}
+                registerOptions={{ required: "Activity name is required" }}
+                errorMessage={errors?.name?.message}
+              />
+            )}
           </div>
 
           <div className="w-full flex flex-col justify-between gap-[20px] px-[10px] py-[20px] rounded-[20px] bg-secondery flex-wrap md:flex-wrap">

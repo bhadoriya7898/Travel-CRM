@@ -58,7 +58,7 @@ const QueryDetails = () => {
       </div>
 
       <div className="flex flex-wrap w-full">
-        <div className="flex flex-row gap-[20px] w-full flex-wrap">
+        <div className="flex flex-row gap-[20px] w-full">
           <QueryNavBars
             setActiveTab={setActiveTab}
             activeTab={activeTab}
@@ -66,9 +66,9 @@ const QueryDetails = () => {
           />
 
           <div
-            className={`${
-              isMediumDevice ? "flex" : "flex-1"
-            } border-1 border-border-color rounded-[20px] p-[20px] w-full`}
+            className={`${isMediumDevice ? "flex" : "flex-1"} 
+border border-border-color rounded-[20px] p-[20px] 
+min-w-0`}
           >
             {activeTab === "queryDetails" && (
               <QueryDetailsSection

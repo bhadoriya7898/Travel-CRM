@@ -35,7 +35,7 @@ const ModalContainer = ({ children, id = "", className = "" }) => {
     <div
       id={id}
       className={`fixed inset-0 flex justify-center items-start flex-wrap
-      backdrop-blur-[8px] bg-black/50 z-[9999] overflow-y-auto py-[80px] px-[10px] ${className}`}
+      backdrop-blur-[8px] bg-black/50 !z-[99999] overflow-y-auto py-[80px] px-[10px] ${className}`}
     >
       {children}
     </div>,

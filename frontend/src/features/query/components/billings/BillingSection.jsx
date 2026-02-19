@@ -253,7 +253,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
   }, [billings]);
 
   return (
-    <div className="w-full flex flex-col gap-[20px]">
+    <div className="w-full flex flex-col gap-[20px] min-w-0">
       <div className="flex items-center justify-between gap-4">
         <h2 className="font-outfit font-semibold text-xl text-text-primary">
           Billing
@@ -304,23 +304,23 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
       </div>
 
       {/* Table + invoice */}
-      <div className="w-full rounded-2xl border border-border-color bg-white p-4 space-y-4">
-        <TableLayout columns={tbColumns} className="w-full">
+      <div className="w-full overflow-x-auto">
+        <TableLayout columns={tbColumns} className="min-w-[1000px]">
+
           {billings.map((row) => (
             <tr key={row._id} className="h-10">
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
-                  className="text-sm text-text-primary align-middle whitespace-nowrap px-2 py-2"
+                  className="text-sm text-text-primary align-middle px-2 py-2 break-words"
                 >
                   {col.key === "status" ? (
                     row.status && (
                       <Button
-                        className={`!py-1 px-2 text-xs rounded-full ${
-                          row.status === "paid"
+                        className={`!py-1 px-2 text-xs rounded-full ${row.status === "paid"
                             ? "bg-green-100 text-green-700"
                             : "bg-red-100 text-red-700"
-                        } capitalize`}
+                          } capitalize`}
                       >
                         {row.status}
                       </Button>

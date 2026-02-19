@@ -33,6 +33,8 @@ const AccommodationForm = ({
   const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(null);
   const [selectedPrice, setSelectedPrice] = useState(null);
   const [insertionType, setInsertionType] = useState("manual");
+  const [roomTypesData, setRoomTypesData] = useState([]);
+  const [mealPlansData, setMealPlansData] = useState([]);
 
   const onFormSubmit = async (data) => {
     if (
@@ -133,6 +135,34 @@ const AccommodationForm = ({
       };
       getSuggestions();
     }
+
+    // Fetch Room Types
+    const fetchRoomTypes = async () => {
+      try {
+        const { data } = await axiosInstance.get("admin-settings/room-type/get");
+        if (data.success) {
+          setRoomTypesData(data.roomTypes.map(rt => ({ label: rt.name, value: rt.name })));
+        }
+      } catch (error) {
+        console.error("Error fetching room types:", error);
+      }
+    };
+
+    // Fetch Meal Plans
+    const fetchMealPlans = async () => {
+      try {
+        const { data } = await axiosInstance.get("admin-settings/meal-plan/get");
+        if (data.success) {
+          setMealPlansData(data.mealPlans.map(mp => ({ label: mp.name, value: mp.name })));
+        }
+      } catch (error) {
+        console.error("Error fetching meal plans:", error);
+      }
+    };
+
+    fetchRoomTypes();
+    fetchMealPlans();
+
   }, [branch, selectedDate]);
 
   useEffect(() => {
@@ -261,17 +291,39 @@ const AccommodationForm = ({
               required
             />
 
-            <InputBox
-              id={"name"}
-              label={"Hotel Name"}
-              register={register}
-              type="text"
-              isfrezz={selectedSuggestion?.name}
-              placeholder="Hotel Name"
-              defaultValue={selectedSuggestion?.name}
-              registerOptions={{ required: "Hotel name is required" }}
-              errorMessage={errors?.name?.message}
-            />
+            {suggestionsData && suggestionsData.length > 0 ? (
+              <Selector
+                control={control}
+                id={"name"}
+                label="Hotel Name"
+                register={register}
+                setValue={setValue}
+                options={suggestionsData.map((h) => ({
+                  label: h.name,
+                  value: h.name,
+                }))}
+                onChange={(name) => {
+                  const hotel = suggestionsData.find((h) => h.name === name);
+                  if (hotel) {
+                    setSelectedSuggestion(hotel);
+                  }
+                }}
+                className={"!max-w-full"}
+                required
+              />
+            ) : (
+              <InputBox
+                id={"name"}
+                label={"Hotel Name"}
+                register={register}
+                type="text"
+                isfrezz={selectedSuggestion?.name}
+                placeholder="Hotel Name"
+                defaultValue={selectedSuggestion?.name}
+                registerOptions={{ required: "Hotel name is required" }}
+                errorMessage={errors?.name?.message}
+              />
+            )}
 
             <Selector
               control={control}
@@ -282,24 +334,24 @@ const AccommodationForm = ({
               options={
                 selectedSuggestion?.category
                   ? [
-                      {
-                        label: String(selectedSuggestion.category),
-                        value: selectedSuggestion.category,
-                      },
-                    ]
+                    {
+                      label: String(selectedSuggestion.category),
+                      value: selectedSuggestion.category,
+                    },
+                  ]
                   : [
-                      { label: "1", value: 1 },
-                      { label: "2", value: 2 },
-                      { label: "3", value: 3 },
-                      { label: "4", value: 4 },
-                      { label: "5", value: 5 },
-                    ]
+                    { label: "1", value: 1 },
+                    { label: "2", value: 2 },
+                    { label: "3", value: 3 },
+                    { label: "4", value: 4 },
+                    { label: "5", value: 5 },
+                  ]
               }
               className={"!w-full"}
               required
             />
             {selectedSuggestion?.price &&
-            selectedSuggestion.price.length > 1 ? (
+              selectedSuggestion.price.length > 1 ? (
               <Selector
                 id={"roomType"}
                 label="Room Type"
@@ -312,29 +364,31 @@ const AccommodationForm = ({
                 required
               />
             ) : (
-              <InputBox
+              <Selector
                 id={"roomType"}
-                label={"Room Type"}
+                label="Room Type"
+                control={control}
                 register={register}
-                type="text"
-                placeholder="--"
-                isfrezz={selectedSuggestion?.price?.[0]?.roomType?.name}
-                defaultValue={
-                  selectedSuggestion?.price?.[0]?.roomType?.name || ""
-                }
+                setValue={setValue}
+                options={roomTypesData}
+                defaultValue={selectedSuggestion?.price?.[0]?.roomType?.name}
+                // isfrezz={selectedSuggestion?.price?.[0]?.roomType?.name}
+                required
+                className={"!w-full"}
               />
             )}
 
-            <InputBox
+            <Selector
               id={"mealPlan"}
-              label={"Meal Plan"}
+              label="Meal Plan"
+              control={control}
               register={register}
-              type="text"
-              placeholder="--"
-              isfrezz={selectedSuggestion?.price?.[0]?.mealPlan?.name}
-              defaultValue={
-                selectedSuggestion?.price?.[0]?.mealPlan?.name || ""
-              }
+              setValue={setValue}
+              options={mealPlansData}
+              defaultValue={selectedSuggestion?.price?.[0]?.mealPlan?.name}
+              // isfrezz={selectedSuggestion?.price?.[0]?.mealPlan?.name}
+              required
+              className={"!w-full"}
             />
           </div>
           <div className="w-full flex flex-col justify-between gap-[20px]   px-[10px] py-[20px]  rounded-[20px] bg-secondery flex-wrap md:flex-wrap">
@@ -439,8 +493,8 @@ const AccommodationForm = ({
               max={
                 itinerariesDetails?.endDate
                   ? new Date(itinerariesDetails.endDate)
-                      .toISOString()
-                      .split("T")[0]
+                    .toISOString()
+                    .split("T")[0]
                   : ""
               }
               type="date"

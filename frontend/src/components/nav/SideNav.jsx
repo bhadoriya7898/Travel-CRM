@@ -59,7 +59,8 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
           fixed left-0 h-full bg-white z-[80] border-r border-border-color
           transition-all duration-300 ease-in-out shadow-lg lg:shadow-none
           overflow-y-auto overflow-x-hidden scrollbar-none
-          ${isMaximize ? "w-[280px]" : "w-0 lg:w-[90px]"}
+          ${isMaximize ? "w-[280px]" : "w-[90px]"}
+
           ${isMaximize ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
           p-2 pr-[20px] 
           flex flex-row items-start
@@ -79,11 +80,10 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
                     item.title === "Report" ? isReportPathActive() : isActive;
                   return (
                     <span
-                      className={`flex items-center justify-center h-[43px] w-[43px] rounded-full p-[7px] text-[20px] ${
-                        currentActive
+                      className={`flex items-center justify-center h-[43px] w-[43px] rounded-full p-[7px] text-[20px] ${currentActive
                           ? "bg-secondery text-primary"
                           : "text-text-secondary "
-                      }`}
+                        }`}
                     >
                       <item.icon className="h-full w-full " />
                     </span>
@@ -100,9 +100,8 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
 
           {/* Labels Column */}
           <div
-            className={`flex flex-col gap-[17px] pl-[5px] w-full ${
-              isMaximize ? "opacity-100" : "opacity-0 hidden"
-            }`}
+            className={`flex flex-col gap-[17px] pl-[5px] w-full ${isMaximize ? "opacity-100" : "opacity-0 hidden"
+              }`}
             style={{ overflow: "visible" }}
           >
             {NavItems.map((item) => {
@@ -117,11 +116,10 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
               // Common inner content
               const InnerContent = (
                 <span
-                  className={`block p-[7px] rounded-[10px] cursor-pointer text-[20px] font-outfit whitespace-nowrap ${
-                    currentActive && !item.subNav
+                  className={`block p-[7px] rounded-[10px] cursor-pointer text-[20px] font-outfit whitespace-nowrap ${currentActive && !item.subNav
                       ? "bg-secondery text-primary font-bold "
                       : "font-medium text-text-secondary"
-                  }`}
+                    }`}
                 >
                   {item.title}
 
@@ -133,10 +131,9 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
                           key={subItem.path}
                           to={subItem.path}
                           className={({ isActive }) =>
-                            `${
-                              isActive
-                                ? "text-primary font-semibold"
-                                : "text-text-secondary"
+                            `${isActive
+                              ? "text-primary font-semibold"
+                              : "text-text-secondary"
                             } 
                              font-outfit text-[16px] max-w-full hover:text-primary transition-colors block py-1`
                           }

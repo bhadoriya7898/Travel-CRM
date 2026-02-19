@@ -272,19 +272,41 @@ const TransportationForm = ({
               />
             )}
 
-            <InputBox
-              id="name"
-              label="Name"
-              register={register}
-              type="text"
-              placeholder="--"
-              className="!w-full"
-              isfrezz={selectedSuggestion?.name}
-              registerOptions={{
-                required: "Transport name is required",
-              }}
-              errorMessage={errors?.name?.message}
-            />
+            {suggestionsData && suggestionsData.length > 0 ? (
+              <Selector
+                control={control}
+                id="name"
+                label="Transport Name"
+                register={register}
+                setValue={setValue}
+                options={suggestionsData.map((t) => ({
+                  label: t.name,
+                  value: t.name,
+                }))}
+                onChange={(name) => {
+                  const transport = suggestionsData.find((t) => t.name === name);
+                  if (transport) {
+                    setSelectedSuggestion(transport);
+                  }
+                }}
+                className="!w-full"
+                required
+              />
+            ) : (
+              <InputBox
+                id="name"
+                label="Name"
+                register={register}
+                type="text"
+                placeholder="--"
+                className="!w-full"
+                isfrezz={selectedSuggestion?.name}
+                registerOptions={{
+                  required: "Transport name is required",
+                }}
+                errorMessage={errors?.name?.message}
+              />
+            )}
           </div>
 
           {selectedType === "PVT" ? (

@@ -5,7 +5,8 @@ const TableLayout = ({ columns, children, className, variant = "classic" }) => {
         className={`w-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm ${className}`}
       >
         <div className="overflow-x-auto">
-          <table className="min-w-full w-full text-sm text-left">
+          <table className="w-max min-w-full text-sm text-left">
+
             <thead className="bg-primary/5 border-b border-gray-200 h-12">
               <tr>
                 {columns.map((col) => (
@@ -31,7 +32,7 @@ const TableLayout = ({ columns, children, className, variant = "classic" }) => {
     <div
       className={`overflow-x-auto max-w-[100%] p-[17px] gap-[25px] rounded-[17px] bg-primary/5 ${className} `}
     >
-      <table className="min-w-full w-full text-left border-separate border-spacing-y-[15px] border-spacing-x-[20px] ">
+      <table className="w-max min-w-full text-left border-separate border-spacing-y-[15px] border-spacing-x-[20px] ">
         <thead className="text-start border-b-2 border-border-color border-dashed h-[38px] ">
           <tr className="h-[21px]">
             {columns.map((col) => (
