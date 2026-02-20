@@ -1,7 +1,14 @@
 import asyncHandler from "express-async-handler";
-import { Query } from "../../models/Query/query.js";
+import { querySchema } from "../../models/Query/query.js";
+import { userSchema } from "../../models/User/user.js";
+import { branchSchema } from "../../models/Branch/branch.js";
+import { itinerarySchema } from "../../models/Itinerary/itinerary.js";
 
 export const getMisReport = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+  await req.getTenantModel("User", userSchema);
+  await req.getTenantModel("Branch", branchSchema);
+  await req.getTenantModel("Itinerary", itinerarySchema);
   const { fromDate, toDate } = req.query;
   let from = fromDate ? new Date(fromDate) : null;
   let to = toDate ? new Date(toDate) : null;
@@ -55,7 +62,14 @@ export const getMisReport = asyncHandler(async (req, res) => {
       });
       const report = {
         sr: query.count,
-        bookedBy: query.assignTo?.firstName || query.user?.firstName || "N/A",
+        bookedBy:
+          query.assignTo?.length > 0
+            ? `${query.assignTo[0].firstName} ${
+                query.assignTo[0].lastName || ""
+              }`
+            : query.user
+            ? `${query.user.firstName} ${query.user.lastName || ""}`
+            : "N/A",
         email: query.email,
         mobile: query.mobile,
         bookingDate: query.fromDate,

@@ -1,8 +1,11 @@
 import asyncHandler from "express-async-handler";
 import dayjs from "dayjs";
-import { Query } from "../../models/Query/query.js";
+import { querySchema } from "../../models/Query/query.js";
+import { leadSourceSchema } from "../../models/AdminSettings/leadSource.js";
 
 export const getProfitLossData = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+  await req.getTenantModel("LeadSource", leadSourceSchema);
   const { fromDate, toDate } = req.query;
   let from = fromDate ? new Date(fromDate) : null;
   let to = toDate ? new Date(toDate) : null;
@@ -10,6 +13,7 @@ export const getProfitLossData = asyncHandler(async (req, res) => {
 
   let queries = [];
   if (req.userAuth.userType === "admin") {
+    console.log("Fetching all queries for admin branch");
     queries = await Query.find({})
       .populate({
         path: "leadSource",
@@ -66,7 +70,7 @@ export const getProfitLossData = asyncHandler(async (req, res) => {
       const queryData = {
         count: query.count,
         client: `${query.firstName} ${query.lastName}`,
-        source: query.leadSource.name,
+        source: query.leadSource?.name || "N/A",
         package: proposal ? proposal.itinerary.itineraryName : "N/A",
         destination: query.destination,
         pax: Number(query.adult) + Number(query.child) + Number(query.infant),
@@ -105,6 +109,8 @@ export const getProfitLossData = asyncHandler(async (req, res) => {
 });
 
 export const getProfitLossDataByBranch = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+  await req.getTenantModel("LeadSource", leadSourceSchema);
   const { fromDate, toDate } = req.query;
   const { branchId } = req.params;
   let from = fromDate ? new Date(fromDate) : null;
@@ -172,7 +178,7 @@ export const getProfitLossDataByBranch = asyncHandler(async (req, res) => {
       const queryData = {
         count: query.count,
         client: `${query.firstName} ${query.lastName}`,
-        source: query.leadSource.name,
+        source: query.leadSource?.name || "N/A",
         package: proposal ? proposal.itinerary.itineraryName : "N/A",
         destination: query.destination,
         pax: Number(query.adult) + Number(query.child) + Number(query.infant),

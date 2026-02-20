@@ -1,9 +1,11 @@
 import asyncHandler from "express-async-handler";
-import { Query } from "../../models/Query/query.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { querySchema } from "../../models/Query/query.js";
+import { branchSchema } from "../../models/Branch/branch.js";
 import { checkNumber } from "../../utils/utils.js";
 
 export const getNotesReport = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
   const { fromDate, toDate } = req.query;
   let from = fromDate ? new Date(fromDate) : null;
   let to = toDate ? new Date(toDate) : null;

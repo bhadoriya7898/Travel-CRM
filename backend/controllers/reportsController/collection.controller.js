@@ -1,7 +1,12 @@
 import asyncHandler from "express-async-handler";
-import { Query } from "../../models/Query/query.js";
+import { querySchema } from "../../models/Query/query.js";
+import { branchSchema } from "../../models/Branch/branch.js";
+import { leadSourceSchema } from "../../models/AdminSettings/leadSource.js";
 
 export const getCollectionReports = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+  await req.getTenantModel("Branch", branchSchema);
+  await req.getTenantModel("LeadSource", leadSourceSchema);
   const { fromDate, toDate } = req.query;
   let from = fromDate ? new Date(fromDate) : null;
   let to = toDate ? new Date(toDate) : null;
@@ -75,6 +80,9 @@ export const getCollectionReports = asyncHandler(async (req, res) => {
 });
 
 export const getCollectionReportsByBranch = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+  await req.getTenantModel("Branch", branchSchema);
+  await req.getTenantModel("LeadSource", leadSourceSchema);
   const { fromDate, toDate } = req.query;
   const { branchId } = req.params;
   let from = fromDate ? new Date(fromDate) : null;

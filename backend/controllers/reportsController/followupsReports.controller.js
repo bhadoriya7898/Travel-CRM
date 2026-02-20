@@ -1,8 +1,14 @@
 import asyncHandler from "express-async-handler";
-import { Followup } from "../../models/Followup/followup.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { followupSchema } from "../../models/Followup/followup.js";
+import { branchSchema } from "../../models/Branch/branch.js";
+import { querySchema } from "../../models/Query/query.js";
+import { userSchema } from "../../models/User/user.js";
 
 export const getFollowupsReports = asyncHandler(async (req, res) => {
+  const Followup = await req.getTenantModel("Followup", followupSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  await req.getTenantModel("Query", querySchema);
+  await req.getTenantModel("User", userSchema);
   const { fromDate, toDate } = req.query;
   let from = fromDate ? new Date(fromDate) : null;
   let to = toDate ? new Date(toDate) : null;
@@ -15,6 +21,10 @@ export const getFollowupsReports = asyncHandler(async (req, res) => {
       path: "branch",
       model: "Branch",
     },
+  }).populate({
+    path: "assignTo",
+    model: "User",
+    select: "firstName lastName",
   });
   const branches = await Branch.find({});
   const reportsByBranch = branches.map((br) => ({
@@ -46,7 +56,9 @@ export const getFollowupsReports = asyncHandler(async (req, res) => {
         details: follow.description,
         reminder: follow.reminder ? "Yes" : "No",
         status: follow.confirmed ? "Confirmed" : "Not confirmed",
-        assigned: "N/A",
+        assigned: follow.assignTo
+          ? `${follow.assignTo.firstName} ${follow.assignTo.lastName || ""}`
+          : "N/A",
         branch: follow.query.branch,
       };
       reportsByBranch[idx].reports.push(report);

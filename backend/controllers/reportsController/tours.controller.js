@@ -1,8 +1,12 @@
 import asyncHandler from "express-async-handler";
-import { Query } from "../../models/Query/query.js";
-import { Branch } from "../../models/Branch/branch.js";
+import { querySchema } from "../../models/Query/query.js";
+import { branchSchema } from "../../models/Branch/branch.js";
+import { itinerarySchema } from "../../models/Itinerary/itinerary.js";
 
 export const getToursReport = asyncHandler(async (req, res) => {
+  const Query = await req.getTenantModel("Query", querySchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  await req.getTenantModel("Itinerary", itinerarySchema);
   const { fromDate, toDate } = req.query;
   let from = fromDate ? new Date(fromDate) : null;
   let to = toDate ? new Date(toDate) : null;

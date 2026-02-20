@@ -1,7 +1,12 @@
 import asyncHandler from "express-async-handler";
-import { Attendance } from "../../models/Reports/attendance.js";
+import { attendanceSchema } from "../../models/Reports/attendance.js";
+import { userSchema } from "../../models/User/user.js";
+import { branchSchema } from "../../models/Branch/branch.js";
 
 export const getAttendances = asyncHandler(async (req, res) => {
+  const Attendance = await req.getTenantModel("Attendance", attendanceSchema);
+  await req.getTenantModel("User", userSchema);
+  await req.getTenantModel("Branch", branchSchema);
   const { range } = req.query;
   const now = new Date();
   let startDate, endDate;

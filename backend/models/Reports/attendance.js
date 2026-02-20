@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 
-const attendanceSchema = new Schema(
+export const attendanceSchema = new Schema(
   {
     user: {
       type: mongoose.Types.ObjectId,
