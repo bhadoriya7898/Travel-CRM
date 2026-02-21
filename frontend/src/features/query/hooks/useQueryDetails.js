@@ -15,8 +15,19 @@ export const useQueryDetails = () => {
 
   const [editQuery, setEditQuery] = useState(false);
   const [queryDetails, setQueryDetails] = useState(null);
-  const [activeTab, setActiveTab] = useState(null);
   const [queryStatus, setQueryStatus] = useState(null);
+
+  const [activeTab, _setActiveTab] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get("active") || "queryDetails";
+  });
+
+  const setActiveTab = (tab) => {
+    _setActiveTab(tab);
+    const obj = new URLSearchParams(location.search);
+    obj.set("active", tab);
+    navigate(`${location.pathname}?${obj.toString()}`, { replace: true });
+  };
 
   const isMediumDevice = useMediaQuery({ maxWidth: "1350px" });
 
@@ -32,18 +43,16 @@ export const useQueryDetails = () => {
   };
 
   const handleWhatsappShare = (id) => {
-    const queryLink = `${
-      import.meta.env.VITE_FRONTEND_URL
-    }queries/queries-details/${id}`;
+    const queryLink = `${import.meta.env.VITE_FRONTEND_URL
+      }queries/queries-details/${id}`;
     const message = `Check this query: ${queryLink}`;
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 
   const handleEmailShare = (id) => {
-    const queryLink = `${
-      import.meta.env.VITE_FRONTEND_URL
-    }queries/queries-details/${id}`;
+    const queryLink = `${import.meta.env.VITE_FRONTEND_URL
+      }queries/queries-details/${id}`;
 
     const subject = "Check this query";
     const body = `Hi,%0A%0AI wanted to share this query with you:%0A${queryLink}%0A%0ABest regards.`;
@@ -72,16 +81,16 @@ export const useQueryDetails = () => {
     }
   };
 
-  // sync activeTab with URL ?active=
+  // sync activeTab with URL ?active= for Back button pushes and empty strings
   useEffect(() => {
     const obj = new URLSearchParams(location.search);
     const active = obj.get("active");
 
-    if (activeTab) {
-      obj.set("active", activeTab);
+    if (!active) {
+      obj.set("active", "queryDetails");
       navigate(`${location.pathname}?${obj.toString()}`, { replace: true });
-    } else if (active && QUERY_ACTIVE_TABS.includes(active)) {
-      setActiveTab(active);
+    } else if (active !== activeTab) {
+      _setActiveTab(active);
     }
   }, [location.search, activeTab, location.pathname, navigate]);
 

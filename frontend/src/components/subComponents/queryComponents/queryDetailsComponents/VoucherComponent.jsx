@@ -135,7 +135,12 @@ We are delighted to confirm your reservation as follows:`
           selectedHotel.checkInDate,
           selectedHotel.checkOutDate
         );
-        setValue("nights", Math.max(totalDays - 1, 0));
+
+        const nights = totalDays > 0 ? totalDays - 1 : 0;
+
+        setValue("nights", nights);
+
+
       }
 
 
@@ -934,12 +939,17 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
             </h1>
             <h1 className="font-inter font-normal text-[15px] text-text-primary">
               {queryDetails?.fromDate && queryDetails?.toDate
-                ? Math.max(
-                  daysFromDate(queryDetails.fromDate, queryDetails.toDate),
-                  0
-                )
+                ? (() => {
+                  const totalDays = daysFromDate(
+                    queryDetails.fromDate,
+                    queryDetails.toDate
+                  );
+
+                  return totalDays > 0 ? totalDays - 1 : 0;
+                })()
                 : 0}
             </h1>
+
           </div>
 
 

@@ -96,49 +96,45 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
     const { pricing, priceDetails } = itinerary;
 
     const extraMarkup = priceDetails?.extraMarkup || 0;
-    const totalMarkup = priceDetails?.totalMarkup || 0;
-    const totalMarkupAmount = extraMarkup + totalMarkup;
-
-    // Total items count
-    const totalItemsCount = pricing?.reduce(
-      (acc, item) => acc + (item.itemList?.length || 0),
-      0
-    ) || 1;
-
-    // Equal markup per item
-    const markupPerItem = totalMarkupAmount / totalItemsCount;
-
     const items = [];
+
+    // Calculate absolute network denominator to distribute ExtraMarkup proportionally
+    const globalTotalNet = pricing?.reduce(
+      (acc, categoryBuild) => acc + (categoryBuild.price?.totalNet || 0), 0
+    ) || 1;
 
     pricing?.forEach(({ category, price, itemList }) => {
       if (!price || !category) return;
 
       const quantity = itemList?.length || 1;
+      const itemNet = price.totalNet || 0;
+      const itemCategoryMarkup = price.totalMarkupValue || 0;
 
-      const baseAmount = price.total || 0;
+      // Proportional Weighting Mechanism
+      const itemWeight = itemNet / globalTotalNet;
+      const itemExtraMarkup = extraMarkup * itemWeight;
 
-      // Add equal markup portion
-      const adjustedAmount = baseAmount + (markupPerItem * quantity);
+      // Item absorbs its net cost PLUS category markup PLUS its proportional share of extra markup
+      const itemInvoiceAmount = itemNet + itemCategoryMarkup + itemExtraMarkup;
 
-      const adjustedRate = adjustedAmount / quantity;
-      const roundedRate = Math.round(adjustedRate);
-      const roundedAmount = roundedRate * quantity;
+      const ratePerQuantity = Math.round(itemInvoiceAmount / quantity);
+      const roundedAmount = ratePerQuantity * quantity;
 
       items.push({
         description: category.charAt(0).toUpperCase() + category.slice(1),
         quantity,
-        rate: roundedRate,
+        rate: ratePerQuantity,
         amount: roundedAmount,
       });
     });
 
     let subtotal = items.reduce((sum, i) => sum + i.amount, 0);
 
-    const taxAmount = getTotal(priceDetails?.totalTax) || 0;
-    const discountAmount = priceDetails?.totalDiscount || 0;
-    const totalAmountInv = priceDetails?.finalPrice || subtotal;
+    const taxAmount = Math.round(priceDetails?.totalTax || 0);
+    const discountAmount = Math.round(priceDetails?.totalDiscount || 0);
+    const totalAmountInv = Math.round(priceDetails?.finalPrice || 0);
 
-    // FIX ROUNDING DIFFERENCE
+    // FIX ROUNDING DIFFERENCE AGAINST THE TRUE PROPOSAL FINAL PRICE
     const calculatedTotal = subtotal - discountAmount + taxAmount;
     const difference = totalAmountInv - calculatedTotal;
 
@@ -175,6 +171,8 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
       taxAmount,
       discountAmount,
       totalAmount: totalAmountInv,
+      receivedAmount,
+      pendingAmount
     };
   };
 
@@ -284,14 +282,16 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
   ];
 
   useEffect(() => {
+    let hasPaid = false;
     if (billings && billings.length > 0) {
-      billings.forEach(({ status }) => {
-        if (status === "paid") {
-          setIsPaid(true);
-          return;
+      for (const bill of billings) {
+        if (bill.status === "paid" || bill.status === "scheduled") {
+          hasPaid = true;
+          break;
         }
-      });
+      }
     }
+    setIsPaid(hasPaid);
   }, [billings]);
 
   return (

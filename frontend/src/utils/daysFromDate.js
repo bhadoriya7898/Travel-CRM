@@ -1,12 +1,20 @@
-export const daysFromDate = (startDate = new Date(), endDate = new Date()) => {
-    const start = new Date(startDate).getTime();
-    const end = new Date(endDate).getTime();
+export const daysFromDate = (startDate, endDate) => {
+    if (!startDate || !endDate) return 0;
 
-    const diffInMs = end - start; // milliseconds
-    const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24))+1;
+    const start = new Date(startDate);
+    const end = new Date(endDate);
 
-    return diffInDays;
+    start.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+
+    const diffInMs = end.getTime() - start.getTime();
+
+    const diffInDays =
+        diffInMs / (1000 * 60 * 60 * 24);
+
+    return diffInDays > 0 ? diffInDays : 0;
 };
+
 
 export const getDateRange = (startDate, endDate) => {
     // normalize into YYYY-MM-DD (safe for JS Date parsing)

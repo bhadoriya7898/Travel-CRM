@@ -26,16 +26,16 @@ export const calculateAccommodationsPrice = (
     previousPrice && Object.keys(previousPrice).length !== 0
       ? normalizeCategoryPrice(previousPrice, "accommodation")
       : {
-          category: "accommodation",
-          totalNet: 0,
-          totalMarkupValue: 0,
-          totalGross: 0,
-          discount: 0,
-          tax: 0,
-          total: 0,
-          adultRate: 0,
-          childRate: 0,
-        };
+        category: "accommodation",
+        totalNet: 0,
+        totalMarkupValue: 0,
+        totalGross: 0,
+        discount: 0,
+        tax: 0,
+        total: 0,
+        adultRate: 0,
+        childRate: 0,
+      };
 
   const { adult = 0, child = 0 } = pax;
   const totalPax = adult + child;
@@ -128,14 +128,14 @@ export const recalculateAccommodationPricing = async (itinerary, price) => {
 
   const preservedPrice = priceBuild.price
     ? {
-        ...priceBuild.price,
-        totalNet: 0,
-        totalMarkupValue: 0,
-        totalGross: 0,
-        total: 0,
-        adultRate: 0,
-        childRate: 0,
-      }
+      ...priceBuild.price,
+      totalNet: 0,
+      totalMarkupValue: 0,
+      totalGross: 0,
+      total: 0,
+      adultRate: 0,
+      childRate: 0,
+    }
     : {};
 
   priceBuild.price = accommodations.reduce(
@@ -185,16 +185,16 @@ export const calculateActivitiesPrice = (data, price, previousPrice, pax) => {
     previousPrice && Object.keys(previousPrice).length !== 0
       ? normalizeCategoryPrice(previousPrice, "activity")
       : {
-          category: "activity",
-          totalNet: 0,
-          totalMarkupValue: 0,
-          totalGross: 0,
-          discount: 0,
-          tax: 0,
-          total: 0,
-          adultRate: 0,
-          childRate: 0,
-        };
+        category: "activity",
+        totalNet: 0,
+        totalMarkupValue: 0,
+        totalGross: 0,
+        discount: 0,
+        tax: 0,
+        total: 0,
+        adultRate: 0,
+        childRate: 0,
+      };
 
   const { adult = 0, child = 0 } = pax;
 
@@ -256,14 +256,14 @@ export const recalculateActivityPricing = async (itinerary, price) => {
 
   const preservedPrice = priceBuild.price
     ? {
-        ...priceBuild.price,
-        totalNet: 0,
-        totalMarkupValue: 0,
-        totalGross: 0,
-        total: 0,
-        adultRate: 0,
-        childRate: 0,
-      }
+      ...priceBuild.price,
+      totalNet: 0,
+      totalMarkupValue: 0,
+      totalGross: 0,
+      total: 0,
+      adultRate: 0,
+      childRate: 0,
+    }
     : {};
 
   const { adult = 0, child = 0 } = itinerary;
@@ -411,14 +411,14 @@ export const recalculateTransportPricing = async (itinerary, price) => {
 
   const preservedPrice = priceBuild.price
     ? {
-        ...priceBuild.price,
-        totalNet: 0,
-        totalMarkupValue: 0,
-        totalGross: 0,
-        total: 0,
-        adultRate: 0,
-        childRate: 0,
-      }
+      ...priceBuild.price,
+      totalNet: 0,
+      totalMarkupValue: 0,
+      totalGross: 0,
+      total: 0,
+      adultRate: 0,
+      childRate: 0,
+    }
     : {};
 
   const { adult = 0, child = 0 } = itinerary;
@@ -463,16 +463,16 @@ export const calculateInsurancesPrice = (data, price, previousPrice) => {
     previousPrice && Object.keys(previousPrice).length !== 0
       ? normalizeCategoryPrice(previousPrice, "insurance")
       : {
-          category: "insurance",
-          totalNet: 0,
-          totalMarkupValue: 0,
-          totalGross: 0,
-          discount: 0,
-          tax: 0,
-          total: 0,
-          adultRate: 0,
-          childRate: 0,
-        };
+        category: "insurance",
+        totalNet: 0,
+        totalMarkupValue: 0,
+        totalGross: 0,
+        discount: 0,
+        tax: 0,
+        total: 0,
+        adultRate: 0,
+        childRate: 0,
+      };
 
   const { adult = 0, child = 0 } = data;
 
@@ -525,14 +525,14 @@ export const recalculateInsurancePricing = async (itinerary, price) => {
 
   const preservedPrice = priceBuild.price
     ? {
-        ...priceBuild.price,
-        totalNet: 0,
-        totalMarkupValue: 0,
-        totalGross: 0,
-        total: 0,
-        adultRate: 0,
-        childRate: 0,
-      }
+      ...priceBuild.price,
+      totalNet: 0,
+      totalMarkupValue: 0,
+      totalGross: 0,
+      total: 0,
+      adultRate: 0,
+      childRate: 0,
+    }
     : {};
 
   priceBuild.price = insurances.reduce(
@@ -571,16 +571,16 @@ export const calculateFlightsPrice = (data, price, previousPrice) => {
     previousPrice && Object.keys(previousPrice).length !== 0
       ? normalizeCategoryPrice(previousPrice, "flight")
       : {
-          category: "flight",
-          totalNet: 0,
-          totalMarkupValue: 0,
-          totalGross: 0,
-          discount: 0,
-          tax: 0,
-          total: 0,
-          adultRate: 0,
-          childRate: 0,
-        };
+        category: "flight",
+        totalNet: 0,
+        totalMarkupValue: 0,
+        totalGross: 0,
+        discount: 0,
+        tax: 0,
+        total: 0,
+        adultRate: 0,
+        childRate: 0,
+      };
 
   const { adult = 0, child = 0 } = data;
 
@@ -633,14 +633,14 @@ export const recalculateFlightPricing = async (itinerary, price) => {
 
   const preservedPrice = priceBuild.price
     ? {
-        ...priceBuild.price,
-        totalNet: 0,
-        totalMarkupValue: 0,
-        totalGross: 0,
-        total: 0,
-        adultRate: 0,
-        childRate: 0,
-      }
+      ...priceBuild.price,
+      totalNet: 0,
+      totalMarkupValue: 0,
+      totalGross: 0,
+      total: 0,
+      adultRate: 0,
+      childRate: 0,
+    }
     : {};
 
   priceBuild.price = flights.reduce(
@@ -658,41 +658,14 @@ export const applyTaxAndDiscount = (
 ) => {
   if (!priceObject) return;
 
+  // LEVEL 1 SCHEMA FIX:
+  // We no longer calculate 'priceObject.tax' or 'priceObject.total' directly on the category.
+  // We ONLY store the global tax/discount percentages directly to be rolled up to Level 2.
   if (action === "apply_tax") {
     priceObject.taxDetails = taxData;
     priceObject.taxPercentage = parseFloat(taxData?.percentage || 0);
   } else if (action === "apply_discount") {
     priceObject.discountPercentage = parseFloat(discountInput || 0);
-  }
-
-  const totalGross = priceObject.totalGross || 0;
-  const currentTaxPct = priceObject.taxPercentage || 0;
-  const currentDiscPct = priceObject.discountPercentage || 0;
-
-  const discountValue = (totalGross * currentDiscPct) / 100;
-  const priceAfterDiscount = totalGross - discountValue;
-  const taxValue = (priceAfterDiscount * currentTaxPct) / 100;
-  const finalTotal = priceAfterDiscount + taxValue;
-
-  priceObject.discount = Math.round(discountValue);
-  priceObject.tax = Math.round(taxValue);
-  priceObject.total = Math.round(finalTotal);
-
-  // If you want per pax split for accommodation after tax/discount:
-  if (type === "accommodation") {
-    const pax = taxData?.pax || {};
-    const adult = pax.adult || 0;
-    const child = pax.child || 0;
-    const paxCount = adult + child;
-
-    if (paxCount > 0) {
-      const perPax = finalTotal / paxCount;
-      priceObject.adultRate = Math.round(perPax * adult);
-      priceObject.childRate = Math.round(perPax * child);
-    } else {
-      priceObject.adultRate = 0;
-      priceObject.childRate = 0;
-    }
   }
 };
 
@@ -701,54 +674,79 @@ export const updateGlobalPriceDetails = async (
   newExtraMarkup = null
 ) => {
   let totalNet = 0;
-  let totalGross = 0;
-  let totalMarkup = 0;
-  let totalTax = 0;
-  let totalDiscount = 0;
-  let adultRate = 0;
-  let childRate = 0;
+  let totalCategoryMarkup = 0;
 
+  // Track inputs to compute proportional pax weights
+  let adultNetContribution = 0;
+  let childNetContribution = 0;
+
+  let globalTaxPct = 0;
+  let globalDiscountPct = 0;
+
+  // 1. Rollup Level 1 (Category Data)
   if (itinerary.pricing && Array.isArray(itinerary.pricing)) {
     itinerary.pricing.forEach((categoryBuild) => {
       const p = categoryBuild.price;
       if (p && Object.keys(p).length > 0) {
         totalNet += parseFloat(p.totalNet || 0);
-        totalGross += parseFloat(p.totalGross || 0);
-        totalMarkup += parseFloat(p.totalMarkupValue || 0);
-        totalTax += parseFloat(p.tax || 0);
-        totalDiscount += parseFloat(p.discount || 0);
-        adultRate += p.adultRate;
-        childRate += p.childRate;
+        totalCategoryMarkup += parseFloat(p.totalMarkupValue || 0);
+
+        // category.adultRate naturally holds the accumulated Net pax costs from Level 1
+        adultNetContribution += parseFloat(p.adultRate || 0);
+        childNetContribution += parseFloat(p.childRate || 0);
+
+        if (p.taxPercentage) globalTaxPct = Math.max(globalTaxPct, p.taxPercentage);
+        if (p.discountPercentage) globalDiscountPct = Math.max(globalDiscountPct, p.discountPercentage);
       }
     });
   }
 
-  const currentExtraMarkup =
-    newExtraMarkup !== null
-      ? parseFloat(newExtraMarkup)
-      : parseFloat(itinerary.priceDetails?.extraMarkup || 0);
+  const extraMarkup = newExtraMarkup !== null
+    ? parseFloat(newExtraMarkup)
+    : parseFloat(itinerary.priceDetails?.extraMarkup || 0);
 
-  adultRate += Math.round(currentExtraMarkup / 2);
-  childRate += Math.round(currentExtraMarkup / 2);
+  // 2. LEVEL 2 - GLOBAL ENGINE (Single truth tax & discount application)
+  const globalSubtotal = totalNet + totalCategoryMarkup + extraMarkup;
+  const globalDiscountValue = (globalSubtotal * globalDiscountPct) / 100;
+  const afterDiscount = globalSubtotal - globalDiscountValue;
+  const globalTaxValue = (afterDiscount * globalTaxPct) / 100;
+  const finalPrice = Math.round(afterDiscount + globalTaxValue);
 
-  // Global financial totals
-  const totalPriceWithoutDiscount = totalGross + currentExtraMarkup + totalTax;
-  const finalPrice = totalPriceWithoutDiscount - totalDiscount;
+  // 3. LEVEL 2.5 - WEIGHTED PAX RATES
+  const adultCount = itinerary.adult || 1;
+  const childCount = itinerary.child || 0;
 
-  const priceDetails = {
+  let finalAdultRate = 0;
+  let finalChildRate = 0;
+
+  if (totalNet > 0) {
+    const adultWeight = adultNetContribution / totalNet;
+    const childWeight = childNetContribution / totalNet;
+
+    finalAdultRate = Math.round((finalPrice * adultWeight) / adultCount);
+    if (childCount > 0) {
+      finalChildRate = Math.round((finalPrice * childWeight) / childCount);
+    }
+  } else {
+    // Failsafe exact split if no net costs discovered
+    const paxSplit = finalPrice / (adultCount + childCount);
+    finalAdultRate = Math.round(paxSplit);
+    finalChildRate = childCount > 0 ? Math.round(paxSplit) : 0;
+  }
+
+  itinerary.priceDetails = {
     totalNet: Number(totalNet.toFixed(2)),
-    totalGross: Number(totalGross.toFixed(2)),
-    totalMarkup: Number(totalMarkup.toFixed(2)),
-    totalTax: Number(totalTax.toFixed(2)),
-    totalDiscount: Number(totalDiscount.toFixed(2)),
-    extraMarkup: Number(currentExtraMarkup.toFixed(2)),
-    totalPriceWithoutDiscount: Number(totalPriceWithoutDiscount.toFixed(2)),
+    totalGross: Number((totalNet + totalCategoryMarkup).toFixed(2)),
+    totalMarkup: Number(totalCategoryMarkup.toFixed(2)),
+    extraMarkup: Number(extraMarkup.toFixed(2)),
+    totalTax: Number(globalTaxValue.toFixed(2)),
+    totalDiscount: Number(globalDiscountValue.toFixed(2)),
+    totalPriceWithoutDiscount: Number(globalSubtotal.toFixed(2)),
     finalPrice: Number(finalPrice.toFixed(2)),
     totalPrice: Number(finalPrice.toFixed(2)),
-    adultRate: adultRate + Math.round(totalMarkup / 2),
-    childRate: childRate + Math.round(totalMarkup / 2),
+    adultRate: finalAdultRate,
+    childRate: finalChildRate,
   };
 
-  itinerary.priceDetails = priceDetails;
   return itinerary;
 };

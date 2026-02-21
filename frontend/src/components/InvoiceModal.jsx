@@ -42,6 +42,8 @@ const InvoiceModal = ({ isOpen, onClose, invoiceData }) => {
     taxAmount = 0,
     discountAmount = 0,
     totalAmount = 0,
+    receivedAmount,
+    pendingAmount
   } = invoiceData;
 
   return (
@@ -135,11 +137,21 @@ const InvoiceModal = ({ isOpen, onClose, invoiceData }) => {
           <p className="text-lg font-bold">
             Total Amount After Tax: ₹ {Number(totalAmount).toLocaleString("en-IN")}
           </p>
+          {(receivedAmount !== undefined && pendingAmount !== undefined) && (
+            <div className="mt-3 pt-3 border-t border-gray-300">
+              <p className="text-green-700 font-bold">
+                Paid Amount: ₹ {Number(receivedAmount).toLocaleString("en-IN")}
+              </p>
+              <p className="text-red-700 font-bold">
+                Due Amount: ₹ {Number(pendingAmount).toLocaleString("en-IN")}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Amount in Words */}
         <div className="border-x border-b border-black p-3">
-          <b>Amount in Words:</b> {toWord(totalAmount)}
+          <b>Amount in Words (Remaining):</b> {toWord(pendingAmount !== undefined ? pendingAmount : totalAmount)}
         </div>
 
         {/* Footer Section */}

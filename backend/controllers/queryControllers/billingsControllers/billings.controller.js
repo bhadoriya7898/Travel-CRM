@@ -70,23 +70,19 @@ export const deletePayment = asyncHandler(async (req, res) => {
   if (!billingFound) {
     throw new Error("Billing not found !");
   }
-  await PaymentLink.findByIdAndDelete(billingFound.paymentLink);
-  query.billings = query.billings.map((bill) =>
-    bill._id.toString() === billingId
-      ? {
-          ...bill,
-          paymentId: null,
-          transactionId: null,
-          type: null,
-          paymentDate: null,
-          status: null,
-          convenienceFees: 0,
-          receipt: null,
-          remark: null,
-          paymentLink: null,
-        }
-      : bill
+
+  if (billingFound.paymentLink) {
+    await PaymentLink.findByIdAndDelete(billingFound.paymentLink);
+  }
+
+  query.billings = query.billings.filter(
+    (bill) => bill._id.toString() !== billingId
   );
+
+  await recomputeQueryStatusOnPayments(query);
+
+  query.markModified("billings");
+
   await query.save();
   res
     .status(201)
