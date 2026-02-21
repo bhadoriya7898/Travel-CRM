@@ -26,7 +26,8 @@ const Login = () => {
         navigate("/");
       }
     } catch (err) {
-      toast.error("Somthing went Wrong");
+      const message = err?.message || err?.response?.data?.message || "Something went wrong";
+      toast.error(message);
       console.error("Login failed:", err);
     }
   };

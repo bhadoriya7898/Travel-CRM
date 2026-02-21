@@ -95,12 +95,16 @@ export const useDashboardData = (selectedBranch) => {
         ],
       });
     } catch (error) {
+      if (error.response?.status === 404 && error.response?.data?.subscription) {
+        setDashboardDetails({ subscription: error.response.data.subscription });
+      } else {
+        setDashboardDetails({});
+      }
       const msg =
         error.response?.data?.message ||
         error.message ||
         "Dashboard load failed";
       toast.error(msg);
-      setDashboardDetails({});
     }
   };
 

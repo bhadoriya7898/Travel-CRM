@@ -1,6 +1,7 @@
 import { useState } from "react";
 import DashboardGreeting from "../../components/majorComponent/DashboardGreeting";
 import PushNotification from "../../components/majorComponent/PushNotification.jsx";
+import SubscriptionCountdown from "./components/SubscriptionCountdown.jsx";
 import BranchSelector from "../../components/ui/BranchSelector.jsx";
 import Button from "../../components/ui/Button.jsx";
 import CityClock from "../../components/minorComponent/CityClock.jsx";
@@ -39,8 +40,9 @@ const Dashboard = () => {
     Object.keys(dashboardDetails.queryChart).length > 0;
 
   return (
-    <div className="flex flex-col gap-[50px]">
+    <div className="flex flex-col gap-[20px]">
       <PushNotification />
+      <SubscriptionCountdown subscription={dashboardDetails?.subscription} />
 
       <section className="flex flex-col gap-[20px]">
 

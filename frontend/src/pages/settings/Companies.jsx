@@ -1,6 +1,50 @@
 import { useEffect, useState } from "react";
+import { BiGift, BiCalendar, BiCalendarCheck } from "react-icons/bi";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
+
+// Subscription plan definitions
+const SUBSCRIPTION_PLANS = [
+  {
+    id: "free_trial",
+    label: "Free Trial",
+    duration: "7 Days",
+    icon: BiGift,
+  },
+  {
+    id: "6_months",
+    label: "6 Months",
+    duration: "6 Months",
+    icon: BiCalendar,
+  },
+  {
+    id: "yearly",
+    label: "Yearly",
+    duration: "1 Year",
+    icon: BiCalendarCheck,
+  },
+];
+
+const formatPlan = (plan) => {
+  if (plan === "free_trial") return "Free Trial";
+  if (plan === "6_months") return "6 Months";
+  if (plan === "yearly") return "Yearly";
+  return plan || "—";
+};
+
+const isSubscriptionExpired = (endDate) => {
+  if (!endDate) return false;
+  return new Date() > new Date(endDate);
+};
+
+const formatDate = (date) => {
+  if (!date) return "—";
+  return new Date(date).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
 
 import axiosInstance from "../../utils/axiosInstance";
 import Loader from "../../components/minorComponent/Loader";
@@ -14,6 +58,8 @@ const CreateCompany = ({ onClose, refreshList }) => {
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: {
@@ -28,8 +74,11 @@ const CreateCompany = ({ onClose, refreshList }) => {
       adminEmail: "",
       adminPassword: "",
       adminMobile: "",
+      subscriptionPlan: "free_trial",
     },
   });
+
+  const selectedPlan = watch("subscriptionPlan");
 
   const onSubmit = async (data) => {
     if (
@@ -38,7 +87,8 @@ const CreateCompany = ({ onClose, refreshList }) => {
       !data.branch ||
       !data.employees ||
       !data.adminEmail ||
-      !data.adminPassword
+      !data.adminPassword ||
+      !data.subscriptionPlan
     ) {
       toast.error("Please fill all required fields for Company and Admin");
       return;
@@ -53,6 +103,7 @@ const CreateCompany = ({ onClose, refreshList }) => {
         companyAddress: data.companyAddress,
         companyBranch: Number(data.branch),
         companyEmployees: Number(data.employees),
+        subscriptionPlan: data.subscriptionPlan,
 
         // ADMIN
         adminFirstName: data.adminFirstName,
@@ -213,6 +264,41 @@ const CreateCompany = ({ onClose, refreshList }) => {
             className="w-full"
             bg="bg-white"
           />
+
+          {/* SUBSCRIPTION PLAN */}
+          <div className="flex flex-col gap-[10px]">
+            <label className="text-sm font-semibold text-gray-700">
+              Subscription Plan <span className="text-red-500">*</span>
+            </label>
+            <div className="flex gap-[12px]">
+              {SUBSCRIPTION_PLANS.map((plan) => (
+                <button
+                  key={plan.id}
+                  type="button"
+                  onClick={() => setValue("subscriptionPlan", plan.id)}
+                  className={`flex-1 flex flex-col items-center gap-1 p-3 rounded-xl border-2 transition-all cursor-pointer ${
+                    selectedPlan === plan.id
+                      ? "border-blue-500 bg-blue-50"
+                      : "border-gray-200 bg-white hover:border-gray-300"
+                  }`}
+                >
+                  <plan.icon
+                    size={24}
+                    className={selectedPlan === plan.id ? "text-blue-500" : "text-gray-400"}
+                  />
+                  <span
+                    className={`text-xs font-bold ${
+                      selectedPlan === plan.id ? "text-blue-600" : "text-gray-700"
+                    }`}
+                  >
+                    {plan.label}
+                  </span>
+                  <span className="text-[10px] text-gray-400">{plan.duration}</span>
+                </button>
+              ))}
+            </div>
+            <input type="hidden" {...register("subscriptionPlan", { required: true })} />
+          </div>
         </div>
 
         {/* FOOTER */}
@@ -421,6 +507,7 @@ const Companies = () => {
               <th className="px-4 py-3 text-left">Email</th>
               <th className="px-4 py-3 text-left">Branches</th>
               <th className="px-4 py-3 text-left">Employees</th>
+              <th className="px-4 py-3 text-left">Subscription</th>
               <th className="px-4 py-3 text-center">Status</th>
               <th className="px-4 py-3 text-center">Action</th>
             </tr>
@@ -448,6 +535,21 @@ const Companies = () => {
                   <td className="px-4 py-3">{admin.email}</td>
                   <td className="px-4 py-3">{company.branch}</td>
                   <td className="px-4 py-3">{company.employees}</td>
+                  <td className="px-4 py-3">
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-xs font-semibold text-gray-700">
+                        {formatPlan(company.subscription?.plan)}
+                      </span>
+                      <span className="text-[11px] text-gray-400">
+                        Expires: {formatDate(company.subscription?.endDate)}
+                      </span>
+                      {isSubscriptionExpired(company.subscription?.endDate) && (
+                        <span className="mt-0.5 inline-block px-2 py-0.5 rounded-full bg-red-100 text-red-600 text-[10px] font-bold">
+                          EXPIRED
+                        </span>
+                      )}
+                    </div>
+                  </td>
                   <td className="px-4 py-3 text-center">
                     <button
                       onClick={() => toggleStatus(company._id, company.status)}
