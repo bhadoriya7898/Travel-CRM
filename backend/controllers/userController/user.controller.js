@@ -194,7 +194,24 @@ export const userLogin = asyncHandler(async (req, res) => {
   if (!passwordMatch) {
     throw new Error("Invalid Credentials !");
   }
-  
+
+  let companyData = null;
+  // Subscription check – block login if company subscription has expired
+  if (user.userType !== "superAdmin" && user.company) {
+    companyData = await Company.findById(user.company).select("subscription status");
+    if (!companyData) {
+      throw new Error("Company not found. Please contact your administrator.");
+    }
+    if (companyData.status === "inactive") {
+      throw new Error("Your company account has been deactivated. Please contact your administrator.");
+    }
+    if (companyData.subscription && new Date() > new Date(companyData.subscription.endDate)) {
+      throw new Error(
+        "Your company's subscription has expired. Please contact your administrator to renew."
+      );
+    }
+  }
+
   const token = generateToken(user);
   let branches = null;
   // Admin fetching all branches logic? This assumes branches are in Master?
@@ -216,10 +233,15 @@ export const userLogin = asyncHandler(async (req, res) => {
     await attendance.save();
   }
 
+  const userObj = user.toObject();
+  if (companyData) {
+    userObj.companyData = companyData;
+  }
+
   res.json({
     success: true,
     message: "Logged in successfully !",
-    user,
+    user: userObj,
     token,
     branches,
     // rolesByBranch: await getRolesUnderCurrentUser(user), // This is problematic without Tenant Models

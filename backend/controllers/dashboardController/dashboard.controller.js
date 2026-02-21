@@ -12,6 +12,7 @@ import { userSchema } from "../../models/User/user.js";
 import { roleSchema } from "../../models/Role/role.js";
 import { leadSourceSchema } from "../../models/AdminSettings/leadSource.js";
 import { followupSchema } from "../../models/Followup/followup.js";
+import { Company } from "../../models/Company/company.js";
 
 import {
   buildServiceKeys,
@@ -44,11 +45,19 @@ export const getDashboardData = asyncHandler(async (req, res) => {
   console.log("Dashboard: DB URI:", req?.tenant?.dbUri);
   console.log("Dashboard: Branch ID:", branch);
 
+  let subscription = null;
+  if (req.userAuth?.userType !== "superAdmin" && req.userAuth?.company) {
+    const companyData = await Company.findById(req.userAuth.company).select("subscription");
+    if (companyData) {
+      subscription = companyData.subscription;
+    }
+  }
+
   const queries = await Query.find({ branch }).sort({ createdAt: -1 });
   if (queries.length === 0) {
     return res
       .status(404)
-      .json({ success: true, message: `No queries in ${branchExist.name}` });
+      .json({ success: true, message: `No queries in ${branchExist.name}`, subscription });
   }
   const { queryChart, queryStats } = getQueryStatesAndChart(queries);
   const followups = getTasksFollowups(queries);
@@ -59,6 +68,7 @@ export const getDashboardData = asyncHandler(async (req, res) => {
   const salesRep = getSalesReps(queries);
   const topLeadSources = getTopLeadSources(queries);
   const finances = getFinanceReport(queries, expenses);
+
   res.json({
     success: true,
     message: "Dashboard data fetched successfully !",
@@ -73,6 +83,7 @@ export const getDashboardData = asyncHandler(async (req, res) => {
     topLeadSources: topLeadSources.slice(0, 5),
     finances,
     weatherSettings,
+    subscription,
   });
 });
 

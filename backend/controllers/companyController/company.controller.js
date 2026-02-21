@@ -5,6 +5,19 @@ import { hashPassword } from "../../utils/generatePassword.js";
 
 import { initializeTenantDatabase } from "../../services/tenant.service.js";
 
+// Helper: compute subscription end date from plan
+const getSubscriptionEndDate = (plan, startDate) => {
+  const end = new Date(startDate);
+  if (plan === "free_trial") {
+    end.setDate(end.getDate() + 7);
+  } else if (plan === "6_months") {
+    end.setMonth(end.getMonth() + 6);
+  } else if (plan === "yearly") {
+    end.setFullYear(end.getFullYear() + 1);
+  }
+  return end;
+};
+
 export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
   const {
     companyName,
@@ -18,6 +31,7 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
     adminEmail,
     adminPassword,
     adminMobile,
+    subscriptionPlan,
   } = req.body;
 
   let dbUri = req.body.dbUri;
@@ -29,9 +43,15 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
     !companyEmployees ||
     !adminFirstName ||
     !adminEmail ||
-    !adminPassword
+    !adminPassword ||
+    !subscriptionPlan
   ) {
     throw new Error("Please fill all required fields for Company and Admin.");
+  }
+
+  const validPlans = ["free_trial", "6_months", "yearly"];
+  if (!validPlans.includes(subscriptionPlan)) {
+    throw new Error("Invalid subscription plan. Choose: free_trial, 6_months, or yearly.");
   }
 
   // Auto-generate DB URI if not provided
@@ -60,6 +80,9 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
   }
 
   // 2. Create Company
+  const subscriptionStart = new Date();
+  const subscriptionEnd = getSubscriptionEndDate(subscriptionPlan, subscriptionStart);
+
   const company = await Company.create({
     name: companyName,
     email: companyEmail,
@@ -69,6 +92,11 @@ export const createCompanyAndAdmin = asyncHandler(async (req, res) => {
     branch: companyBranch,
     employees: companyEmployees,
     status: "active",
+    subscription: {
+      plan: subscriptionPlan,
+      startDate: subscriptionStart,
+      endDate: subscriptionEnd,
+    },
   });
 
   if (!company) {

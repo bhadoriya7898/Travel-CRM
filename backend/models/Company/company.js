@@ -35,6 +35,22 @@ const companySchema = new Schema(
       type: Number,
       required: true,
     },
+    subscription: {
+      plan: {
+        type: String,
+        enum: ["free_trial", "6_months", "yearly"],
+        required: true,
+        default: "free_trial",
+      },
+      startDate: {
+        type: Date,
+        required: true,
+      },
+      endDate: {
+        type: Date,
+        required: true,
+      },
+    },
   },
   {
     timestamps: true,
