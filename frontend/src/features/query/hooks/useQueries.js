@@ -241,18 +241,16 @@ export const useQueries = () => {
   } = usePagination(filteredQueries, 10);
 
   const handleWhatsappShare = useCallback((queryId) => {
-    const queryLink = `${
-      import.meta.env.VITE_FRONTEND_URL
-    }queries/queries-details/${queryId}`;
+    const queryLink = `${import.meta.env.VITE_FRONTEND_URL
+      }queries/queries-details/${queryId}`;
     const message = `Check this query: ${queryLink}`;
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   }, []);
 
   const handleEmailShare = useCallback((queryId) => {
-    const queryLink = `${
-      import.meta.env.VITE_FRONTEND_URL
-    }queries/queries-details/${queryId}`;
+    const queryLink = `${import.meta.env.VITE_FRONTEND_URL
+      }queries/queries-details/${queryId}`;
     const subject = "Check this query";
     const body = `Hi,%0A%0AI wanted to share this query with you:%0A${queryLink}%0A%0ABest regards.`;
     const mailtoUrl = `mailto:?subject=${encodeURIComponent(
@@ -330,6 +328,7 @@ export const useQueries = () => {
     handleWhatsappShare,
     handleEmailShare,
     updateAssignTo,
+    fetchQueriesDetails: getQueriesByBranch,
     onResetFilters: () => {
       reset();
       setFilterState({});

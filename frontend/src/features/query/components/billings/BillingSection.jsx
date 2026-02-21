@@ -94,22 +94,65 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
     )?.itinerary;
     if (!itinerary) return null;
     const { pricing, priceDetails } = itinerary;
+
+    const extraMarkup = priceDetails?.extraMarkup || 0;
+    const totalMarkup = priceDetails?.totalMarkup || 0;
+    const totalMarkupAmount = extraMarkup + totalMarkup;
+
+    // Total items count
+    const totalItemsCount = pricing?.reduce(
+      (acc, item) => acc + (item.itemList?.length || 0),
+      0
+    ) || 1;
+
+    // Equal markup per item
+    const markupPerItem = totalMarkupAmount / totalItemsCount;
+
     const items = [];
 
-    const pricingCategories = pricing || [];
-    pricingCategories.forEach(({ category, price, itemList }) => {
-      if (!price || !category || !itemList) return;
-      const description = category.charAt(0).toUpperCase() + category.slice(1);
-      const rate = price.totalGross;
-      const amount = price.total;
-      const quantity = itemList.length;
-      items.push({ description, quantity, rate, amount });
+    pricing?.forEach(({ category, price, itemList }) => {
+      if (!price || !category) return;
+
+      const quantity = itemList?.length || 1;
+
+      const baseAmount = price.total || 0;
+
+      // Add equal markup portion
+      const adjustedAmount = baseAmount + (markupPerItem * quantity);
+
+      const adjustedRate = adjustedAmount / quantity;
+      const roundedRate = Math.round(adjustedRate);
+      const roundedAmount = roundedRate * quantity;
+
+      items.push({
+        description: category.charAt(0).toUpperCase() + category.slice(1),
+        quantity,
+        rate: roundedRate,
+        amount: roundedAmount,
+      });
     });
 
-    const subtotal = items.reduce((sum, i) => sum + i.amount, 0);
+    let subtotal = items.reduce((sum, i) => sum + i.amount, 0);
+
     const taxAmount = getTotal(priceDetails?.totalTax) || 0;
     const discountAmount = priceDetails?.totalDiscount || 0;
     const totalAmountInv = priceDetails?.finalPrice || subtotal;
+
+    // FIX ROUNDING DIFFERENCE
+    const calculatedTotal = subtotal - discountAmount + taxAmount;
+    const difference = totalAmountInv - calculatedTotal;
+
+    if (difference !== 0 && items.length > 0) {
+      const lastItem = items[items.length - 1];
+
+      lastItem.amount += difference;
+
+      // IMPORTANT: Recalculate rate from new amount
+      lastItem.rate = Math.round(lastItem.amount / lastItem.quantity);
+
+      subtotal += difference;
+    }
+
 
     const invoiceNo = generateInvoiceId();
 
@@ -235,7 +278,6 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
     { key: "amount", label: "Amount" },
     { key: "paymentDate", label: "Payment Date" },
     { key: "status", label: "Status" },
-    { key: "sendLink", label: "" },
     { key: "convenienceFee", label: "Convenience Fee" },
     { key: "receipt", label: "Receipt" },
     { key: "action", label: "Action" },
@@ -312,29 +354,17 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
-                  className="text-sm text-text-primary align-middle px-2 py-2 break-words"
+                  className="text-sm text-text-primary align-middle px-2 py-2 break-words text-center"
                 >
                   {col.key === "status" ? (
                     row.status && (
                       <Button
                         className={`!py-1 px-2 text-xs rounded-full ${row.status === "paid"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-red-100 text-red-700"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-red-100 text-red-700"
                           } capitalize`}
                       >
                         {row.status}
-                      </Button>
-                    )
-                  ) : col.key === "sendLink" ? (
-                    row.status === "scheduled" && (
-                      <Button
-                        onClick={() => {
-                          setSelectedBilling(row);
-                          setSendPaymentLink(true);
-                        }}
-                        className="!py-1 px-3 bg-primary text-white text-xs rounded-full"
-                      >
-                        Send Link
                       </Button>
                     )
                   ) : col.key === "paymentDate" ? (
@@ -349,7 +379,18 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
                     </button>
                   ) : col.key === "action" ? (
                     row.status ? (
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-center gap-2 w-full">
+                        {row.status === "scheduled" && (
+                          <Button
+                            onClick={() => {
+                              setSelectedBilling(row);
+                              setSendPaymentLink(true);
+                            }}
+                            className="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap"
+                          >
+                            Send Link
+                          </Button>
+                        )}
                         {row.status !== "paid" && (
                           <Button
                             onClick={() => {
@@ -369,15 +410,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
                         </Button>
                       </div>
                     ) : (
-                      <Button
-                        onClick={() => {
-                          setSchedulePayment(true);
-                          setSelectedBilling(row);
-                        }}
-                        className="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-medium"
-                      >
-                        Schedule Payment
-                      </Button>
+                      <span className="text-gray-400">-</span>
                     )
                   ) : (
                     row[col.key]

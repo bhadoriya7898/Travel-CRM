@@ -135,7 +135,6 @@ We are delighted to confirm your reservation as follows:`
           selectedHotel.checkInDate,
           selectedHotel.checkOutDate
         );
-
         setValue("nights", Math.max(totalDays - 1, 0));
       }
 
@@ -492,7 +491,6 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
           selectedHotel.checkInDate,
           selectedHotel.checkOutDate
         );
-
         setValue("nights", Math.max(totalDays - 1, 0));
       }
 

@@ -37,11 +37,11 @@ const UpdatePayment = ({
   const tempAmount = watch("amount");
 
   const totalPaid = (serviceDetails?.item?.supplierPayments || []).reduce(
-    (acc, obj) => acc + (obj.amount || 0),
+    (acc, obj) => acc + (!obj.cancellation ? Number(obj.amount || 0) : 0),
     0
   );
 
-  const remainingAmount = (serviceDetails?.item?.amount || 0) - totalPaid;
+  const remainingAmount = Number(serviceDetails?.item?.amount || serviceDetails?.item?.net || 0) - totalPaid;
 
   const onSubmit = async (data) => {
     const payload = {
@@ -85,8 +85,8 @@ const UpdatePayment = ({
   }, [tempAmount, remainingAmount, setValue]);
 
   useEffect(() => {
-    if (serviceDetails && serviceDetails.item?.amount) {
-      setValue("amount", serviceDetails.item.amount);
+    if (serviceDetails && typeof remainingAmount !== "undefined") {
+      setValue("amount", remainingAmount > 0 ? remainingAmount : 0);
     }
     if (queryDetails) {
       setValue("confirmationNo", queryDetails.count);
@@ -260,23 +260,23 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                     <div className="flex flex-row gap-[20px]">
                       <Button>Remark (0)</Button>
                       {(item?.supplierPayments || [])?.reduce(
-                        (acc, obj) => acc + (obj.amount || 0),
+                        (acc, obj) => acc + (!obj.cancellation ? Number(obj.amount || 0) : 0),
                         0
-                      ) < item?.net && (
-                        <Button
-                          onClick={() => {
-                            setUpdatePayment(true);
-                            setSelectedService({
-                              service: "accommodation",
-                              item: item,
-                            });
-                          }}
-                          className="bg-primary text-white"
-                        >
-                          <MdOutlineModeEdit />
-                          Update Payment
-                        </Button>
-                      )}
+                      ) < Number(item?.amount || item?.net || 0) && (
+                          <Button
+                            onClick={() => {
+                              setUpdatePayment(true);
+                              setSelectedService({
+                                service: "accommodation",
+                                item: item,
+                              });
+                            }}
+                            className="bg-primary text-white"
+                          >
+                            <MdOutlineModeEdit />
+                            Update Payment
+                          </Button>
+                        )}
                     </div>
                   </div>
 
@@ -294,19 +294,18 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         return (
                           <td
                             key={col.key}
-                            className="text-sm text-text-primary align-top"
+                            className="text-sm text-text-primary align-top text-center"
                           >
                             {col.key === "status" ? (
                               <span
-                                className={` p-2 rounded-[10px] text-white  ${
-                                  item?.status === "pending"
-                                    ? "bg-yellow-400"
-                                    : item?.status === "paid"
+                                className={` p-2 rounded-[10px] text-white  ${item?.status === "pending"
+                                  ? "bg-yellow-400"
+                                  : item?.status === "paid"
                                     ? "bg-green-400"
                                     : item?.status === "partial"
-                                    ? "bg-blue-400"
-                                    : "bg-gray-400"
-                                }`}
+                                      ? "bg-blue-400"
+                                      : "bg-gray-400"
+                                  }`}
                               >
                                 {item?.status}
                               </span>
@@ -330,15 +329,14 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         {tb2Columns.map((col) => (
                           <td
                             key={col.key}
-                            className="text-sm text-text-primary align-top"
+                            className="text-sm text-text-primary align-top text-center"
                           >
                             {col.key === "status" ? (
                               <Button
-                                className={`!py-[5px]  ${
-                                  row.status === "active"
-                                    ? "bg-primary text-white"
-                                    : "bg-primary/50 text-white"
-                                }`}
+                                className={`!py-[5px]  ${row.status === "active"
+                                  ? "bg-primary text-white"
+                                  : "bg-primary/50 text-white"
+                                  }`}
                               >
                                 {row.status}
                               </Button>
@@ -391,30 +389,29 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                       <h1 className="font-outfit font-bold text-[20px] ">
                         {item?.name}
                       </h1>
-                      <h3>{`${formatDate(item?.date)} - ${item?.start} To ${
-                        item?.end
-                      }`}</h3>
+                      <h3>{`${formatDate(item?.date)} - ${item?.start} To ${item?.end
+                        }`}</h3>
                     </div>
                     <div className="flex flex-row gap-[20px]">
                       <Button>Remark (0)</Button>
                       {(item?.supplierPayments || [])?.reduce(
-                        (acc, obj) => acc + (obj.amount || 0),
+                        (acc, obj) => acc + (!obj.cancellation ? Number(obj.amount || 0) : 0),
                         0
-                      ) < item?.net && (
-                        <Button
-                          onClick={() => {
-                            setUpdatePayment(true);
-                            setSelectedService({
-                              service: "activity",
-                              item: item,
-                            });
-                          }}
-                          className="bg-primary text-white"
-                        >
-                          <MdOutlineModeEdit />
-                          Update Payment
-                        </Button>
-                      )}
+                      ) < Number(item?.amount || item?.net || 0) && (
+                          <Button
+                            onClick={() => {
+                              setUpdatePayment(true);
+                              setSelectedService({
+                                service: "activity",
+                                item: item,
+                              });
+                            }}
+                            className="bg-primary text-white"
+                          >
+                            <MdOutlineModeEdit />
+                            Update Payment
+                          </Button>
+                        )}
                     </div>
                   </div>
 
@@ -435,11 +432,10 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         >
                           {col.key === "status" ? (
                             <span
-                              className={` ${
-                                item?.status === "paid"
-                                  ? "bg-green-400 text-white"
-                                  : "bg-yellow-400 text-white"
-                              }`}
+                              className={` ${item?.status === "paid"
+                                ? "bg-green-400 text-white"
+                                : "bg-yellow-400 text-white"
+                                }`}
                             >
                               {item?.status}
                             </span>
@@ -462,15 +458,14 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         {tb2Columns.map((col) => (
                           <td
                             key={col.key}
-                            className="text-sm text-text-primary align-top"
+                            className="text-sm text-text-primary align-top text-center"
                           >
                             {col.key === "status" ? (
                               <Button
-                                className={`!py-[5px]  ${
-                                  row.status === "active"
-                                    ? "bg-primary text-white"
-                                    : "bg-primary/50 text-white"
-                                }`}
+                                className={`!py-[5px]  ${row.status === "active"
+                                  ? "bg-primary text-white"
+                                  : "bg-primary/50 text-white"
+                                  }`}
                               >
                                 {row.status}
                               </Button>
@@ -527,30 +522,29 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                       <h1 className="font-outfit font-bold text-[20px] ">
                         {item?.name}
                       </h1>
-                      <h3>{`${formatDate(item?.date)} - ${item?.start} To ${
-                        item?.end
-                      }`}</h3>
+                      <h3>{`${formatDate(item?.date)} - ${item?.start} To ${item?.end
+                        }`}</h3>
                     </div>
                     <div className="flex flex-row gap-[20px]">
                       <Button>Remark (0)</Button>
                       {(item?.supplierPayments || [])?.reduce(
-                        (acc, obj) => acc + (obj.amount || 0),
+                        (acc, obj) => acc + (!obj.cancellation ? Number(obj.amount || 0) : 0),
                         0
-                      ) < item?.net && (
-                        <Button
-                          onClick={() => {
-                            setUpdatePayment(true);
-                            setSelectedService({
-                              service: "flight",
-                              item: item,
-                            });
-                          }}
-                          className="bg-primary text-white"
-                        >
-                          <MdOutlineModeEdit />
-                          Update Payment
-                        </Button>
-                      )}
+                      ) < Number(item?.amount || item?.net || 0) && (
+                          <Button
+                            onClick={() => {
+                              setUpdatePayment(true);
+                              setSelectedService({
+                                service: "flight",
+                                item: item,
+                              });
+                            }}
+                            className="bg-primary text-white"
+                          >
+                            <MdOutlineModeEdit />
+                            Update Payment
+                          </Button>
+                        )}
                     </div>
                   </div>
 
@@ -571,11 +565,10 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         >
                           {col.key === "status" ? (
                             <span
-                              className={` ${
-                                item?.status === "paid"
-                                  ? "bg-green-400 text-white"
-                                  : "bg-yellow-400 text-white"
-                              }`}
+                              className={` ${item?.status === "paid"
+                                ? "bg-green-400 text-white"
+                                : "bg-yellow-400 text-white"
+                                }`}
                             >
                               {item?.status}
                             </span>
@@ -598,15 +591,14 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         {tb2Columns.map((col) => (
                           <td
                             key={col.key}
-                            className="text-sm text-text-primary align-top"
+                            className="text-sm text-text-primary align-top text-center"
                           >
                             {col.key === "status" ? (
                               <Button
-                                className={`!py-[5px]  ${
-                                  row.status === "active"
-                                    ? "bg-primary text-white"
-                                    : "bg-primary/50 text-white"
-                                }`}
+                                className={`!py-[5px]  ${row.status === "active"
+                                  ? "bg-primary text-white"
+                                  : "bg-primary/50 text-white"
+                                  }`}
                               >
                                 {row.status}
                               </Button>
@@ -734,23 +726,23 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                     <div className="flex flex-row gap-[20px]">
                       <Button>Remark (0)</Button>
                       {(item?.supplierPayments || [])?.reduce(
-                        (acc, obj) => acc + (obj.amount || 0),
+                        (acc, obj) => acc + (!obj.cancellation ? Number(obj.amount || 0) : 0),
                         0
-                      ) < item?.net && (
-                        <Button
-                          onClick={() => {
-                            setUpdatePayment(true);
-                            setSelectedService({
-                              service: "insurance",
-                              item: item,
-                            });
-                          }}
-                          className="bg-primary text-white"
-                        >
-                          <MdOutlineModeEdit />
-                          Update Payment
-                        </Button>
-                      )}
+                      ) < Number(item?.amount || item?.net || 0) && (
+                          <Button
+                            onClick={() => {
+                              setUpdatePayment(true);
+                              setSelectedService({
+                                service: "insurance",
+                                item: item,
+                              });
+                            }}
+                            className="bg-primary text-white"
+                          >
+                            <MdOutlineModeEdit />
+                            Update Payment
+                          </Button>
+                        )}
                     </div>
                   </div>
 
@@ -771,11 +763,10 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         >
                           {col.key === "status" ? (
                             <span
-                              className={` ${
-                                item?.status === "paid"
-                                  ? "bg-green-400 text-white"
-                                  : "bg-yellow-400 text-white"
-                              }`}
+                              className={` ${item?.status === "paid"
+                                ? "bg-green-400 text-white"
+                                : "bg-yellow-400 text-white"
+                                }`}
                             >
                               {item?.status}
                             </span>
@@ -798,15 +789,14 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         {tb2Columns.map((col) => (
                           <td
                             key={col.key}
-                            className="text-sm text-text-primary align-top"
+                            className="text-sm text-text-primary align-top text-center"
                           >
                             {col.key === "status" ? (
                               <Button
-                                className={`!py-[5px]  ${
-                                  row.status === "active"
-                                    ? "bg-primary text-white"
-                                    : "bg-primary/50 text-white"
-                                }`}
+                                className={`!py-[5px]  ${row.status === "active"
+                                  ? "bg-primary text-white"
+                                  : "bg-primary/50 text-white"
+                                  }`}
                               >
                                 {row.status}
                               </Button>
@@ -859,30 +849,29 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                       <h1 className="font-outfit font-bold text-[20px] ">
                         {item?.name}
                       </h1>
-                      <h3>{`${formatDate(item?.date)} - ${item?.start} To ${
-                        item?.end
-                      }`}</h3>
+                      <h3>{`${formatDate(item?.date)} - ${item?.start} To ${item?.end
+                        }`}</h3>
                     </div>
                     <div className="flex flex-row gap-[20px]">
                       <Button>Remark (0)</Button>
                       {(item?.supplierPayments || [])?.reduce(
-                        (acc, obj) => acc + (obj.amount || 0),
+                        (acc, obj) => acc + (!obj.cancellation ? Number(obj.amount || 0) : 0),
                         0
-                      ) < item?.net && (
-                        <Button
-                          onClick={() => {
-                            setUpdatePayment(true);
-                            setSelectedService({
-                              service: "transport",
-                              item: item,
-                            });
-                          }}
-                          className="bg-primary text-white"
-                        >
-                          <MdOutlineModeEdit />
-                          Update Payment
-                        </Button>
-                      )}
+                      ) < Number(item?.amount || item?.net || 0) && (
+                          <Button
+                            onClick={() => {
+                              setUpdatePayment(true);
+                              setSelectedService({
+                                service: "transport",
+                                item: item,
+                              });
+                            }}
+                            className="bg-primary text-white"
+                          >
+                            <MdOutlineModeEdit />
+                            Update Payment
+                          </Button>
+                        )}
                     </div>
                   </div>
 
@@ -903,11 +892,10 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         >
                           {col.key === "status" ? (
                             <span
-                              className={` ${
-                                item?.status === "paid"
-                                  ? "bg-green-400 text-white"
-                                  : "bg-yellow-400 text-white"
-                              }`}
+                              className={` ${item?.status === "paid"
+                                ? "bg-green-400 text-white"
+                                : "bg-yellow-400 text-white"
+                                }`}
                             >
                               {item?.status}
                             </span>
@@ -930,15 +918,14 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                         {tb2Columns.map((col) => (
                           <td
                             key={col.key}
-                            className="text-sm text-text-primary align-top"
+                            className="text-sm text-text-primary align-top text-center"
                           >
                             {col.key === "status" ? (
                               <Button
-                                className={`!py-[5px]  ${
-                                  row.status === "active"
-                                    ? "bg-primary text-white"
-                                    : "bg-primary/50 text-white"
-                                }`}
+                                className={`!py-[5px]  ${row.status === "active"
+                                  ? "bg-primary text-white"
+                                  : "bg-primary/50 text-white"
+                                  }`}
                               >
                                 {row.status}
                               </Button>

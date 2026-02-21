@@ -1,9 +1,34 @@
 import ModalContainer from "./ui/ModalContainer";
 import logo from "../assets/images/logo.png";
 import { toWord } from "../utils/OtherUtils";
+import html2pdf from "html2pdf.js";
 
 const InvoiceModal = ({ isOpen, onClose, invoiceData }) => {
-  if (!isOpen) return null;
+  if (!isOpen || !invoiceData) return null;
+
+  const handleDownload = () => {
+    const element = document.querySelector(".print-invoice");
+
+    const opt = {
+      margin: [10, 10, 10, 10], // top, left, bottom, right
+      filename: `Invoice-${invoiceNo}.pdf`,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: {
+        scale: 2,   // not 3 (avoid over zoom)
+        useCORS: true,
+      },
+      jsPDF: {
+        unit: "mm",
+        format: "a4",
+        orientation: "portrait",
+      },
+    };
+
+    html2pdf().set(opt).from(element).save();
+  };
+
+
+
   const {
     companyAddress,
     companyGst,
@@ -12,141 +37,129 @@ const InvoiceModal = ({ isOpen, onClose, invoiceData }) => {
     buyerAddress,
     invoiceNo,
     invoiceDate,
-    items,
-    subtotal,
-    taxAmount,
-    discountAmount,
-    totalAmount,
+    items = [],
+    subtotal = 0,
+    taxAmount = 0,
+    discountAmount = 0,
+    totalAmount = 0,
   } = invoiceData;
-  console.log(invoiceData);
 
   return (
     <ModalContainer>
-      <div className="bg-white p-10">
-        {/* Header */}
-        <div className="flex justify-between items-center mb-8">
-          <img src={logo} alt="" className="w-44" />
+      <div className="print-invoice mx-auto max-w-[210mm] bg-white p-6">
+
+
+        {/* Close Button (hidden in print) */}
+        <div className="flex justify-end items-center gap-3 p-4 no-print">
           <button
             onClick={onClose}
-            className="text-gray-700 hover:text-gray-900 text-3xl bg-[#F2F3F7] px-3 cursor-pointer rounded-lg pb-1"
-            aria-label="Close invoice modal"
+            className="text-2xl bg-gray-200 px-3 py-1 rounded hover:bg-gray-300 transition"
           >
-            &times;
+            ×
+          </button>
+
+          <button
+            onClick={handleDownload}
+            className="bg-primary text-white px-4 py-2 rounded hover:opacity-90 transition"
+          >
+            Print
           </button>
         </div>
 
-        {/* Company Info */}
-        <div className="mb-6 text-sm text-gray-600 text-center flex flex-col gap-5">
-          <h1 className="text-3xl font-bold text-black">Billing</h1>
-          <p>{companyAddress}</p>
-          <p>GSTIN: {companyGst}</p>
-          <p>Email: {companyEmail}</p>
-        </div>
 
-        {/* Buyer Info and Invoice Meta */}
-        <div className="flex justify-between flex-wrap mb-8 text-sm text-gray-700">
-          <div className="flex gap-2">
-            <h3 className="font-semibold mb-1">Bill To:</h3>
-            <p className="text-black font-semibold">{buyerName}</p>
-            <p className="text-black font-semibold">{buyerAddress}</p>
-          </div>
-          <div className="flex gap-2">
-            <span className="font-semibold">Invoice No: </span>
-            <span className="font-semibold">{invoiceNo}</span>
-          </div>
+        {/* Company Header */}
+        <div className="border border-black p-4 flex justify-between">
           <div>
-            <span className="font-semibold">Date: </span>
-            <span className="text-black font-semibold">{invoiceDate}</span>
+            <img src={logo} alt="logo" className="w-36 mb-2" />
+            <p>{companyAddress}</p>
+            <p>Email: {companyEmail}</p>
+            <p>GSTIN: {companyGst}</p>
+          </div>
+
+          <div className="text-right font-semibold">
+            Original for Recipient
           </div>
         </div>
 
-        {/* Item Table */}
-        <table className="w-full text-sm border border-gray-300 mb-6">
+        {/* Invoice Title */}
+        <div className="border-x border-b border-black text-center py-2 text-lg font-bold">
+          TAX INVOICE
+        </div>
+
+        {/* Invoice Meta */}
+        <div className="border-x border-b border-black grid grid-cols-2 p-3">
+          <p><b>Invoice No:</b> {invoiceNo}</p>
+          <p><b>Invoice Date:</b> {invoiceDate}</p>
+        </div>
+
+        {/* Bill To */}
+        <div className="border-x border-b border-black p-3">
+          <p className="font-semibold">Bill To:</p>
+          <p>{buyerName}</p>
+          <p>{buyerAddress}</p>
+        </div>
+
+        {/* Items Table */}
+        <table className="w-full border-collapse border border-black">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 p-2 text-left">#</th>
-              <th className="border border-gray-300 p-2 text-left">
-                Description
-              </th>
-              <th className="border border-gray-300 p-2 text-right">
-                Quantity
-              </th>
-              <th className="border border-gray-300 p-2 text-right">
-                Rate (₹)
-              </th>
-              <th className="border border-gray-300 p-2 text-right">
-                Amount (₹)
-              </th>
+            <tr>
+              <th className="border border-black p-2">S.No</th>
+              <th className="border border-black p-2">Description</th>
+              <th className="border border-black p-2 text-right">Qty</th>
+              <th className="border border-black p-2 text-right">Rate (₹)</th>
+              <th className="border border-black p-2 text-right">Amount (₹)</th>
             </tr>
           </thead>
           <tbody>
-            {items.map(({ description, quantity, rate, amount }, idx) => (
-              <tr
-                key={idx}
-                className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}
-              >
-                <td className="border border-gray-300 p-2">{idx + 1}</td>
-                <td className="border border-gray-300 p-2">{description}</td>
-                <td className="border border-gray-300 p-2 text-right">
-                  {quantity}
+            {items.map((item, idx) => (
+              <tr key={idx}>
+                <td className="border border-black p-2 text-center">{idx + 1}</td>
+                <td className="border border-black p-2">{item.description}</td>
+                <td className="border border-black p-2 text-right">{item.quantity}</td>
+                <td className="border border-black p-2 text-right">
+                  {Number(item.rate).toLocaleString("en-IN")}
                 </td>
-                <td className="border border-gray-300 p-2 text-right">
-                  {rate.toLocaleString()}
-                </td>
-                <td className="border border-gray-300 p-2 text-right">
-                  {amount.toLocaleString()}
+                <td className="border border-black p-2 text-right">
+                  {Number(item.amount).toLocaleString("en-IN")}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
 
-        {/* Totals */}
-        <div className="flex items-center justify-between text-gray-700 text-sm">
-          <p>
-            <span className="font-semibold">Subtotal: </span>₹{" "}
-            <span className="font-semibold text-black">
-              {subtotal.toLocaleString()}
-            </span>
+        {/* GST Summary */}
+        <div className="border-x border-b border-black p-4 text-right space-y-1">
+          <p><b>Subtotal:</b> ₹ {Number(subtotal).toLocaleString("en-IN")}</p>
+          <p><b>Tax:</b> ₹ {Number(taxAmount).toLocaleString("en-IN")}</p>
+          <p><b>Discount:</b> ₹ {Number(discountAmount).toLocaleString("en-IN")}</p>
+          <p className="text-lg font-bold">
+            Total Amount After Tax: ₹ {Number(totalAmount).toLocaleString("en-IN")}
           </p>
-          <p>
-            <span className="font-semibold">Tax: </span>₹{" "}
-            <span className="font-semibold text-black">
-              {taxAmount.toLocaleString()}
-            </span>
-          </p>
-          <p>
-            <span className="font-semibold">Discount: </span>₹{" "}
-            <span className="font-semibold text-black">
-              {discountAmount.toLocaleString()}
-            </span>
-          </p>
-        </div>
-        <div className="mt-5 text-3xl text-center font-bold">
-          <span className="text-gray-600">Total: </span> ₹
-          <span className="font-semibold text-black">
-            {totalAmount.toLocaleString()}
-          </span>
         </div>
 
         {/* Amount in Words */}
-        <div className="mt-6 italic text-sm text-center text-gray-600">
-          Amount Chargeable (in words): <br />
-          <br />
-          <b className="text-black font-semibold text-lg">
-            {toWord(totalAmount)}
-          </b>
+        <div className="border-x border-b border-black p-3">
+          <b>Amount in Words:</b> {toWord(totalAmount)}
         </div>
 
-        {/* Terms */}
-        <div className="flex flex-col items-center gap-5 mt-8 text-xs text-[#6F7074] whitespace-pre-line">
-          <p>This is a computer generated invoice</p>
-          <p>Thanks & Regards</p>
-          <p className="flex justify-center">
-            <img src={logo} alt="" className="w-32" />
-          </p>
-          <p>Authorized Signatory</p>
+        {/* Footer Section */}
+        <div className="border border-black p-4 grid grid-cols-2">
+          <div>
+            <p className="font-semibold">Terms & Conditions</p>
+            <ul className="list-disc ml-5 text-xs mt-2">
+              <li>This is a computer generated invoice.</li>
+              <li>No signature & stamp required.</li>
+              <li>Subject to jurisdiction.</li>
+            </ul>
+          </div>
+
+          <div className="text-right">
+            <p className="font-semibold">For Company Name</p>
+            <br /><br /><br />
+            <p>Authorised Signatory</p>
+          </div>
         </div>
+
       </div>
     </ModalContainer>
   );

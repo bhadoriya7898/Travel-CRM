@@ -1,699 +1,763 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title><%= itineraryDetails.itineraryName %> - Public Itinerary</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>
-      body {
-        font-family: "Outfit", Arial, sans-serif;
-        background: #f5f6fa;
-        margin: 0;
+
+<head>
+  <meta charset="UTF-8" />
+  <title>
+    <%= itineraryDetails.itineraryName %> - Public Itinerary
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: "Outfit", Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 10px;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dcdfe6;
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-sizing: border-box;
+    }
+
+    .banner-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: #1f2933;
+      text-transform: capitalize;
+    }
+
+    .banner-sub {
+      margin: 0;
+      color: #4b5563;
+      font-size: 14px;
+    }
+
+    .banner-image {
+      width: 100%;
+      height: 260px;
+      border-radius: 20px;
+      object-fit: cover;
+      margin-top: 16px;
+    }
+
+    .price-summary {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .price-summary-left {
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .price-final {
+      font-size: 24px;
+      font-weight: 600;
+      color: #166534;
+      margin: 0;
+    }
+
+    .price-line {
+      margin: 0;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .price-discount {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .price-tax {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .price-summary-right {
+      text-align: right;
+      min-width: 180px;
+    }
+
+    .price-total-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin: 0 0 4px;
+    }
+
+    .price-total-strike {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      text-decoration: line-through;
+    }
+
+    .days-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .day-card {
+      background: #ffffff;
+      border: 1px solid #dcdfe6;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(209, 213, 219, 0.8);
+    }
+
+    .day-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: #e5e7eb;
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .day-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    .day-year {
+      font-size: 13px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    .day-text-block {
+      font-size: 13px;
+      color: #111827;
+    }
+
+    .day-description {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      align-items: stretch;
+    }
+
+    .service-icon-badge {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 999px;
+      border: 1px solid #ffffff;
+      padding: 6px;
+      font-size: 12px;
+      color: #2563eb;
+    }
+
+    .service-image-wrapper {
+      flex-shrink: 0;
+    }
+
+    .service-image {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #f3f4f6;
+    }
+
+    .service-content {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .service-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+      color: #111827;
+      text-transform: capitalize;
+    }
+
+    .service-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    .service-pill {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      padding: 2px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 10px;
+    }
+
+    .service-description {
+      margin-top: 2px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .flight-box {
+      margin-top: 4px;
+      border-radius: 12px;
+      border: 1px dashed #d1d5db;
+      background: #ffffff;
+      padding: 8px 12px;
+      max-width: 320px;
+      font-size: 12px;
+      color: #111827;
+    }
+
+    .flight-route {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flight-route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .flight-time-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 60px;
+    }
+
+    .flight-time-main {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .flight-time-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+
+    .flight-middle {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 0 8px;
+    }
+
+    .flight-duration {
+      font-size: 10px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .flight-line {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: #d1d5db;
+      margin: 2px 0;
+    }
+
+    .flight-line::after {
+      content: "✈";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 12px;
+      color: #2563eb;
+    }
+
+    .flight-type {
+      font-size: 10px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .terms-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    .term-card {
+      border: 1px solid #dcdfe6;
+      border-radius: 18px;
+      padding: 14px 16px;
+      max-height: 260px;
+      overflow-y: auto;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .term-card {
+        width: 47%;
+      }
+    }
+
+    .term-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .admin-avatar {
+      height: 50px;
+      width: 50px;
+      border-radius: 999px;
+      background: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px #ffffff, 0 2px 6px rgba(15, 23, 42, 0.3);
+      flex-shrink: 0;
+    }
+
+    .admin-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .admin-company {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #6b7280;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 16px;
+      font-weight: 500;
+      color: #111827;
+      word-break: break-all;
+    }
+
+    .footer-total {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(37, 99, 235, 0.04);
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-total-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+      color: #111827;
+    }
+
+    .footer-total-sub {
+      margin: 0;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .footer-total-price {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+
+      .banner-image {
+        height: 180px;
+        border-radius: 12px;
+      }
+
+      .price-summary {
         padding: 10px;
       }
-      .page {
-        max-width: 1100px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-      }
-      .card {
-        background: #ffffff;
-        border: 1px solid #dcdfe6;
-        border-radius: 20px;
-        padding: 16px 20px;
-        box-sizing: border-box;
-      }
-      .banner-title {
-        font-size: 28px;
-        font-weight: 600;
-        margin: 0 0 4px;
-        color: #1f2933;
-        text-transform: capitalize;
-      }
-      .banner-sub {
-        margin: 0;
-        color: #4b5563;
-        font-size: 14px;
-      }
-      .banner-image {
-        width: 100%;
-        height: 260px;
-        border-radius: 20px;
-        object-fit: cover;
-        margin-top: 16px;
-      }
-      .price-summary {
-        margin-top: 24px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 16px;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 16px;
-        background: #ffffff;
-      }
-      .price-summary-left {
-        min-width: 260px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .price-final {
-        font-size: 24px;
-        font-weight: 600;
-        color: #166534;
-        margin: 0;
-      }
-      .price-line {
-        margin: 0;
-        font-size: 13px;
-        color: #4b5563;
-      }
-      .price-discount {
-        color: #b91c1c;
-        font-weight: 600;
-      }
-      .price-tax {
-        color: #1d4ed8;
-        font-weight: 600;
-      }
-      .price-summary-right {
-        text-align: right;
-        min-width: 180px;
-      }
-      .price-total-label {
-        font-size: 13px;
-        text-transform: uppercase;
-        color: #6b7280;
-        margin: 0 0 4px;
-      }
-      .price-total-strike {
-        margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-        color: #111827;
-        text-decoration: line-through;
-      }
 
-      .days-container {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .day-card {
-        background: #ffffff;
-        border: 1px solid #dcdfe6;
-        border-radius: 18px;
-        padding: 16px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .day-header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid rgba(209, 213, 219, 0.8);
-      }
-      .day-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 10px;
-        border-radius: 12px;
-        background: #e5e7eb;
-        color: #2563eb;
-        font-size: 12px;
-        font-weight: 600;
-      }
-      .day-label {
-        font-size: 13px;
-        font-weight: 500;
-        color: #6b7280;
-      }
-      .day-year {
-        font-size: 13px;
-        font-weight: 500;
-        color: #9ca3af;
-      }
-      .day-text-block {
-        font-size: 13px;
-        color: #111827;
-      }
-      .day-description {
-        font-size: 13px;
-        color: #4b5563;
-      }
-      .services-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
       .service-card {
-        position: relative;
-        display: flex;
-        flex-direction: row;
-        gap: 14px;
-        padding: 12px;
-        border-radius: 16px;
-        background: #f3f4f6;
-        border: 1px solid #e5e7eb;
-        align-items: stretch;
+        flex-direction: column;
       }
-      .service-icon-badge {
-        position: absolute;
-        top: -10px;
-        left: -10px;
-        background: rgba(59, 130, 246, 0.08);
-        border-radius: 999px;
-        border: 1px solid #ffffff;
-        padding: 6px;
-        font-size: 12px;
-        color: #2563eb;
-      }
-      .service-image-wrapper {
-        flex-shrink: 0;
-      }
+
       .service-image {
-        width: 110px;
-        height: 110px;
-        object-fit: cover;
-        border-radius: 14px;
-        border: 1px solid #e5e7eb;
-        background: #f3f4f6;
+        width: 100%;
+        height: 140px;
       }
-      .service-content {
-        min-width: 0;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .service-title {
-        font-size: 15px;
-        font-weight: 600;
-        margin: 0;
-        color: #111827;
-        text-transform: capitalize;
-      }
-      .service-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        font-size: 11px;
-        font-weight: 500;
-        color: #6b7280;
-      }
-      .service-pill {
-        border-radius: 999px;
-        border: 1px solid #d1d5db;
-        background: #ffffff;
-        padding: 2px 8px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        font-size: 10px;
-      }
-      .service-description {
-        margin-top: 2px;
-        font-size: 13px;
-        color: #4b5563;
-      }
-      .flight-box {
-        margin-top: 4px;
-        border-radius: 12px;
-        border: 1px dashed #d1d5db;
-        background: #ffffff;
-        padding: 8px 12px;
-        max-width: 320px;
-        font-size: 12px;
-        color: #111827;
+    }
+
+    @media (max-width: 450px) {
+      .banner-image {
+        height: 140px;
       }
 
-      .flight-route {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-      }
-      .flight-route-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-      }
-      .flight-time-col {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        min-width: 60px;
-      }
-      .flight-time-main {
-        font-size: 14px;
-        font-weight: 700;
-        color: #111827;
-      }
-      .flight-time-label {
-        font-size: 10px;
-        text-transform: uppercase;
-        color: #6b7280;
-      }
-      .flight-middle {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2px;
-        padding: 0 8px;
-      }
-      .flight-duration {
-        font-size: 10px;
-        color: #6b7280;
-        font-weight: 500;
-      }
-      .flight-line {
-        position: relative;
-        width: 100%;
-        height: 2px;
-        background: #d1d5db;
-        margin: 2px 0;
-      }
-      .flight-line::after {
-        content: "✈";
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -60%);
-        font-size: 12px;
-        color: #2563eb;
-      }
-      .flight-type {
-        font-size: 10px;
-        color: #9ca3af;
-        font-weight: 500;
-      }
-
-      .terms-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        justify-content: space-between;
-      }
-      .term-card {
-        border: 1px solid #dcdfe6;
-        border-radius: 18px;
-        padding: 14px 16px;
-        max-height: 260px;
-        overflow-y: auto;
-        box-sizing: border-box;
-        width: 100%;
-      }
-      @media (min-width: 768px) {
-        .term-card {
-          width: 47%;
-        }
-      }
-      .term-title {
-        margin: 0 0 8px;
-        font-size: 18px;
-        font-weight: 600;
-        text-transform: capitalize;
-      }
-
-      .admin-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      .admin-avatar {
-        height: 50px;
-        width: 50px;
-        border-radius: 999px;
-        background: #2563eb;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #f9fafb;
-        font-size: 20px;
-        font-weight: 700;
-        box-shadow: 0 0 0 2px #ffffff, 0 2px 6px rgba(15, 23, 42, 0.3);
-        flex-shrink: 0;
-      }
-      .admin-name {
-        margin: 0;
+      .banner-title {
         font-size: 22px;
-        font-weight: 700;
-        color: #111827;
       }
-      .admin-company {
-        margin: 2px 0 0;
-        font-size: 14px;
-        color: #6b7280;
-        font-weight: 500;
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
       }
-      .contact-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 16px;
-        margin-top: 16px;
+
+      .page {
+        max-width: 100%;
+        margin: 0;
       }
-      @media (min-width: 768px) {
-        .contact-grid {
-          grid-template-columns: 1fr 1fr;
-        }
+
+      .footer-card {
+        page-break-before: always;
+        break-before: always;
       }
-      .contact-label {
-        font-size: 11px;
-        text-transform: uppercase;
-        color: #6b7280;
-        letter-spacing: 0.04em;
-        font-weight: 600;
-        margin-bottom: 2px;
-      }
-      .contact-value {
-        font-size: 16px;
-        font-weight: 500;
-        color: #111827;
-        word-break: break-all;
-      }
+
+      /* Avoid splitting footer itself */
+      .footer-card,
       .footer-total {
-        margin-top: 16px;
-        padding: 12px 14px;
-        border-radius: 14px;
-        background: rgba(37, 99, 235, 0.04);
-        border: 1px solid rgba(37, 99, 235, 0.12);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .footer-total-title {
-        font-size: 14px;
-        font-weight: 700;
-        margin: 0;
-        color: #111827;
-      }
-      .footer-total-sub {
-        margin: 0;
-        font-size: 11px;
-        color: #6b7280;
-      }
-      .footer-total-price {
-        margin: 0;
-        font-size: 20px;
-        font-weight: 700;
-        color: #2563eb;
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
 
-      @media (max-width: 700px) {
-        .card {
-          border-radius: 12px;
-          padding: 10px 12px;
-        }
-        .banner-image {
-          height: 180px;
-          border-radius: 12px;
-        }
-        .price-summary {
-          padding: 10px;
-        }
-        .service-card {
-          flex-direction: column;
-        }
-        .service-image {
-          width: 100%;
-          height: 140px;
-        }
-      }
-      @media (max-width: 450px) {
-        .banner-image {
-          height: 140px;
-        }
-        .banner-title {
-          font-size: 22px;
-        }
-      }
-      @page {
-        size: A4;
-        margin: 10mm;
+      /* Avoid breaking in the middle of a service card */
+      .service-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
 
-      @media print {
-        body {
-          background: #ffffff;
-        }
-
-        .page {
-          max-width: 100%;
-          margin: 0;
-        }
-
-        .footer-card {
-          page-break-before: always;
-          break-before: always;
-        }
-
-        /* Avoid splitting footer itself */
-        .footer-card,
-        .footer-total {
-          page-break-inside: avoid;
-          break-inside: avoid;
-        }
-
-        /* Avoid breaking in the middle of a service card */
-        .service-card {
-          page-break-inside: avoid;
-          break-inside: avoid;
-        }
-
-        /* Let whole days stay together when possible */
-        .day-card {
-          page-break-inside: avoid;
-          break-inside: avoid;
-          margin-bottom: 8px;
-        }
-
-        /* Make sure headings don’t get orphaned */
-        h1,
-        h2,
-        h3 {
-          page-break-after: avoid;
-        }
-
-        /* Remove internal scrolls that don't make sense on PDF */
-        .term-card {
-          max-height: none;
-          overflow: visible;
-        }
+      /* Let whole days stay together when possible */
+      .day-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 8px;
       }
-    </style>
-  </head>
-  <body>
-    <% const _hidePrice = typeof hidePrice !== 'undefined' ? hidePrice : false;
-    %>
+
+      /* Make sure headings don’t get orphaned */
+      h1,
+      h2,
+      h3 {
+        page-break-after: avoid;
+      }
+
+      /* Remove internal scrolls that don't make sense on PDF */
+      .term-card {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <% const _hidePrice=typeof hidePrice !=='undefined' ? hidePrice : false; %>
     <main class="page">
       <section class="card">
-        <h1 class="banner-title"><%= itineraryDetails.itineraryName %></h1>
+        <h1 class="banner-title">
+          <%= itineraryDetails.itineraryName %>
+        </h1>
         <p class="banner-sub">
-          <% let destText = ''; if (Array.isArray(itineraryDetails.destination))
-          { destText = itineraryDetails.destination.join(', '); } else if
-          (typeof itineraryDetails.destination === 'string') { destText =
-          itineraryDetails.destination; } %> <%= destText %> &nbsp;–&nbsp;
-          Adult: <%= itineraryDetails.adult %> | Child: <%=
-          itineraryDetails.child %>
+          <% let destText='' ; if (Array.isArray(itineraryDetails.destination)) {
+            destText=itineraryDetails.destination.join(', '); } else if
+          (typeof itineraryDetails.destination === ' string') { destText=itineraryDetails.destination; } %>
+            <%= destText %> &nbsp;–&nbsp;
+              Adult: <%= itineraryDetails.adult %> | Child: <%= itineraryDetails.child %>
         </p>
         <p class="banner-sub">
           <%= itineraryDetails.startDate %> to <%= itineraryDetails.endDate %>
         </p>
 
-        <img
-          src="<%= itineraryDetails.coverImage || '/uploads/defaultCoverImage.jpg' %>"
-          alt="Banner"
-          class="banner-image"
-        />
+        <img src="<%= itineraryDetails.coverImage || '/uploads/defaultCoverImage.jpg' %>" alt="Banner"
+          class="banner-image" />
 
         <% if (!_hidePrice) { %>
-        <div class="price-summary">
-          <div class="price-summary-left">
-            <p class="price-final">
-              ₹ <%= (Number(itineraryDetails.priceDetails?.finalPrice) ||
-              0).toLocaleString('en-IN') %>
-            </p>
-            <p class="price-line">
-              <%= itineraryDetails.adult %> Adult<%= itineraryDetails.adult > 1
-              ? "s" : "" %> &nbsp;|&nbsp; <%= itineraryDetails.child %> Child<%=
-              itineraryDetails.child > 1 ? "ren" : "" %>
-            </p>
-            <p class="price-line">
-              Adult Rate:
-              <span class="price-line">
-                ₹ <%= (Number(itineraryDetails.priceDetails?.adultRate) ||
-                0).toLocaleString('en-IN') %>
-              </span>
-              &nbsp;|&nbsp; Child Rate:
-              <span class="price-line">
-                ₹ <%= (Number(itineraryDetails.priceDetails?.childRate) ||
-                0).toLocaleString('en-IN') %>
-              </span>
-            </p>
-            <p class="price-line">
-              Total PAX:
-              <span>
-                <%= (Number(itineraryDetails.adult) || 0) +
-                (Number(itineraryDetails.child) || 0) %>
-              </span>
-            </p>
-            <p class="price-line price-discount">
-              Discount: ₹ <%=
-              (Number(itineraryDetails.priceDetails?.totalDiscount) ||
-              0).toLocaleString('en-IN') %>
-            </p>
-            <p class="price-line price-tax">
-              Tax: ₹ <%= (Number(itineraryDetails.priceDetails?.totalTax) ||
-              0).toLocaleString('en-IN') %>
-            </p>
+          <div class="price-summary">
+            <div class="price-summary-left">
+              <p class="price-final">
+                ₹ <%= (Number(itineraryDetails.priceDetails?.finalPrice) || 0).toLocaleString('en-IN') %>
+              </p>
+              <p class="price-line">
+                <%= itineraryDetails.adult %> Adult<%= itineraryDetails.adult> 1
+                    ? "s" : "" %> &nbsp;|&nbsp; <%= itineraryDetails.child %> Child<%= itineraryDetails.child> 1 ? "ren"
+                        : "" %>
+              </p>
+              <p class="price-line">
+                Adult Rate:
+                <span class="price-line">
+                  ₹ <%= (Number(itineraryDetails.priceDetails?.adultRate) || 0).toLocaleString('en-IN') %>
+                </span>
+                &nbsp;|&nbsp; Child Rate:
+                <span class="price-line">
+                  ₹ <%= (Number(itineraryDetails.priceDetails?.childRate) || 0).toLocaleString('en-IN') %>
+                </span>
+              </p>
+              <p class="price-line">
+                Total PAX:
+                <span>
+                  <%= (Number(itineraryDetails.adult) || 0) + (Number(itineraryDetails.child) || 0) %>
+                </span>
+              </p>
+              <p class="price-line price-discount">
+                Discount: ₹ <%= (Number(itineraryDetails.priceDetails?.totalDiscount) || 0).toLocaleString('en-IN') %>
+              </p>
+              <p class="price-line price-tax">
+                Tax: ₹ <%= (Number(itineraryDetails.priceDetails?.totalTax) || 0).toLocaleString('en-IN') %>
+              </p>
+            </div>
+            <div class="price-summary-right">
+              <p class="price-total-label">Total Price</p>
+              <p class="price-total-strike">
+                ₹ <%= ( (Number(itineraryDetails.priceDetails?.totalPriceWithoutDiscount) || 0) +
+                  (Number(itineraryDetails.priceDetails?.extraMarkup) || 0) +
+                  (Number(itineraryDetails.priceDetails?.totalMarkup) || 0) ).toLocaleString('en-IN') %>
+              </p>
+            </div>
           </div>
-          <div class="price-summary-right">
-            <p class="price-total-label">Total Price</p>
-            <p class="price-total-strike">
-              ₹ <%= (
-              (Number(itineraryDetails.priceDetails?.totalPriceWithoutDiscount)
-              || 0) + (Number(itineraryDetails.priceDetails?.extraMarkup) || 0)
-              + (Number(itineraryDetails.priceDetails?.totalMarkup) || 0)
-              ).toLocaleString('en-IN') %>
-            </p>
-          </div>
-        </div>
-        <% } %>
+          <% } %>
       </section>
 
       <section class="card">
-        <% if (dayWiseBuildItems && Object.keys(dayWiseBuildItems).length > 0) {
-        %>
-        <div class="days-container">
-          <% Object.entries(dayWiseBuildItems).forEach(function(entry, index) {
-          var dayLabel = entry[0]; var value = entry[1]; var data = value.data
-          || []; var dayInfo = value.dayInfo || {}; %>
-          <div class="day-card">
-            <div class="day-header">
-              <span class="day-badge">Day <%= index + 1 %></span>
-              <span class="day-label"><%= dayLabel %></span>
-              <% if (dayInfo.year) { %>
-              <span class="day-year"><%= dayInfo.year %></span>
-              <% } %>
-            </div>
-
-            <% if (dayInfo.title) { %>
-            <div class="day-text-block">
-              <strong><%= dayInfo.title %></strong>
-            </div>
-            <% } %> <% if (dayInfo.description) { %>
-            <div class="day-description"><%- dayInfo.description %></div>
-            <% } %>
-
-            <div class="services-list">
-              <% data.forEach(function(item) { %>
-              <div class="service-card">
-                <span class="service-icon-badge">
-                  <%= item.service || "" %>
-                </span>
-
-                <div class="service-image-wrapper">
-                  <img
-                    src="<%= item.image || '/fallback.jpg' %>"
-                    alt="<%= item.name || 'Service' %>"
-                    class="service-image"
-                  />
+        <% if (dayWiseBuildItems && Object.keys(dayWiseBuildItems).length> 0) {
+          %>
+          <div class="days-container">
+            <% Object.entries(dayWiseBuildItems).forEach(function(entry, index) { var dayLabel=entry[0]; var
+              value=entry[1]; var data=value.data || []; var dayInfo=value.dayInfo || {}; %>
+              <div class="day-card">
+                <div class="day-header">
+                  <span class="day-badge">Day <%= index + 1 %></span>
+                  <span class="day-label">
+                    <%= dayLabel %>
+                  </span>
+                  <% if (dayInfo.year) { %>
+                    <span class="day-year">
+                      <%= dayInfo.year %>
+                    </span>
+                    <% } %>
                 </div>
 
-                <div class="service-content">
-                  <div>
-                    <h1 class="service-title"><%= item.name %></h1>
-                    <div class="service-meta">
-                      <% if (item.date) { %>
-                      <span style="color: #2563eb"><%= item.date %></span>
-                      <% } %> <% if (item.date && item.service) { %>
-                      <span>|</span>
-                      <% } %> <% if (item.service) { %>
-                      <span class="service-pill"><%= item.service %></span>
-                      <% } %>
-                    </div>
-                  </div>
-
-                  <% if (item.service === 'flight') { %>
-                  <div class="flight-box">
-                    <div class="flight-route">
-                      <div class="flight-route-row">
-                        <div class="flight-time-col">
-                          <span class="flight-time-main"
-                            ><%= item.start || '--:--' %></span
-                          >
-                          <span class="flight-time-label">Dep</span>
-                        </div>
-                        <div class="flight-middle">
-                          <% if (item.duration) { %>
-                          <span class="flight-duration"
-                            ><%= item.duration %></span
-                          >
-                          <% } %>
-                          <div class="flight-line"></div>
-                          <span class="flight-type">DIRECT</span>
-                        </div>
-                        <div class="flight-time-col">
-                          <span class="flight-time-main"
-                            ><%= item.end || '--:--' %></span
-                          >
-                          <span class="flight-time-label">Arr</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <% } else { %>
-                  <div class="service-description">
-                    <%- item.description || 'No additional details available.'
-                    %>
+                <% if (dayInfo.title) { %>
+                  <div class="day-text-block">
+                    <strong>
+                      <%= dayInfo.title %>
+                    </strong>
                   </div>
                   <% } %>
-                </div>
+                    <% if (dayInfo.description) { %>
+                      <div class="day-description"><%- dayInfo.description %></div>
+                      <% } %>
+
+                        <div class="services-list">
+                          <% data.forEach(function(item) { %>
+                            <div class="service-card">
+                              <span class="service-icon-badge">
+                                <%= item.service || "" %>
+                              </span>
+
+                              <div class="service-image-wrapper">
+                                <img src="<%= item.image || '/fallback.jpg' %>" alt="<%= item.name || 'Service' %>"
+                                  class="service-image" />
+                              </div>
+
+                              <div class="service-content">
+                                <div>
+                                  <h1 class="service-title">
+                                    <%= item.name %>
+                                  </h1>
+                                  <div class="service-meta">
+                                    <% if (item.date) { %>
+                                      <span style="color: #2563eb">
+                                        <%= item.date %>
+                                      </span>
+                                      <% } %>
+                                        <% if (item.date && item.service) { %>
+                                          <span>|</span>
+                                          <% } %>
+                                            <% if (item.service) { %>
+                                              <span class="service-pill">
+                                                <%= item.service %>
+                                              </span>
+                                              <% } %>
+                                  </div>
+                                </div>
+
+                                <% if (item.service==='flight' ) { %>
+                                  <div class="flight-box">
+                                    <div class="flight-route">
+                                      <div class="flight-route-row">
+                                        <div class="flight-time-col">
+                                          <span class="flight-time-main">
+                                            <%= item.start || '--:--' %>
+                                          </span>
+                                          <span class="flight-time-label">Dep</span>
+                                        </div>
+                                        <div class="flight-middle">
+                                          <% if (item.duration) { %>
+                                            <span class="flight-duration">
+                                              <%= item.duration %>
+                                            </span>
+                                            <% } %>
+                                              <div class="flight-line"></div>
+                                              <span class="flight-type">DIRECT</span>
+                                        </div>
+                                        <div class="flight-time-col">
+                                          <span class="flight-time-main">
+                                            <%= item.end || '--:--' %>
+                                          </span>
+                                          <span class="flight-time-label">Arr</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <% } else { %>
+                                    <div class="service-description">
+                                      <%- item.description || 'No additional details available.' %>
+                                    </div>
+                                    <% } %>
+                              </div>
+                            </div>
+                            <% }); %>
+                        </div>
               </div>
               <% }); %>
-            </div>
           </div>
-          <% }); %>
-        </div>
-        <% } else { %>
-        <p>No itinerary build data available.</p>
-        <% } %>
+          <% } else { %>
+            <p>No itinerary build data available.</p>
+            <% } %>
       </section>
 
       <section class="card">
-        <% if (itineraryDetails.packageTerms &&
-        itineraryDetails.packageTerms.length > 0) { %>
-        <div class="terms-container">
-          <% itineraryDetails.packageTerms.forEach(function(term) { %>
-          <div class="term-card">
-            <h3 class="term-title"><%= term.title %></h3>
-            <div><%- term.description %></div>
+        <% if (itineraryDetails.packageTerms && itineraryDetails.packageTerms.length> 0) { %>
+          <div class="terms-container">
+            <% itineraryDetails.packageTerms.forEach(function(term) { %>
+              <div class="term-card">
+                <h3 class="term-title">
+                  <%= term.title %>
+                </h3>
+                <div><%- term.description %></div>
+              </div>
+              <% }); %>
           </div>
-          <% }); %>
-        </div>
-        <% } else { %>
-        <p>No tips available.</p>
-        <% } %>
+          <% } else { %>
+            <p>No tips available.</p>
+            <% } %>
       </section>
 
       <section class="card footer-card">
         <div class="admin-header">
           <div class="admin-avatar">
-            <% var adminUser = itineraryDetails.user || {}; var adminInitial =
-            (adminUser.firstName && adminUser.firstName[0]) || 'T'; %> <%=
-            adminInitial %>
+            <% var adminUser=itineraryDetails.user || {}; var adminInitial=(adminUser.firstName &&
+              adminUser.firstName[0]) || 'T' ; %>
+              <%= adminInitial %>
           </div>
           <div>
             <h3 class="admin-name">Travool Admin</h3>
@@ -719,18 +783,18 @@
         <div class="contact-grid"></div>
 
         <% if (!_hidePrice) { %>
-        <div class="footer-total">
-          <div>
-            <p class="footer-total-title">Total Price</p>
-            <p class="footer-total-sub">Incl. of all taxes</p>
+          <div class="footer-total">
+            <div>
+              <p class="footer-total-title">Total Price</p>
+              <p class="footer-total-sub">Incl. of all taxes</p>
+            </div>
+            <p class="footer-total-price">
+              ₹ <%= (Number(itineraryDetails.priceDetails?.finalPrice) || 0).toLocaleString('en-IN') %>
+            </p>
           </div>
-          <p class="footer-total-price">
-            ₹ <%= (Number(itineraryDetails.priceDetails?.finalPrice) ||
-            0).toLocaleString('en-IN') %>
-          </p>
-        </div>
-        <% } %>
+          <% } %>
       </section>
     </main>
-  </body>
-</html>
+</body>
+
+</html> -->

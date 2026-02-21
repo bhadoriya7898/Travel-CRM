@@ -12,7 +12,7 @@ const TableLayout = ({ columns, children, className, variant = "classic" }) => {
                 {columns.map((col) => (
                   <th
                     key={col.key}
-                    className="px-6 py-3 text-text-secondary text-center font-semibold font-outfit text-sm uppercase tracking-wider align-middle whitespace-nowrap first:text-left last:text-right"
+                    className="px-6 py-3 text-text-secondary text-center font-semibold font-outfit text-sm uppercase tracking-wider align-middle whitespace-nowrap"
                   >
                     {col.label}
                   </th>
@@ -33,12 +33,12 @@ const TableLayout = ({ columns, children, className, variant = "classic" }) => {
       className={`overflow-x-auto max-w-[100%] p-[17px] gap-[25px] rounded-[17px] bg-primary/5 ${className} `}
     >
       <table className="w-max min-w-full text-left border-separate border-spacing-y-[15px] border-spacing-x-[20px] ">
-        <thead className="text-start border-b-2 border-border-color border-dashed h-[38px] ">
+        <thead className="text-center border-b-2 border-border-color border-dashed h-[38px] ">
           <tr className="h-[21px]">
             {columns.map((col) => (
               <th
                 key={col.key}
-                className="text-text-secondary text-start text-[17px] font-semibold font-outfit align-top"
+                className="text-text-secondary text-center text-[17px] font-semibold font-outfit align-top"
               >
                 {col.label}
               </th>

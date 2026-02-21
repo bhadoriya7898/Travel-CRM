@@ -28,7 +28,7 @@ export const createItinerary = asyncHandler(async (req, res, next) => {
   const endDate = result.data.endDate;
 
   const initialBuild = createInitialBuild(startDate, endDate);
-  
+
   const DefaultSetting = await req.getTenantModel("DefaultSetting", defaultSettingsSchema);
   const InclusionExclusion = await req.getTenantModel("InclusionExclusion", inclusionExclusionSchema);
 
@@ -114,10 +114,10 @@ export const getItinerariesByBranch = asyncHandler(async (req, res) => {
 
 export const getItineraryById = asyncHandler(async (req, res) => {
   const { itineraryId } = req.params;
-  
+
   try {
     const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
-    
+
     const User = await req.getTenantModel("User", userSchema);
 
     const itinerary = await Itinerary.findById(itineraryId)
@@ -127,15 +127,15 @@ export const getItineraryById = asyncHandler(async (req, res) => {
         select: "firstName lastName mobile email",
       })
       .lean();
-    
+
 
     if (!itinerary) {
-        throw new Error("Itinerary not found !");
+      throw new Error("Itinerary not found !");
     }
     res.json({
-        success: true,
-        message: "Itinerary fetched successfully !",
-        itinerary,
+      success: true,
+      message: "Itinerary fetched successfully !",
+      itinerary,
     });
   } catch (error) {
     console.error("Error in getItineraryById:", error);
@@ -147,7 +147,7 @@ export const updateItinerary = asyncHandler(async (req, res, next) => {
   const { itineraryId } = req.params;
   const { state } = req.query;
   const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
-  
+
   const itinerary = await Itinerary.findById(itineraryId);
   if (!itinerary) {
     throw new Error("Itinerary not found !");
@@ -259,27 +259,27 @@ export const getItineraryPublicLink = asyncHandler(async (req, res) => {
   // For now using default connection model to avoid ReferenceError,
   // knowing this might not find itineraries in tenant DBs.
   const ItineraryModel = mongoose.models.Itinerary || mongoose.model("Itinerary", itinerarySchema);
-  
-  
+
+
   if (!token) {
     throw new Error("Missing token");
   }
   // Try to use getTenantModel if available, else fall back?
   // For now I'll presume I'll fix the route to include tenantResolver (but that needs context).
-  
-   const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
-   // ... rest of code
-   
+
+  const Itinerary = await req.getTenantModel("Itinerary", itinerarySchema);
+  // ... rest of code
+
   const itineraryDetails = await ItineraryModel.findOne({ token })
     .populate({
       path: "user",
-//      model: "User", // This needs to be dynamic too
+      //      model: "User", // This needs to be dynamic too
       model: "User",
       select: "-password",
     })
     .lean();
-    
-    // ...
+
+  // ...
 });
 
 export const shareItineraryPrivately = asyncHandler(async (req, res) => {
@@ -423,13 +423,13 @@ export const duplicateItinerary = asyncHandler(async (req, res) => {
   // But wait, select("-_id") excludes _id? That makes it hard to update.
   // Actually the logic above uses `itinerary.save()`. 
   // But we need the original document WITH _id to update it.
-  
+
   // Refetching original with ID to update it:
   const originalItinerary = await Itinerary.findById(itineraryId);
-    if(originalItinerary) {
-        originalItinerary.duplicateCount += 1;
-        await originalItinerary.save();
-    }
+  if (originalItinerary) {
+    originalItinerary.duplicateCount += 1;
+    await originalItinerary.save();
+  }
 
   res.status(201).json({
     success: true,
@@ -461,10 +461,10 @@ export const updateDayInfo = asyncHandler(async (req, res) => {
   itinerary.build = itinerary.build.map((dayBuild) =>
     dayBuild.day === day
       ? {
-          ...dayBuild,
-          title: title ? title : dayBuild.title,
-          description: description ? description : dayBuild.description,
-        }
+        ...dayBuild,
+        title: title ? title : dayBuild.title,
+        description: description ? description : dayBuild.description,
+      }
       : dayBuild
   );
   await itinerary.save();

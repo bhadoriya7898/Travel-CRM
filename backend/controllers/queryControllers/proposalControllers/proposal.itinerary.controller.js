@@ -119,7 +119,7 @@ export const editProposalItineraryCoverImage = asyncHandler(
     const imgUrl = getImagePath(req.file.filename);
 
     const TenantQuery = await req.getTenantModel("Query", querySchema);
-  const queryDoc = await TenantQuery.findById(queryId);
+    const queryDoc = await TenantQuery.findById(queryId);
     if (!queryDoc) throw new Error("Query not found!");
 
     const proposal = queryDoc.proposals.id(proposalId);
@@ -148,7 +148,7 @@ export const toggleProposalItineraryLinkSharing = asyncHandler(
     const { queryId, proposalId } = req.params;
 
     const TenantQuery = await req.getTenantModel("Query", querySchema);
-  const queryDoc = await TenantQuery.findById(queryId);
+    const queryDoc = await TenantQuery.findById(queryId);
     if (!queryDoc) throw new Error("Query not found!");
 
     const proposal = queryDoc.proposals.id(proposalId);
@@ -160,9 +160,8 @@ export const toggleProposalItineraryLinkSharing = asyncHandler(
 
     res.status(201).json({
       success: true,
-      message: `Link sharing ${
-        proposal.itinerary.linkSharing ? "enabled" : "disabled"
-      }`,
+      message: `Link sharing ${proposal.itinerary.linkSharing ? "enabled" : "disabled"
+        }`,
       linkSharing: proposal.itinerary.linkSharing,
     });
   }
@@ -237,10 +236,10 @@ export const updateProposalBuildDayInfo = asyncHandler(async (req, res) => {
   proposal.itinerary.build = proposal.itinerary.build.map((dayBuild) =>
     dayBuild.day === day
       ? {
-          ...dayBuild,
-          title,
-          description,
-        }
+        ...dayBuild,
+        title,
+        description,
+      }
       : dayBuild
   );
 
@@ -299,7 +298,7 @@ export const getProposalItineraryPDF = asyncHandler(async (req, res) => {
   if (!queryId || !proposalId) {
     throw new Error("Query id and ProposalId is required !");
   }
-  
+
   const Query = await req.getTenantModel("Query", querySchema);
 
   const { hidePrice } = req.body;
@@ -325,11 +324,12 @@ export const getProposalItineraryPDF = asyncHandler(async (req, res) => {
   }
   const dayWiseBuildItems = formateDayWiseBuildItems(itinerary.build);
   const html = await ejs.renderFile(
-    path.join(process.cwd(), "views", "itinerary-public.ejs"),
+    path.join(process.cwd(), "views", "itinerary-pdf.ejs"),
     {
       itineraryDetails: { ...itinerary, user: query.user },
       dayWiseBuildItems,
       hidePrice: hidePrice ? true : false,
+      customerDetails: query,
     }
   );
 

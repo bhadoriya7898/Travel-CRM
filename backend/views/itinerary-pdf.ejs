@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>
+        <%= itineraryDetails.itineraryName %> - Proposal Quotation
+    </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: "Outfit", Arial, sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #333333;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            box-sizing: border-box;
+            padding: 20px 40px;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .company-info h1 {
+            font-size: 32px;
+            margin: 0;
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .company-details {
+            font-size: 11px;
+            color: #4b5563;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .quotation-title {
+            text-align: right;
+        }
+
+        .quotation-title h2 {
+            font-size: 36px;
+            margin: 0;
+            color: #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .quote-meta {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+
+        .quote-meta table {
+            width: 100%;
+            text-align: right;
+        }
+
+        .quote-meta td {
+            padding: 2px 0 2px 10px;
+        }
+
+        /* Parties Section */
+        .parties-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .party-box {
+            width: 48%;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .party-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #6b7280;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 5px;
+        }
+
+        .party-details h3 {
+            font-size: 16px;
+            margin: 0 0 4px 0;
+            color: #111827;
+        }
+
+        .party-details p {
+            margin: 0 0 3px 0;
+            font-size: 12px;
+            color: #4b5563;
+        }
+
+        /* Trip Overview */
+        .trip-overview {
+            margin-bottom: 30px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .trip-overview-header {
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .overview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: #ffffff;
+            gap: 15px;
+        }
+
+        .overview-item {
+            flex: 1 1 calc(33.333% - 15px);
+            min-width: 120px;
+        }
+
+        .overview-label {
+            font-size: 10px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .overview-value {
+            font-size: 14px;
+            color: #111827;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        /* Itinerary Section */
+        .section-title {
+            font-size: 18px;
+            color: #111827;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+            margin: 30px 0 15px 0;
+        }
+
+        .day-block {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            background: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .day-badge {
+            background: #2563eb;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-right: 12px;
+        }
+
+        .day-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin: 0;
+        }
+
+        .day-desc {
+            font-size: 12px;
+            color: #4b5563;
+            margin: 8px 0 0 0;
+            padding-left: 12px;
+        }
+
+        .service-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 11px;
+        }
+
+        .service-table th {
+            background: #f9fafb;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .service-table td {
+            padding: 8px;
+            border-bottom: 1px solid #f3f4f6;
+            color: #374151;
+            vertical-align: middle;
+        }
+
+        .service-type-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 9px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            margin-top: 40px;
+            page-break-inside: avoid;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .pricing-table th {
+            background: #2563eb;
+            color: white;
+            text-align: left;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pricing-table th.right,
+        .pricing-table td.right {
+            text-align: right;
+        }
+
+        .pricing-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+            color: #111827;
+        }
+
+        .pricing-summary {
+            width: 350px;
+            margin-left: auto;
+            margin-top: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            background: #f9fafb;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #d1d5db;
+            margin-top: 6px;
+            padding-top: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* Terms */
+        .terms-box {
+            margin-top: 40px;
+            font-size: 10px;
+            color: #4b5563;
+            line-height: 1.5;
+            page-break-inside: avoid;
+        }
+
+        .terms-box h4 {
+            margin: 0 0 5px 0;
+            font-size: 12px;
+            color: #111827;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 11px;
+            color: #9ca3af;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+            page-break-inside: avoid;
+        }
+
+        .signature-box {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            page-break-inside: avoid;
+        }
+
+        .sign-line {
+            width: 200px;
+            border-top: 1px solid #111827;
+            text-align: center;
+            padding-top: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <% const _hidePrice=typeof hidePrice !=='undefined' ? hidePrice : false; const adminUser=itineraryDetails.user ||
+        {}; const cuss=typeof customerDetails !=='undefined' ? customerDetails : {}; let destText='' ; if
+        (cuss.destination && Array.isArray(cuss.destination) && cuss.destination.length> 0) {
+        destText = cuss.destination.join(', ');
+        } else if (typeof cuss.destination === 'string') {
+        destText = cuss.destination;
+        } else if (itineraryDetails.destination && Array.isArray(itineraryDetails.destination)) {
+        destText = itineraryDetails.destination.join(', ');
+        } else if (typeof itineraryDetails.destination === 'string') {
+        destText = itineraryDetails.destination;
+        }
+
+        /* Default Fallbacks */
+        const companyName = "Tripocio";
+        const companyAddress = `1206-A, Skye Corporate Park, AB Rd, opp. Shalimar Township, Near Dewas Naka, Indore,
+        Madhya Pradesh 452001`;
+        const companyGst = "23AAHCT1188Q1ZS";
+        const companyEmail = "info@tripocio.com";
+        const companyPhone = "+91 80696 42686";
+
+        /* Format Dates */
+        const today = new Date().toLocaleDateString("en-GB", { day: 'numeric', month: 'short', year: 'numeric' });
+        const sDate = new Date(itineraryDetails.startDate).toLocaleDateString("en-GB", { day: 'numeric', month: 'short',
+        year: 'numeric' });
+        const eDate = new Date(itineraryDetails.endDate).toLocaleDateString("en-GB", { day: 'numeric', month: 'short',
+        year: 'numeric' });
+        %>
+
+        <div class="page">
+
+            <!-- HEADER -->
+            <div class="header">
+                <div class="company-info">
+                    <!-- You can replace this H1 with an IMG tag for the logo, e.g. <img src="https://tripocio.com/logo.png" style="height: 60px" /> -->
+                    <h1 style="color: #2563eb;">
+                        <%= companyName %>
+                    </h1>
+                    <div class="company-details">
+                        <span>
+                            <%= companyAddress %>
+                        </span><br />
+                        <span>GSTIN: <%= companyGst %></span><br />
+                        <span>Email: <%= companyEmail %> | Phone: <%= companyPhone %></span>
+                    </div>
+                </div>
+
+                <div class="quotation-title">
+                    <h2>QUOTATION</h2>
+                    <div class="quote-meta">
+                        <table>
+                            <tr>
+                                <td style="font-weight: 600;">Date:</td>
+                                <td>
+                                    <%= today %>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600;">Ref No:</td>
+                                <td>QT-<%= Math.floor(10000 + Math.random() * 90000) %>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- PARTIES -->
+            <div class="parties-section">
+                <div class="party-box">
+                    <h4 class="party-title">Prepared For</h4>
+                    <div class="party-details">
+                        <h3>
+                            <%= cuss.customerName || cuss.firstName + ' ' + cuss.lastName || "Valued Client" %>
+                        </h3>
+                        <% if(cuss.email) { %>
+                            <p>Email: <%= cuss.email %>
+                            </p>
+                            <% } %>
+                                <% if(cuss.mobile) { %>
+                                    <p>Phone: <%= cuss.mobile %>
+                                    </p>
+                                    <% } %>
+                                        <% if(cuss.customerAddress) { %>
+                                            <p>Address: <%= cuss.customerAddress %>
+                                            </p>
+                                            <% } %>
+                    </div>
+                </div>
+
+                <div class="party-box">
+                    <h4 class="party-title">Prepared By</h4>
+                    <div class="party-details">
+                        <h3>
+                            <%= adminUser.firstName ? adminUser.firstName + ' ' + adminUser.lastName : "Travool Admin"
+                                %>
+                        </h3>
+                        <p>
+                            <%= companyName %>
+                        </p>
+                        <% if(adminUser.email) { %>
+                            <p>Email: <%= adminUser.email %>
+                            </p>
+                            <% } %>
+                                <% if(adminUser.mobile) { %>
+                                    <p>Phone: <%= adminUser.mobile %>
+                                    </p>
+                                    <% } %>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- TRIP OVERVIEW -->
+            <div class="trip-overview">
+                <h3 class="trip-overview-header">Trip Overview : <%= itineraryDetails.itineraryName %>
+                </h3>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <div class="overview-label">Destination</div>
+                        <div class="overview-value">
+                            <%= destText || "N/A" %>
+                        </div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-label">Travel Dates</div>
+                        <div class="overview-value">
+                            <%= sDate %> to <%= eDate %>
+                        </div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-label">Passengers</div>
+                        <div class="overview-value">
+                            <%= itineraryDetails.adult %> Adult<%= itineraryDetails.adult> 1 ? "s" : "" %>
+                                    <% if(itineraryDetails.child> 0) { %>, <%= itineraryDetails.child %> Child<%=
+                                                itineraryDetails.child> 1 ? "ren" : "" %><% } %>
+                                                    <% if(itineraryDetails.infant> 0) { %>, <%= itineraryDetails.infant
+                                                            %> Infant<%= itineraryDetails.infant> 1 ? "s" : "" %><% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ITINERARY -->
+            <% if (dayWiseBuildItems && Object.keys(dayWiseBuildItems).length> 0) { %>
+                <h3 class="section-title">Proposed Itinerary</h3>
+
+                <% Object.entries(dayWiseBuildItems).forEach(function(entry, index) { var dayLabel=entry[0]; var
+                    value=entry[1]; var data=value.data || []; var dayInfo=value.dayInfo || {}; %>
+
+                    <div class="day-block">
+                        <div class="day-header">
+                            <span class="day-badge">Day <%= index + 1 %></span>
+                            <h4 class="day-title">
+                                <%= dayLabel %>
+                                    <% if (dayInfo.year) { %> - <%= dayInfo.year %>
+                                            <% } %>
+                            </h4>
+                        </div>
+
+                        <% if (dayInfo.title) { %>
+                            <p class="day-desc" style="font-weight: 600; color: #111827; margin-bottom: 2px;">
+                                <%= dayInfo.title %>
+                            </p>
+                            <% } %>
+                                <% if (dayInfo.description) { %>
+                                    <div class="day-desc"><%- dayInfo.description %></div>
+                                    <% } %>
+
+                                        <% if (data.length> 0) { %>
+                                            <table class="service-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th width="15%">Type</th>
+                                                        <th width="40%">Service Name</th>
+                                                        <th width="45%">Details</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <% data.forEach(function(item) { %>
+                                                        <tr>
+                                                            <td><span class="service-type-badge">
+                                                                    <%= item.service %>
+                                                                </span></td>
+                                                            <td style="font-weight: 500;">
+                                                                <%= item.name %>
+                                                            </td>
+                                                            <td>
+                                                                <% if (item.service==='flight' ) { %>
+                                                                    Dep: <strong>
+                                                                        <%= item.start || '--:--' %>
+                                                                    </strong> &nbsp;|&nbsp;
+                                                                    Arr: <strong>
+                                                                        <%= item.end || '--:--' %>
+                                                                    </strong>
+                                                                    <% if (item.duration) { %><br />Duration: <%=
+                                                                            item.duration %>
+                                                                            <% } %>
+                                                                                <% } else if
+                                                                                    (item.service==='accommodation' ) {
+                                                                                    %>
+                                                                                    Check-in: <%= item.date || 'N/A' %>
+                                                                                        <br />
+                                                                                        <span
+                                                                                            style="font-size: 10px; color: #6b7280;"><%-
+                                                                                                item.description ?
+                                                                                                item.description.replace(/<[^>]+>/g,
+                                                                                                '').substring(0, 100) +
+                                                                                                '...' : '' %></span>
+                                                                                        <% } else { %>
+                                                                                            <% if(item.date) { %>Date:
+                                                                                                <%= item.date %><br />
+                                                                                                    <% } %>
+                                                                                                        <span
+                                                                                                            style="font-size: 10px; color: #6b7280;"><%-
+                                                                                                                item.description
+                                                                                                                ?
+                                                                                                                item.description.replace(/<[^>]+>/g,
+                                                                                                                '').substring(0,
+                                                                                                                100) +
+                                                                                                                '...' :
+                                                                                                                ''
+                                                                                                                %></span>
+                                                                                                        <% } %>
+                                                            </td>
+                                                        </tr>
+                                                        <% }); %>
+                                                </tbody>
+                                            </table>
+                                            <% } %>
+                    </div>
+                    <% }); %>
+                        <% } %>
+
+
+                            <!-- PRICING -->
+                            <% if (!_hidePrice) { %>
+                                <div class="pricing-container">
+                                    <h3 class="section-title">Pricing Details</h3>
+
+                                    <table class="pricing-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Description</th>
+                                                <th class="right">Passengers</th>
+                                                <th class="right">Rate (₹)</th>
+                                                <th class="right">Amount (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% const adultCount=Number(itineraryDetails.adult || 0); const
+                                                childCount=Number(itineraryDetails.child || 0); const
+                                                rawAdultRate=Number(itineraryDetails.priceDetails?.adultRate) || 0;
+                                                const rawChildRate=Number(itineraryDetails.priceDetails?.childRate) ||
+                                                0; %>
+                                                <tr>
+                                                    <td>Adult Package Rate</td>
+                                                    <td class="right">
+                                                        <%= adultCount %>
+                                                    </td>
+                                                    <td class="right">
+                                                        <%= rawAdultRate.toLocaleString('en-IN') %>
+                                                    </td>
+                                                    <td class="right">
+                                                        <%= (rawAdultRate * adultCount).toLocaleString('en-IN') %>
+                                                    </td>
+                                                </tr>
+                                                <% if (childCount> 0) { %>
+                                                    <tr>
+                                                        <td>Child Package Rate</td>
+                                                        <td class="right">
+                                                            <%= childCount %>
+                                                        </td>
+                                                        <td class="right">
+                                                            <%= rawChildRate.toLocaleString('en-IN') %>
+                                                        </td>
+                                                        <td class="right">
+                                                            <%= (rawChildRate * childCount).toLocaleString('en-IN') %>
+                                                        </td>
+                                                    </tr>
+                                                    <% } %>
+                                        </tbody>
+                                    </table>
+
+                                    <% let subtotal=(Number(itineraryDetails.priceDetails?.totalPriceWithoutDiscount) ||
+                                        0) + (Number(itineraryDetails.priceDetails?.extraMarkup) || 0) +
+                                        (Number(itineraryDetails.priceDetails?.totalMarkup) || 0); %>
+
+                                        <div class="pricing-summary">
+                                            <div class="summary-row">
+                                                <span>Subtotal:</span>
+                                                <span style="text-decoration: line-through;">₹ <%=
+                                                        subtotal.toLocaleString('en-IN') %></span>
+                                            </div>
+                                            <% if(Number(itineraryDetails.priceDetails?.totalDiscount)> 0) { %>
+                                                <div class="summary-row">
+                                                    <span>Discount:</span>
+                                                    <span style="color: #b91c1c;">- ₹ <%=
+                                                            (Number(itineraryDetails.priceDetails?.totalDiscount) ||
+                                                            0).toLocaleString('en-IN') %></span>
+                                                </div>
+                                                <% } %>
+                                                    <% if(Number(itineraryDetails.priceDetails?.totalTax)> 0) {
+                                                        %>
+                                                        <div class="summary-row">
+                                                            <span>Tax (GST/TCS):</span>
+                                                            <span>+ ₹ <%=
+                                                                    (Number(itineraryDetails.priceDetails?.totalTax) ||
+                                                                    0).toLocaleString('en-IN') %></span>
+                                                        </div>
+                                                        <% } %>
+
+                                                            <div class="summary-row total">
+                                                                <span>Final Total:</span>
+                                                                <span style="color: #166534; font-size: 18px;">₹ <%=
+                                                                        (Number(itineraryDetails.priceDetails?.finalPrice)
+                                                                        || 0).toLocaleString('en-IN') %></span>
+                                                            </div>
+                                        </div>
+                                </div>
+                                <% } %>
+
+
+                                    <!-- TERMS -->
+                                    <% if (itineraryDetails.packageTerms && itineraryDetails.packageTerms.length> 0) {
+                                        %>
+                                        <div class="terms-box">
+                                            <% itineraryDetails.packageTerms.forEach(function(term) { %>
+                                                <h4>
+                                                    <%= term.title %>
+                                                </h4>
+                                                <div style="margin-bottom: 10px;"><%- term.description %></div>
+                                                <% }); %>
+                                        </div>
+                                        <% } %>
+
+
+                                            <!-- SIGNATURES -->
+                                            <div class="signature-box">
+                                                <div>
+                                                    <p
+                                                        style="font-size: 10px; color: #6b7280; font-style: italic; max-width: 250px;">
+                                                        This is a computer generated document and represents a valid
+                                                        quotation as per the terms listed above.</p>
+                                                </div>
+                                                <div>
+                                                    <!-- Optional Company Stamp / Logo Image for Signature -->
+                                                    <!-- <img src="https://tripocio.com/stamp.png" style="height: 50px; opacity: 0.5;" /> -->
+                                                    <div class="sign-line">Authorized Signatory</div>
+                                                    <div
+                                                        style="text-align: center; font-size: 10px; color: #6b7280; margin-top: 5px;">
+                                                        <%= companyName %>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <!-- FOOTER TEXT -->
+                                            <div class="footer">
+                                                Thank you for choosing <%= companyName %>! We look forward to serving
+                                                    you.<br />
+                                                    If you have any questions concerning this quotation, contact <%=
+                                                        companyEmail %> or call <%= companyPhone %>.
+                                            </div>
+
+        </div>
+</body>
+
+</html>

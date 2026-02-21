@@ -56,7 +56,7 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
 
       <aside
         className={`
-          fixed left-0 h-full bg-white z-[80] border-r border-border-color
+          fixed left-0 top-[80px] h-[calc(100vh-80px)] bg-white z-[80] border-r border-border-color
           transition-all duration-300 ease-in-out shadow-lg lg:shadow-none
           overflow-y-auto overflow-x-hidden scrollbar-none
           ${isMaximize ? "w-[280px]" : "w-[90px]"}
@@ -81,8 +81,8 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
                   return (
                     <span
                       className={`flex items-center justify-center h-[43px] w-[43px] rounded-full p-[7px] text-[20px] ${currentActive
-                          ? "bg-secondery text-primary"
-                          : "text-text-secondary "
+                        ? "bg-secondery text-primary"
+                        : "text-text-secondary "
                         }`}
                     >
                       <item.icon className="h-full w-full " />
@@ -117,8 +117,8 @@ const SideNav = ({ isMaximize = 0, toggleMaximize }) => {
               const InnerContent = (
                 <span
                   className={`block p-[7px] rounded-[10px] cursor-pointer text-[20px] font-outfit whitespace-nowrap ${currentActive && !item.subNav
-                      ? "bg-secondery text-primary font-bold "
-                      : "font-medium text-text-secondary"
+                    ? "bg-secondery text-primary font-bold "
+                    : "font-medium text-text-secondary"
                     }`}
                 >
                   {item.title}
