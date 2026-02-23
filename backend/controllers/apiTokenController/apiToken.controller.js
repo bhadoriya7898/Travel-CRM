@@ -1,11 +1,12 @@
 import asyncHandler from "express-async-handler";
-import { ApiToken } from "../../models/ApiToken/apiToken.js";
+import { apiTokenSchema } from "../../models/ApiToken/apiToken.js";
 import {
   paymentGatewayValidator,
   whatsappBotTokenValidator,
 } from "../../validators/adminSettingsValidators/apiTokens.validate.js";
 
 export const getApiToken = asyncHandler(async (req, res) => {
+  const ApiToken = await req.getTenantModel("ApiToken", apiTokenSchema);
   if (req.userAuth.userType === "admin") {
     const tokens = await ApiToken.find({});
     res.json({
@@ -26,6 +27,7 @@ export const getApiToken = asyncHandler(async (req, res) => {
 });
 
 export const updateApiToken = asyncHandler(async (req, res) => {
+  const ApiToken = await req.getTenantModel("ApiToken", apiTokenSchema);
   const { branch, feature, tokens } = req.body;
 
   const availableFeatures = ["add_query", "whatsapp-bot", "payment-gateway"];
@@ -77,6 +79,7 @@ export const updateApiToken = asyncHandler(async (req, res) => {
 });
 
 export const getApiTokenByFeature = asyncHandler(async (req, res) => {
+  const ApiToken = await req.getTenantModel("ApiToken", apiTokenSchema);
   const { feature, branch } = req.query;
   const availableFeatures = ["add_query", "whatsapp-bot", "payment-gateway"];
   if (!feature || !availableFeatures.includes(feature)) {

@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { User } from "../models/User/user.js";
 
 export const verifyThirdParty = async (req, res, next) => {
   try {
@@ -8,6 +9,14 @@ export const verifyThirdParty = async (req, res, next) => {
       next(err);
     }
     const decodedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+    
+    if (!decodedToken.company && decodedToken.userId) {
+      const user = await User.findById(decodedToken.userId).select("company");
+      if (user) {
+        decodedToken.company = user.company;
+      }
+    }
+
     req.userAuth = decodedToken;
     next();
   } catch (error) {

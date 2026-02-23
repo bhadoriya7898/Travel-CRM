@@ -669,6 +669,7 @@ export const generateToken = asyncHandler(async (req, res) => {
   }
   const payload = {
     userId: req.userAuth._id,
+    company: req.userAuth.company?._id || req.userAuth.company,
     branch,
     permissions: ["add_query"],
     issuer: "travelcrm",
@@ -711,44 +712,64 @@ export const generateToken = asyncHandler(async (req, res) => {
   });
 });
 
-export const addQueryByThirdParty = asyncHandler(async (req, res) => {
+export const addQueryByThirdParty = asyncHandler(async (req, res, next) => {
   //! Add query to db :
   const { type } = req.body;
   //! Check type :
   if (!type) {
     throw new Error("Query type is required !");
   }
-  const user = await User.findById(req.userAuth.userId);
+  
+  const userId = req.userAuth.userId;
   const branchId = req.userAuth.branch;
-  if (!user || !branchId) {
+  if (!userId || !branchId) {
     throw new Error("Branch and user is required !");
   }
 
-  // Manual Tenant Resolution
-  const company = await Company.findById(user.company).select("DB_URI");
-    if (!company || !company.DB_URI) {
-       throw new Error("Company configuration missing database URI");
-    }
-
-  const Query = await getTenantModel(company.DB_URI, "Query", querySchema);
-  const Branch = await getTenantModel(company.DB_URI, "Branch", branchSchema);
-  const Client = await getTenantModel(company.DB_URI, "Client", clientSchema);
-  const Agent = await getTenantModel(company.DB_URI, "Agent", agentSchema);
-  const Corporate = await getTenantModel(company.DB_URI, "Corporate", corporateSchema);
+  const Query = await req.getTenantModel("Query", querySchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+  const Client = await req.getTenantModel("Client", clientSchema);
+  const Agent = await req.getTenantModel("Agent", agentSchema);
+  const Corporate = await req.getTenantModel("Corporate", corporateSchema);
+  const LeadSource = await req.getTenantModel("LeadSource", leadSourceSchema);
+  const Role = await req.getTenantModel("Role", roleSchema);
+  const AssignmentCounter = await req.getTenantModel("AssignmentCounter", assignmentCounterSchema);
+  const User = await req.getTenantModel("User", userSchema);
 
   const countQueriesInBranch = await Query.countDocuments({ branch: branchId });
   const branchExist = await Branch.findById(branchId);
   if (!branchExist) {
     throw new Error("Branch does not exist !");
   }
+
+  let resolvedLeadSourceId;
+  if (req.body.leadSource) {    
+    const leadSrc = await LeadSource.findOne({
+      name: { $regex: new RegExp(`^${req.body.leadSource}$`, "i") },
+    });
+    if (leadSrc) {
+      resolvedLeadSourceId = leadSrc._id;
+    } else {
+      return next(new Error(`Lead source '${req.body.leadSource}' not found !`));
+    }
+  } else {
+     return next(new Error("Lead source is required !"));
+  }
+
   const queryResult = addQueryValidate.safeParse({ ...req.body, branch: branchId });
   if (!queryResult.success) {
     return next(zodError("Query validation failed !", queryResult.error));
   }
+
+  const rolesInBranch = await Role.find({ branch: branchId, status: "active" });
+  const assignments = await getAssignments(rolesInBranch, branchId, { User, AssignmentCounter });
+
   const query = await Query.create({
     ...queryResult.data,
-    user: user._id,
+    user: userId,
     branch: branchId,
+    leadSource: resolvedLeadSourceId,
+    assignTo: assignments,
   });
 
   //! Send Whatsapp Message :
@@ -756,11 +777,13 @@ export const addQueryByThirdParty = asyncHandler(async (req, res) => {
     query.destination
   );
   try {
+    const ApiToken = await req.getTenantModel("ApiToken", apiTokenSchema);
     await sendWhatsappMessage(
       branchExist._id,
       itinerariesFound,
       `whatsapp:${query.mobile}`,
-      query.destination
+      query.destination,
+      ApiToken
     );
   } catch (error) {
     console.log("Error in sending whatsapp message :", error);
@@ -781,7 +804,7 @@ export const addQueryByThirdParty = asyncHandler(async (req, res) => {
     if (!clientResult.success) {
       return next(zodError("Client validation failed !", queryResult.error));
     }
-    const client = await Client.create({ ...clientResult.data, user: user._id, branch: branchId });
+    const client = await Client.create({ ...clientResult.data, user: userId, branch: branchId });
     query.client = client._id;
     query.clientModel = "Client";
     await query.save();
@@ -797,7 +820,7 @@ export const addQueryByThirdParty = asyncHandler(async (req, res) => {
     if (!agentResult.success) {
       next(zodError("Agent validation failed !", agentResult.error));
     }
-    const agent = await Agent.create({ ...agentResult.data, user: user._id });
+    const agent = await Agent.create({ ...agentResult.data, user: userId });
     query.client = agent._id;
     query.clientModel = "Agent";
     await query.save();
@@ -820,7 +843,7 @@ export const addQueryByThirdParty = asyncHandler(async (req, res) => {
     }
     const corporate = await Corporate.create({
       ...corporateResult.data,
-      user: user._id,
+      user: userId,
       branch: branchId,
     });
     query.client = corporate._id;

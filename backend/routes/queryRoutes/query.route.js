@@ -76,7 +76,7 @@ queryRouter.post("/webhook/whatsapp", twilioWebhook);
 queryRouter.post("/api-token", isLoggedIn, tenantResolver, generateToken);
 
 //! Add QUERY By ThirdParty Websites : (private)
-queryRouter.post("/create/third-party", verifyThirdParty, addQueryByThirdParty);
+queryRouter.post("/create/third-party", verifyThirdParty, tenantResolver, addQueryByThirdParty);
 
 queryRouter.get("/assignees/get", isLoggedIn, tenantResolver, getUsersToAssignQuery);
 queryRouter.post("/assignees/update", isLoggedIn, tenantResolver, updateAssignees);
