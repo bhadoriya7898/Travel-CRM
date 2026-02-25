@@ -7,6 +7,7 @@ import {
   updateDefaultSettings,
 } from "../../controllers/defaullSettingsController/defaultSettings.controller.js";
 import { upload } from "../../config/multer.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 
 export const defaultSettingsRouter = express.Router();
 
@@ -15,16 +16,18 @@ defaultSettingsRouter.put(
   "/update",
   isLoggedIn,
   checkUserType,
+  tenantResolver,
   upload.single("image"),
   updateDefaultSettings
 );
 
 //! Get Settings(private)
-defaultSettingsRouter.get("/get", isLoggedIn, getDefaultSettings);
+defaultSettingsRouter.get("/get", isLoggedIn, tenantResolver, getDefaultSettings);
 
 //! Get Settings By Branch(private)
 defaultSettingsRouter.get(
   "/get/:branch",
   isLoggedIn,
+  tenantResolver,
   getDefaultSettingsByBranch
 );

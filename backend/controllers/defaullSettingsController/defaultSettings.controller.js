@@ -1,12 +1,16 @@
 import asyncHandler from "express-async-handler";
-import { DefaultSetting } from "../../models/DefaultSettings/defaultSettings.js";
+import { defaultSettingsSchema } from "../../models/DefaultSettings/defaultSettings.js";
+import { branchSchema } from "../../models/Branch/branch.js";
 import { getImagePath } from "../../utils/getImagePath.js";
 
 export const getDefaultSettings = asyncHandler(async (req, res) => {
+  const DefaultSetting = await req.getTenantModel("DefaultSetting", defaultSettingsSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const defaultSettings = await DefaultSetting.find().populate({
       path: "branch",
-      model: "Branch",
+      model: Branch,
     });
     res.json({
       success: true,
@@ -20,7 +24,7 @@ export const getDefaultSettings = asyncHandler(async (req, res) => {
       branch: branchId,
     }).populate({
       path: "branch",
-      model: "Branch",
+      model: Branch,
     });
 
     if (!defaultSettings) {
@@ -39,9 +43,12 @@ export const getDefaultSettingsByBranch = asyncHandler(async (req, res) => {
   if (!branch) {
     throw new Error("Branch is required !");
   }
+  const DefaultSetting = await req.getTenantModel("DefaultSetting", defaultSettingsSchema);
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   const defaultSettings = await DefaultSetting.find({ branch }).populate({
     path: "branch",
-    model: "Branch",
+    model: Branch,
   });
   res.json({
     success: true,
@@ -52,6 +59,9 @@ export const getDefaultSettingsByBranch = asyncHandler(async (req, res) => {
 
 export const updateDefaultSettings = asyncHandler(async (req, res) => {
   const { branch } = req.body;
+
+  const DefaultSetting = await req.getTenantModel("DefaultSetting", defaultSettingsSchema);
+
   let updatedDoc = undefined;
   const doc = await DefaultSetting.findOne({ branch });
   let imageUrl = doc?.itineraryLogo;
