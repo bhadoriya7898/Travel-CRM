@@ -352,18 +352,26 @@ export const updateQueryStatus = asyncHandler(async (req, res) => {
 
   const Query = await req.getTenantModel("Query", querySchema);
 
-  const oldStatus = (await Query.findById(_id)).status;
-  if (!oldStatus) {
-    throw new Error("Old status not found !");
+  const queryDoc = await Query.findById(_id);
+  if (!queryDoc) {
+    throw new Error("Query not found !");
   }
+
+  const oldStatus = queryDoc.status;
   if (oldStatus === "cancelled" && status === "confirmed") {
     throw new Error("You cannot mannually change status to confirmed !");
   }
-  const query = await Query.findByIdAndUpdate(
-    _id,
-    { status },
-    { new: true, runValidators: true }
-  );
+
+  if (status === "cancelled" && queryDoc.proposals && queryDoc.proposals.length > 0) {
+    queryDoc.proposals.forEach((prop) => {
+      if (prop.confirmed) {
+        prop.confirmed = false;
+      }
+    });
+  }
+
+  queryDoc.status = status;
+  const query = await queryDoc.save();
   if (!query) {
     throw new Error("Query updation failed !");
   }

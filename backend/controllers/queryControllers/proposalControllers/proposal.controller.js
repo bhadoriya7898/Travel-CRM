@@ -64,6 +64,7 @@ export const confirmItinerary = asyncHandler(async (req, res) => {
   query.proposals = query.proposals.map((prop) =>
     prop._id.toString() === proposalId ? { ...prop, confirmed: true } : prop
   );
+  query.status = "confirmed";
   query.billings.push({
     amount: proposalFound.itinerary?.priceDetails?.finalPrice,
   });
