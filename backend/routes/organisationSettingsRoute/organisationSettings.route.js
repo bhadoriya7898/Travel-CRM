@@ -5,6 +5,7 @@ import {
   getOrganisationSettings,
   updateOrganisationSettings,
 } from "../../controllers/organisationSettingsController/organisationSettings.controller.js";
+import { tenantResolver } from "../../middlewares/tenantResolver.js";
 
 export const organisationSettingsRouter = express.Router();
 
@@ -13,6 +14,7 @@ organisationSettingsRouter.put(
   "/update",
   isLoggedIn,
   checkUserType,
+  tenantResolver,
   updateOrganisationSettings
 );
 
@@ -21,5 +23,6 @@ organisationSettingsRouter.get(
   "/get",
   isLoggedIn,
   checkUserType,
+  tenantResolver,
   getOrganisationSettings
 );

@@ -1,5 +1,6 @@
 import asyncHandler from "express-async-handler";
-import { OrganisationSetting } from "../../models/OrganisationSettings/organisationSettings.js";
+import { organisationSettingsSchema } from "../../models/OrganisationSettings/organisationSettings.js";
+import { branchSchema } from "../../models/Branch/branch.js";
 
 export const updateOrganisationSettings = asyncHandler(async (req, res) => {
   const { _id, branch } = req.body;
@@ -14,6 +15,11 @@ export const updateOrganisationSettings = asyncHandler(async (req, res) => {
   ) {
     throw new Error("Manager cannot update organisation of different branch");
   }
+
+  const OrganisationSetting = await req.getTenantModel(
+    "OrganisationSetting",
+    organisationSettingsSchema
+  );
 
   const organisationsetting = await OrganisationSetting.findByIdAndUpdate(
     _id,
@@ -31,10 +37,16 @@ export const updateOrganisationSettings = asyncHandler(async (req, res) => {
 });
 
 export const getOrganisationSettings = asyncHandler(async (req, res) => {
+  const OrganisationSetting = await req.getTenantModel(
+    "OrganisationSetting",
+    organisationSettingsSchema
+  );
+  const Branch = await req.getTenantModel("Branch", branchSchema);
+
   if (req?.userAuth?.userType === "admin") {
     const allSettings = await OrganisationSetting.find().populate({
       path: "branch",
-      model: "Branch",
+      model: Branch,
     });
     res.json({
       success: true,
@@ -50,7 +62,7 @@ export const getOrganisationSettings = asyncHandler(async (req, res) => {
       branch: branchId,
     }).populate({
       path: "branch",
-      model: "Branch",
+      model: Branch,
     });
     res.json({
       success: true,
