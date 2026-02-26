@@ -12,6 +12,7 @@ import {
   createInitialBuild,
   getDefaultPackageTerms,
 } from "../../services/itinerary/build/build.service.js";
+import { organisationSettingsSchema } from "../../models/OrganisationSettings/organisationSettings.js";
 import { formateDayWiseBuildItems } from "../../services/itinerary/itinerary/itinerary.service.js";
 import { deleteOldImage, getImagePath } from "../../utils/getImagePath.js";
 import { emailHtml, sendEmail } from "../../utils/sendEmail.js";
@@ -279,7 +280,48 @@ export const getItineraryPublicLink = asyncHandler(async (req, res) => {
     })
     .lean();
 
-  // ...
+  if (!itineraryDetails) {
+    throw new Error("Itinerary not found !");
+  }
+
+  let companyDetails = {
+    companyName: "Tripocio",
+    companyLogo: "/uploads/defaultLogo.png",
+    companyAddress: "Not Provided",
+    companyEmail: "Not Provided",
+    companyPhone: "Not Provided",
+    companyGst: "",
+  };
+
+  try {
+    const OrganisationSetting = await req.getTenantModel("OrganisationSetting", organisationSettingsSchema);
+    const DefaultSetting = await req.getTenantModel("DefaultSetting", defaultSettingsSchema);
+
+    // Using itineraryDetails.branch to find the settings, assuming `branch` is available.
+    if (itineraryDetails.branch) {
+      const orgSettings = await OrganisationSetting.findOne({ branch: itineraryDetails.branch }).lean();
+      const defSettings = await DefaultSetting.findOne({ branch: itineraryDetails.branch }).lean();
+
+      companyDetails = {
+        companyName: orgSettings?.name || "Tripocio",
+        companyLogo: defSettings?.itineraryLogo || "/uploads/defaultLogo.png",
+        companyAddress: orgSettings?.address || "Not Provided",
+        companyEmail: orgSettings?.email || "Not Provided",
+        companyPhone: orgSettings?.mobile || "Not Provided",
+        companyGst: orgSettings?.gstn || "",
+      };
+    }
+  } catch (err) {
+    console.error("Error fetching company details:", err);
+  }
+
+  const dayWiseBuildItems = formateDayWiseBuildItems(itineraryDetails.build);
+
+  res.render("itinerary-public", {
+    itineraryDetails,
+    companyDetails,
+    dayWiseBuildItems,
+  });
 });
 
 export const shareItineraryPrivately = asyncHandler(async (req, res) => {
@@ -334,6 +376,28 @@ export const getItineraryPDF = asyncHandler(async (req, res) => {
     throw new Error("Itinerary or token not found !");
   }
 
+  const OrganisationSetting = await req.getTenantModel(
+    "OrganisationSetting",
+    organisationSettingsSchema
+  );
+
+  const DefaultSetting = await req.getTenantModel(
+    "DefaultSetting",
+    defaultSettingsSchema
+  );
+
+  const orgSettings = await OrganisationSetting.findOne({ branch: itinerary.branch }).lean();
+  const defSettings = await DefaultSetting.findOne({ branch: itinerary.branch }).lean();
+
+  const companyDetails = {
+    companyName: orgSettings?.name || "Tripocio",
+    companyLogo: defSettings?.itineraryLogo || "/uploads/defaultLogo.png",
+    companyAddress: orgSettings?.address || "Not Provided",
+    companyEmail: orgSettings?.email || "Not Provided",
+    companyPhone: orgSettings?.mobile || "Not Provided",
+    companyGst: orgSettings?.gstn || "",
+  };
+
   const dayWiseBuildItems = formateDayWiseBuildItems(itinerary.build);
 
   const html = await ejs.renderFile(
@@ -341,6 +405,7 @@ export const getItineraryPDF = asyncHandler(async (req, res) => {
     {
       itineraryDetails: itinerary,
       dayWiseBuildItems,
+      companyDetails,
       hidePrice: hidePrice ? true : false,
     }
   );

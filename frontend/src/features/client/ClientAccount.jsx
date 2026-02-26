@@ -43,7 +43,7 @@ const ClientAccount = () => {
 
             <div className="mt-4">
               <h3 className="text-lg font-semibold mb-3">Client Information</h3>
-              <div className="grid md:grid-cols-2 gap-x-8 gap-y-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
                 <div>
                   <span className="font-medium">Mobile:&nbsp;</span>
                   <span className="text-text-primary">{client?.mobile}</span>

@@ -99,17 +99,15 @@ const MediaLibrary = ({ onClose, onSelectFile, multiple }) => {
         <div className="flex w-full justify-between">
           <span
             onClick={() => setUpload(false)}
-            className={`w-[45%] p-[10px] rounded-[10px] text-center cursor-pointer flex items-center justify-center gap-[10px] ${
-              !upload ? "bg-primary text-white" : "bg-secondary"
-            }`}
+            className={`w-[45%] p-[10px] rounded-[10px] text-center cursor-pointer flex items-center justify-center gap-[10px] ${!upload ? "bg-primary text-white" : "bg-secondary"
+              }`}
           >
             <FaSearch /> Search
           </span>
           <span
             onClick={() => setUpload(true)}
-            className={`w-[45%] p-[10px] rounded-[10px] text-center cursor-pointer flex items-center justify-center gap-[10px] ${
-              upload ? "bg-primary text-white" : "bg-secondary"
-            }`}
+            className={`w-[45%] p-[10px] rounded-[10px] text-center cursor-pointer flex items-center justify-center gap-[10px] ${upload ? "bg-primary text-white" : "bg-secondary"
+              }`}
           >
             <LuImageUp />
             My Upload
@@ -119,9 +117,8 @@ const MediaLibrary = ({ onClose, onSelectFile, multiple }) => {
           {/* Show count on the left */}
           <p className="text-sm text-gray-600">
             {selectedFiles?.length
-              ? `${selectedFiles.length} ${
-                  selectedFiles.length > 1 ? "images" : "image"
-                } selected`
+              ? `${selectedFiles.length} ${selectedFiles.length > 1 ? "images" : "image"
+              } selected`
               : "No images selected"}
           </p>
 
@@ -145,7 +142,7 @@ const MediaLibrary = ({ onClose, onSelectFile, multiple }) => {
             {loading ? (
               <Loader />
             ) : (
-              <ul className="grid grid-cols-4 gap-3 mt-3">
+              <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-3">
                 {images?.map(({ previewURL, id }) => (
                   <ImageCard
                     key={id}
@@ -168,7 +165,7 @@ const MediaLibrary = ({ onClose, onSelectFile, multiple }) => {
               onChange={handleFileUpload}
             />
             {uploadedFiles.length > 0 && (
-              <ul className="grid grid-cols-4 gap-3 mt-3">
+              <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-3">
                 {uploadedFiles.map(({ file, preview }, index) => (
                   <ImageCard
                     key={index}
@@ -196,9 +193,8 @@ const MediaLibrary = ({ onClose, onSelectFile, multiple }) => {
 const ImageCard = ({ previewURL, onSelect, selected }) => {
   return (
     <li
-      className={`cursor-pointer rounded-[10px] overflow-hidden border-2 transition ${
-        selected ? "border-primary scale-105" : "border-transparent"
-      }`}
+      className={`cursor-pointer rounded-[10px] overflow-hidden border-2 transition ${selected ? "border-primary scale-105" : "border-transparent"
+        }`}
       onClick={onSelect}
     >
       <img

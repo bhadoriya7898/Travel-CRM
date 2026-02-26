@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { logout,setUser } from "../../redux/features/authSlice";
+import { logout, setUser } from "../../redux/features/authSlice";
 
 import { CiSearch } from "react-icons/ci";
 import { FaAngleDown } from "react-icons/fa6";
@@ -27,34 +27,34 @@ import OverlayContainer from "../ui/OverlayContainer.jsx";
 
 const Header = ({ toggleMaximize }) => {
   const dispatch = useDispatch();
-   const handleExitImpersonation = () => {
-  const backup = localStorage.getItem("superadmin_backup");
+  const handleExitImpersonation = () => {
+    const backup = localStorage.getItem("superadmin_backup");
 
-  if (!backup) {
-    // fallback safety
-    dispatch(logout());
-    window.location.href = "/login";
-    return;
-  }
+    if (!backup) {
+      // fallback safety
+      dispatch(logout());
+      window.location.href = "/login";
+      return;
+    }
 
-  const superAdminAuth = JSON.parse(backup);
+    const superAdminAuth = JSON.parse(backup);
 
-  //  Restore super admin
-  dispatch(
-    setUser({
-      user: superAdminAuth.user,
-      token: superAdminAuth.token,
-      branches: superAdminAuth.branches,
-      rolesByBranch: superAdminAuth.rolesByBranch,
-    })
-  );
+    //  Restore super admin
+    dispatch(
+      setUser({
+        user: superAdminAuth.user,
+        token: superAdminAuth.token,
+        branches: superAdminAuth.branches,
+        rolesByBranch: superAdminAuth.rolesByBranch,
+      })
+    );
 
-  //  Cleanup
-  localStorage.removeItem("superadmin_backup");
+    //  Cleanup
+    localStorage.removeItem("superadmin_backup");
 
-  // Back to dashboard
-  window.location.href = "/";
-};
+    // Back to dashboard
+    window.location.href = "/";
+  };
 
   const { user } = useSelector((state) => state.auth);
   const navigate = useNavigate();
@@ -72,13 +72,13 @@ const Header = ({ toggleMaximize }) => {
     { label: "Agents", value: "agents", icon: <FiUser /> },
     { label: "Corporate", value: "corporate", icon: <FiBriefcase /> },
   ];
-  
+
 
   const onCloseHandler = useCallback(() => {
     setProfileCard(false);
   }, []);
-  
-  
+
+
   useEffect(() => {
     if (search.length > 0) {
       const fetchSearchDetails = async () => {
@@ -95,7 +95,7 @@ const Header = ({ toggleMaximize }) => {
       fetchSearchDetails();
     }
   }, [search]);
- 
+
 
   return (
     <>
@@ -147,11 +147,10 @@ const Header = ({ toggleMaximize }) => {
                           setSearchCategory(option.value);
                           setOpen(false);
                         }}
-                        className={`flex items-center rounded-[10px] gap-[10px] px-4 py-2 cursor-pointer transition-colors ${
-                          searchCategory === option.value
+                        className={`flex items-center rounded-[10px] gap-[10px] px-4 py-2 cursor-pointer transition-colors ${searchCategory === option.value
                             ? "bg-primary text-white"
                             : "hover:bg-gray-100"
-                        }`}
+                          }`}
                       >
                         {option.icon}
                         {option.label}
@@ -176,184 +175,184 @@ const Header = ({ toggleMaximize }) => {
                 <div className="absolute mt-[40px] border-1 border-border-color bg-white p-[10px] rounded-[10px] min-w-[500px] max-w-[80%] max-h-[50vh] overflow-y-scroll w-[500px] flex  flex-col gap-[20px]">
                   {(searchCategory === "all" ||
                     searchCategory === "queries") && (
-                    <div className="flex flex-col gap-[10px] w-full">
-                      <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
-                        <FiHelpCircle />
-                        Queries
-                      </h1>
+                      <div className="flex flex-col gap-[10px] w-full">
+                        <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
+                          <FiHelpCircle />
+                          Queries
+                        </h1>
 
-                      <div className="flex flex-col gap-[5px] ">
-                        {searchResult?.query?.length > 0 ? (
-                          searchResult?.query?.map((que) => (
-                            <>
-                              <div
-                                onClick={() => {
-                                  navigate(
-                                    `/queries/queries-details/${que?._id}`
-                                  );
-                                  setSearch("");
-                                }}
-                                className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
-                              >
-                                <h2>{que?.count}</h2>
-                                <h4>
-                                  {formatDate(que?.createdAt)}-{" "}
-                                  <span className="bg-primary text-white p-[2px] rounded-[10px]">
-                                    {que?.destination}
-                                  </span>
-                                </h4>
-                              </div>
-                              <DashLine />
-                            </>
-                          ))
-                        ) : (
-                          <div className="text-gray-500 italic text-center py-2">
-                            No results found
-                          </div>
-                        )}
+                        <div className="flex flex-col gap-[5px] ">
+                          {searchResult?.query?.length > 0 ? (
+                            searchResult?.query?.map((que) => (
+                              <>
+                                <div
+                                  onClick={() => {
+                                    navigate(
+                                      `/queries/queries-details/${que?._id}`
+                                    );
+                                    setSearch("");
+                                  }}
+                                  className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
+                                >
+                                  <h2>{que?.count}</h2>
+                                  <h4>
+                                    {formatDate(que?.createdAt)}-{" "}
+                                    <span className="bg-primary text-white p-[2px] rounded-[10px]">
+                                      {que?.destination}
+                                    </span>
+                                  </h4>
+                                </div>
+                                <DashLine />
+                              </>
+                            ))
+                          ) : (
+                            <div className="text-gray-500 italic text-center py-2">
+                              No results found
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
                   {(searchCategory === "all" ||
                     searchCategory === "itineraries") && (
-                    <div className="flex flex-col gap-[10px] ">
-                      <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
-                        <FiHelpCircle />
-                        Itineraries
-                      </h1>
+                      <div className="flex flex-col gap-[10px] ">
+                        <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
+                          <FiHelpCircle />
+                          Itineraries
+                        </h1>
 
-                      <div className="flex flex-col gap-[5px] ">
-                        {searchResult?.itinerary?.length > 0 ? (
-                          searchResult?.itinerary?.map((iti) => (
-                            <>
-                              <div
-                                onClick={() => {
-                                  navigate(`/itinerary-build/${iti?._id}`);
-                                  setSearch("");
-                                }}
-                                className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
-                              >
-                                <h2>{iti?.itineraryName}</h2>
-                                <h4>
-                                  {/* {iti?.destinations[-1]} */}
-                                  {"- ₹"}
-                                  {iti?.priceDetails?.finalPrice || 0}
-                                </h4>
-                              </div>
-                              <DashLine />
-                            </>
-                          ))
-                        ) : (
-                          <div className="text-gray-500 italic text-center py-2">
-                            No results found
-                          </div>
-                        )}
+                        <div className="flex flex-col gap-[5px] ">
+                          {searchResult?.itinerary?.length > 0 ? (
+                            searchResult?.itinerary?.map((iti) => (
+                              <>
+                                <div
+                                  onClick={() => {
+                                    navigate(`/itinerary-build/${iti?._id}`);
+                                    setSearch("");
+                                  }}
+                                  className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
+                                >
+                                  <h2>{iti?.itineraryName}</h2>
+                                  <h4>
+                                    {/* {iti?.destinations[-1]} */}
+                                    {"- ₹"}
+                                    {iti?.priceDetails?.finalPrice || 0}
+                                  </h4>
+                                </div>
+                                <DashLine />
+                              </>
+                            ))
+                          ) : (
+                            <div className="text-gray-500 italic text-center py-2">
+                              No results found
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                   {(searchCategory === "all" ||
                     searchCategory === "clients") && (
-                    <div className="flex flex-col gap-[10px]">
-                      <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
-                        <FiHelpCircle />
-                        Clients
-                      </h1>
+                      <div className="flex flex-col gap-[10px]">
+                        <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
+                          <FiHelpCircle />
+                          Clients
+                        </h1>
 
-                      <div className="flex flex-col gap-[5px] ">
-                        {searchResult?.client?.length > 0 ? (
-                          searchResult?.client?.map((cli) => (
-                            <>
-                              <div
-                                onClick={() => {
-                                  navigate(`/clients/${cli?._id}`);
-                                  setSearch("");
-                                }}
-                                className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
-                              >
-                                <h2>
-                                  {cli?.firstName} {cli?.lastName}
-                                </h2>
-                              </div>
-                              <DashLine />
-                            </>
-                          ))
-                        ) : (
-                          <div className="text-gray-500 italic text-center py-2">
-                            No results found
-                          </div>
-                        )}
+                        <div className="flex flex-col gap-[5px] ">
+                          {searchResult?.client?.length > 0 ? (
+                            searchResult?.client?.map((cli) => (
+                              <>
+                                <div
+                                  onClick={() => {
+                                    navigate(`/clients/${cli?._id}`);
+                                    setSearch("");
+                                  }}
+                                  className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
+                                >
+                                  <h2>
+                                    {cli?.firstName} {cli?.lastName}
+                                  </h2>
+                                </div>
+                                <DashLine />
+                              </>
+                            ))
+                          ) : (
+                            <div className="text-gray-500 italic text-center py-2">
+                              No results found
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                   {(searchCategory === "all" ||
                     searchCategory === "agents") && (
-                    <div className="flex flex-col gap-[10px]">
-                      <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
-                        <FiHelpCircle />
-                        Agents
-                      </h1>
+                      <div className="flex flex-col gap-[10px]">
+                        <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px]">
+                          <FiHelpCircle />
+                          Agents
+                        </h1>
 
-                      <div className="flex flex-col gap-[5px] ">
-                        {searchResult?.agente?.length > 0 ? (
-                          searchResult?.agent?.map((agen) => (
-                            <>
-                              <div
-                                onClick={() => {
-                                  navigate(`/agents/${agen?._id}`);
-                                  setSearch("");
-                                }}
-                                className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
-                              >
-                                <h2>
-                                  {agen?.firstName} {agen?.lastName}
-                                </h2>
-                              </div>
-                              <DashLine />
-                            </>
-                          ))
-                        ) : (
-                          <div className="text-gray-500 italic text-center py-2">
-                            No results found
-                          </div>
-                        )}
+                        <div className="flex flex-col gap-[5px] ">
+                          {searchResult?.agent?.length > 0 ? (
+                            searchResult?.agent?.map((agen) => (
+                              <>
+                                <div
+                                  onClick={() => {
+                                    navigate(`/agents/${agen?._id}`);
+                                    setSearch("");
+                                  }}
+                                  className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
+                                >
+                                  <h2>
+                                    {agen?.firstName} {agen?.lastName}
+                                  </h2>
+                                </div>
+                                <DashLine />
+                              </>
+                            ))
+                          ) : (
+                            <div className="text-gray-500 italic text-center py-2">
+                              No results found
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                   {(searchCategory === "all" ||
                     searchCategory === "corporate") && (
-                    <div className="flex flex-col gap-[10px]">
-                      <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px] ">
-                        <FiHelpCircle />
-                        Corporate
-                      </h1>
+                      <div className="flex flex-col gap-[10px]">
+                        <h1 className="inline-flex items-center gap-[5px] text-text-primary font-bold text-[18px] ">
+                          <FiHelpCircle />
+                          Corporate
+                        </h1>
 
-                      <div className="flex flex-col gap-[5px] ">
-                        {searchResult?.corporate?.length > 0 ? (
-                          searchResult.corporate.map((cor, index) => (
-                            <React.Fragment key={index}>
-                              <div
-                                onClick={() => {
-                                  navigate(`/corporate/${cor?._id}`);
-                                  setSearch("");
-                                }}
-                                className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
-                              >
-                                <h2>
-                                  {cor?.firstName} {cor?.lastName}
-                                </h2>
-                              </div>
-                              <DashLine />
-                            </React.Fragment>
-                          ))
-                        ) : (
-                          <div className="text-gray-500 italic text-center py-2">
-                            No results found
-                          </div>
-                        )}
+                        <div className="flex flex-col gap-[5px] ">
+                          {searchResult?.corporate?.length > 0 ? (
+                            searchResult.corporate.map((cor, index) => (
+                              <React.Fragment key={index}>
+                                <div
+                                  onClick={() => {
+                                    navigate(`/corporate/${cor?._id}`);
+                                    setSearch("");
+                                  }}
+                                  className="hover:bg-primary hover:text-white rounded-[10px] p-[4px] cursor-pointer"
+                                >
+                                  <h2>
+                                    {cor?.firstName} {cor?.lastName}
+                                  </h2>
+                                </div>
+                                <DashLine />
+                              </React.Fragment>
+                            ))
+                          ) : (
+                            <div className="text-gray-500 italic text-center py-2">
+                              No results found
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                 </div>
               )}
             </span>
@@ -363,8 +362,7 @@ const Header = ({ toggleMaximize }) => {
             <NavLink
               to="/expenses"
               className={({ isActive }) =>
-                `flex items-center gap-2 min-w-[24px] ${
-                  isActive ? "text-primary bg-accent  rounded-[10px] p-1" : ""
+                `flex items-center gap-2 min-w-[24px] ${isActive ? "text-primary bg-accent  rounded-[10px] p-1" : ""
                 }`
               }
             >
@@ -384,8 +382,7 @@ const Header = ({ toggleMaximize }) => {
               <NavLink
                 to="/setting"
                 className={({ isActive }) =>
-                  `flex items-center gap-2 min-w-[24px] ${
-                    isActive ? "text-primary bg-accent  rounded-[10px] p-1" : ""
+                  `flex items-center gap-2 min-w-[24px] ${isActive ? "text-primary bg-accent  rounded-[10px] p-1" : ""
                   }`
                 }
               >
@@ -403,19 +400,19 @@ const Header = ({ toggleMaximize }) => {
             )}
           </div>
           {/* Exit Impersonation (ONLY for superAdmin impersonation) */}
-{user?.impersonated && (
-  <button
-    onClick={handleExitImpersonation}
-    className="hidden md:flex items-center
+          {user?.impersonated && (
+            <button
+              onClick={handleExitImpersonation}
+              className="hidden md:flex items-center
                px-4 py-2 rounded-lg
                bg-red-100 text-red-600
                border border-red-300
                hover:bg-red-200 transition
                text-sm font-medium"
-  >
-    Exit Impersonation
-  </button>
-)}
+            >
+              Exit Impersonation
+            </button>
+          )}
 
 
           <OverlayContainer onClose={onCloseHandler}>

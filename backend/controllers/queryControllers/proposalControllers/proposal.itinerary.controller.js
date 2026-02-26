@@ -8,6 +8,8 @@ import { deleteOldImage, getImagePath } from "../../../utils/getImagePath.js";
 import { emailHtml, sendEmail } from "../../../utils/sendEmail.js";
 import { itineraryInitialValidator } from "../../../validators/itinerary.validate.js";
 import { ITINERARY_SHARE_EMAIL_BODY } from "../../../constants/emailTemplate.constant.js";
+import { organisationSettingsSchema } from "../../../models/OrganisationSettings/organisationSettings.js";
+import { defaultSettingsSchema } from "../../../models/DefaultSettings/defaultSettings.js";
 
 export const createProposalItinerary = asyncHandler(async (req, res, next) => {
   const { queryId, proposalId } = req.params;
@@ -187,6 +189,36 @@ export const getProposalItineraryPublicLink = asyncHandler(async (req, res) => {
   if (!proposal || !proposal.itinerary || proposal.itinerary.token !== token)
     throw new Error("Itinerary not found!");
 
+  let companyDetails = {
+    companyName: "Tripocio",
+    companyLogo: "/uploads/defaultLogo.png",
+    companyAddress: "Not Provided",
+    companyEmail: "Not Provided",
+    companyPhone: "Not Provided",
+    companyGst: "",
+  };
+
+  try {
+    const OrganisationSetting = await req.getTenantModel("OrganisationSetting", organisationSettingsSchema);
+    const DefaultSetting = await req.getTenantModel("DefaultSetting", defaultSettingsSchema);
+
+    if (queryDoc.branch) {
+      const orgSettings = await OrganisationSetting.findOne({ branch: queryDoc.branch }).lean();
+      const defSettings = await DefaultSetting.findOne({ branch: queryDoc.branch }).lean();
+
+      companyDetails = {
+        companyName: orgSettings?.name || "Tripocio",
+        companyLogo: defSettings?.itineraryLogo || "/uploads/defaultLogo.png",
+        companyAddress: orgSettings?.address || "Not Provided",
+        companyEmail: orgSettings?.email || "Not Provided",
+        companyPhone: orgSettings?.mobile || "Not Provided",
+        companyGst: orgSettings?.gstn || "",
+      };
+    }
+  } catch (err) {
+    console.error("Error fetching company details:", err);
+  }
+
   const dayWiseBuildItems = {};
 
   if (proposal.itinerary.build) {
@@ -206,6 +238,7 @@ export const getProposalItineraryPublicLink = asyncHandler(async (req, res) => {
   }
   res.render("itinerary-public", {
     itineraryDetails: proposal.itinerary,
+    companyDetails,
     dayWiseBuildItems,
   });
 });
@@ -322,12 +355,35 @@ export const getProposalItineraryPDF = asyncHandler(async (req, res) => {
   if (!itinerary) {
     throw new Error("Itinerary not found !");
   }
+
+  const OrganisationSetting = await req.getTenantModel(
+    "OrganisationSetting",
+    organisationSettingsSchema
+  );
+  const DefaultSetting = await req.getTenantModel(
+    "DefaultSetting",
+    defaultSettingsSchema
+  );
+
+  const orgSettings = await OrganisationSetting.findOne({ branch: query.branch }).lean();
+  const defSettings = await DefaultSetting.findOne({ branch: query.branch }).lean();
+
+  const companyDetails = {
+    companyName: orgSettings?.name || "Tripocio",
+    companyLogo: defSettings?.itineraryLogo || "/uploads/defaultLogo.png",
+    companyAddress: orgSettings?.address || "Not Provided",
+    companyEmail: orgSettings?.email || "Not Provided",
+    companyPhone: orgSettings?.mobile || "Not Provided",
+    companyGst: orgSettings?.gstn || "",
+  };
+
   const dayWiseBuildItems = formateDayWiseBuildItems(itinerary.build);
   const html = await ejs.renderFile(
-    path.join(process.cwd(), "views", "itinerary-pdf.ejs"),
+    path.join(process.cwd(), "views", "itinerary-public.ejs"),
     {
       itineraryDetails: { ...itinerary, user: query.user },
       dayWiseBuildItems,
+      companyDetails,
       hidePrice: hidePrice ? true : false,
       customerDetails: query,
     }

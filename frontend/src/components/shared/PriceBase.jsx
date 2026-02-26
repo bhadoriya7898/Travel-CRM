@@ -31,19 +31,19 @@ const tbColumns = [
   { key: "icon", label: "" },
   { key: "item", label: "Item" },
   { key: "type", label: "Type" },
-  { key: "net", label: "Net (₹)" },
-  { key: "markup", label: "Markup %" },
-  { key: "gross", label: "Gross (₹)" },
-  { key: "Edit", label: "Edit" },
+  { key: "net", label: "Net (₹)", align: "right", isNumeric: true },
+  { key: "markup", label: "Markup %", align: "right", isNumeric: true },
+  { key: "gross", label: "Gross (₹)", align: "right", isNumeric: true },
+  { key: "Edit", label: "Edit", align: "center" },
 ];
 
 const totalTbColumns = [
   { key: "category", label: "Service" },
-  { key: "totalNet", label: "Price (₹)" },
-  { key: "totalMarkupValue", label: "Markup (₹)" },
-  { key: "tax", label: "Tax (₹)" },
-  { key: "discount", label: "Discount (₹)" },
-  { key: "total", label: "Total (₹)" },
+  { key: "totalNet", label: "Price (₹)", align: "right", isNumeric: true },
+  { key: "totalMarkupValue", label: "Markup (₹)", align: "right", isNumeric: true },
+  { key: "tax", label: "Tax (₹)", align: "right", isNumeric: true },
+  { key: "discount", label: "Discount (₹)", align: "right", isNumeric: true },
+  { key: "total", label: "Total (₹)", align: "right", isNumeric: true },
 ];
 
 const serviceOptions = [
@@ -295,10 +295,10 @@ const PriceBase = ({
 
           const branchTaxes = itinerariesDetails.branch
             ? allTaxes.filter(
-                (t) =>
-                  t.branch?._id === itinerariesDetails.branch ||
-                  t.branch === itinerariesDetails.branch
-              )
+              (t) =>
+                t.branch?._id === itinerariesDetails.branch ||
+                t.branch === itinerariesDetails.branch
+            )
             : allTaxes;
 
           const options = branchTaxes.map((tax) => ({
@@ -389,11 +389,10 @@ const PriceBase = ({
               `- ${daysFromDate(
                 itinerariesDetails.startDate,
                 itinerariesDetails.endDate
-              )} Days & ${
-                daysFromDate(
-                  itinerariesDetails.startDate,
-                  itinerariesDetails.endDate
-                ) - 1
+              )} Days & ${daysFromDate(
+                itinerariesDetails.startDate,
+                itinerariesDetails.endDate
+              ) - 1
               } Nights`}
           </h1>
           <h2 className="capitalize text-lg text-gray-700">
@@ -410,7 +409,7 @@ const PriceBase = ({
               className="h-[40px] rounded-lg capitalize"
             >
               {tbColumns.map((col) => (
-                <td key={col.key} className="text-sm text-gray-700">
+                <td key={col.key} className={`text-sm text-gray-700 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'}`}>
                   {col.key === "icon" ? (
                     <div className="bg-primary/15 text-primary w-8 h-8 flex items-center justify-center rounded-lg mx-auto">
                       {(() => {
@@ -422,7 +421,7 @@ const PriceBase = ({
                       })()}
                     </div>
                   ) : col.key === "item" ? (
-                    <span className="flex flex-col">
+                    <span className="flex flex-col items-center">
                       <h1>{row?.name}</h1>
                       <h3 className="text-xs lowercase">{row?.day}</h3>
                     </span>
@@ -461,7 +460,7 @@ const PriceBase = ({
               {totalTbColumns.map((col) => (
                 <td
                   key={col.key}
-                  className="text-sm text-gray-700 px-2 capitalize"
+                  className={`text-sm text-gray-700 px-2 capitalize ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'}`}
                 >
                   <p>
                     {typeof row[col.key] === "number"
@@ -483,11 +482,10 @@ const PriceBase = ({
                 setShowDiscountForm(false);
                 setAddExtraMarkup(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${
-                showTaxForm
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-900"
-              }`}
+              className={`px-4 py-2 rounded shadow-sm ${showTaxForm
+                ? "bg-primary text-white"
+                : "bg-gray-100 text-gray-900"
+                }`}
             >
               + Add Tax
             </Button>
@@ -499,11 +497,10 @@ const PriceBase = ({
                 setShowTaxForm(false);
                 setAddExtraMarkup(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${
-                showDiscountForm
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-900"
-              }`}
+              className={`px-4 py-2 rounded shadow-sm ${showDiscountForm
+                ? "bg-primary text-white"
+                : "bg-gray-100 text-gray-900"
+                }`}
             >
               + Add Discount
             </Button>
@@ -515,11 +512,10 @@ const PriceBase = ({
                 setShowTaxForm(false);
                 setShowDiscountForm(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${
-                addExtraMarkup
-                  ? "bg-primary text-white"
-                  : "bg-gray-100 text-gray-900"
-              }`}
+              className={`px-4 py-2 rounded shadow-sm ${addExtraMarkup
+                ? "bg-primary text-white"
+                : "bg-gray-100 text-gray-900"
+                }`}
             >
               + Extra Markup
             </Button>

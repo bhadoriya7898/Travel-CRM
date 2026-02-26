@@ -9,10 +9,9 @@ export const daysFromDate = (startDate, endDate) => {
 
     const diffInMs = end.getTime() - start.getTime();
 
-    const diffInDays =
-        diffInMs / (1000 * 60 * 60 * 24);
+    const diffInDays = Math.round(diffInMs / (1000 * 60 * 60 * 24));
 
-    return diffInDays > 0 ? diffInDays : 0;
+    return diffInDays >= 0 ? diffInDays + 1 : 0;
 };
 
 

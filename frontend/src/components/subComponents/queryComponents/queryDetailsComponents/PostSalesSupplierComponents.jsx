@@ -759,7 +759,7 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
                       {tbColumns.map((col) => (
                         <td
                           key={col.key}
-                          className="text-sm text-text-primary align-top"
+                          className="text-sm text-text-primary align-top text-center"
                         >
                           {col.key === "status" ? (
                             <span

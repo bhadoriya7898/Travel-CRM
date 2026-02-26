@@ -1,4 +1,4 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -7,480 +7,589 @@
     <%= itineraryDetails.itineraryName %> - Public Itinerary
   </title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --accent: #d69e2e;
+      --text-dark: #1a202c;
+      --text-gray: #4a5568;
+      --text-light: #718096;
+      --bg-light: #f7fafc;
+      --bg-white: #ffffff;
+      --border: #e2e8f0;
+      --success: #38a169;
+    }
+
     body {
-      font-family: "Outfit", Arial, sans-serif;
-      background: #f5f6fa;
+      font-family: 'Outfit', Arial, sans-serif;
+      background: var(--bg-light);
       margin: 0;
-      padding: 10px;
+      padding: 20px;
+      color: var(--text-dark);
+      line-height: 1.6;
     }
 
     .page {
-      max-width: 1100px;
+      max-width: 1000px;
       margin: 0 auto;
+      background: var(--bg-white);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* --- Header / Branding --- */
+    .header {
+      padding: 24px 40px;
       display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 1px solid #dcdfe6;
-      border-radius: 20px;
-      padding: 16px 20px;
-      box-sizing: border-box;
-    }
-
-    .banner-title {
-      font-size: 28px;
-      font-weight: 600;
-      margin: 0 0 4px;
-      color: #1f2933;
-      text-transform: capitalize;
-    }
-
-    .banner-sub {
-      margin: 0;
-      color: #4b5563;
-      font-size: 14px;
-    }
-
-    .banner-image {
-      width: 100%;
-      height: 260px;
-      border-radius: 20px;
-      object-fit: cover;
-      margin-top: 16px;
-    }
-
-    .price-summary {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 16px;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 16px;
-      background: #ffffff;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-white);
     }
 
-    .price-summary-left {
-      min-width: 260px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .header-logo {
+      height: 60px;
+      object-fit: contain;
     }
 
-    .price-final {
-      font-size: 24px;
-      font-weight: 600;
-      color: #166534;
-      margin: 0;
-    }
-
-    .price-line {
-      margin: 0;
-      font-size: 13px;
-      color: #4b5563;
-    }
-
-    .price-discount {
-      color: #b91c1c;
-      font-weight: 600;
-    }
-
-    .price-tax {
-      color: #1d4ed8;
-      font-weight: 600;
-    }
-
-    .price-summary-right {
+    .header-company-info {
       text-align: right;
-      min-width: 180px;
     }
 
-    .price-total-label {
-      font-size: 13px;
-      text-transform: uppercase;
-      color: #6b7280;
-      margin: 0 0 4px;
-    }
-
-    .price-total-strike {
-      margin: 0;
-      font-size: 18px;
+    .header-company-name {
+      font-size: 20px;
       font-weight: 700;
-      color: #111827;
-      text-decoration: line-through;
+      color: var(--primary);
+      margin: 0 0 4px;
+      letter-spacing: 0.5px;
     }
 
-    .days-container {
+    .header-contact {
+      font-size: 13px;
+      color: var(--text-gray);
+      margin: 0;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      position: relative;
+      height: 450px;
+      width: 100%;
+      background-color: var(--primary);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(26, 54, 93, 0.85) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 40px;
+      box-sizing: border-box;
+      z-index: 3;
+      color: white;
+    }
+
+    .hero-title {
+      font-size: 42px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 300;
+      margin: 0 0 20px;
+      opacity: 0.9;
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .hero-dates {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* --- Emotional Greeting --- */
+    .greeting-section {
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .greeting-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .greeting-text {
+      font-size: 24px;
+      color: var(--primary);
+      font-weight: 300;
+      margin: 0 0 10px;
+      font-style: italic;
+    }
+
+    .greeting-subtext {
+      font-size: 16px;
+      color: var(--text-gray);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+
+    /* --- Days Container --- */
+    .content-section {
+      padding: 40px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: var(--primary);
+      margin: 0 0 30px;
+      font-weight: 600;
     }
 
     .day-card {
-      background: #ffffff;
-      border: 1px solid #dcdfe6;
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
     }
 
     .day-header {
+      background: var(--bg-light);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(209, 213, 219, 0.8);
+      gap: 16px;
     }
 
     .day-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 12px;
-      background: #e5e7eb;
-      color: #2563eb;
-      font-size: 12px;
+      background: var(--primary);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
     .day-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #6b7280;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dark);
     }
 
-    .day-year {
-      font-size: 13px;
-      font-weight: 500;
-      color: #9ca3af;
+    .day-body {
+      padding: 24px;
     }
 
-    .day-text-block {
-      font-size: 13px;
-      color: #111827;
+    .day-desc-block {
+      margin-bottom: 24px;
     }
 
-    .day-description {
-      font-size: 13px;
-      color: #4b5563;
+    .day-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 8px;
     }
 
+    .day-desc {
+      color: var(--text-gray);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* --- Services List --- */
     .services-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
     }
 
     .service-card {
-      position: relative;
       display: flex;
-      flex-direction: row;
-      gap: 14px;
-      padding: 12px;
-      border-radius: 16px;
-      background: #f3f4f6;
-      border: 1px solid #e5e7eb;
-      align-items: stretch;
+      gap: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fafbfc;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .service-icon-badge {
-      position: absolute;
-      top: -10px;
-      left: -10px;
-      background: rgba(59, 130, 246, 0.08);
-      border-radius: 999px;
-      border: 1px solid #ffffff;
-      padding: 6px;
-      font-size: 12px;
-      color: #2563eb;
-    }
-
-    .service-image-wrapper {
-      flex-shrink: 0;
+    .service-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transform: translateY(-2px);
     }
 
     .service-image {
-      width: 110px;
-      height: 110px;
+      width: 140px;
+      height: 140px;
+      border-radius: 8px;
       object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid #e5e7eb;
-      background: #f3f4f6;
-    }
-
-    .service-content {
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .service-title {
-      font-size: 15px;
-      font-weight: 600;
-      margin: 0;
-      color: #111827;
-      text-transform: capitalize;
-    }
-
-    .service-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 500;
-      color: #6b7280;
-    }
-
-    .service-pill {
-      border-radius: 999px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      padding: 2px 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      font-size: 10px;
-    }
-
-    .service-description {
-      margin-top: 2px;
-      font-size: 13px;
-      color: #4b5563;
-    }
-
-    .flight-box {
-      margin-top: 4px;
-      border-radius: 12px;
-      border: 1px dashed #d1d5db;
-      background: #ffffff;
-      padding: 8px 12px;
-      max-width: 320px;
-      font-size: 12px;
-      color: #111827;
-    }
-
-    .flight-route {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .flight-route-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .flight-time-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 60px;
-    }
-
-    .flight-time-main {
-      font-size: 14px;
-      font-weight: 700;
-      color: #111827;
-    }
-
-    .flight-time-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      color: #6b7280;
-    }
-
-    .flight-middle {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 0 8px;
-    }
-
-    .flight-duration {
-      font-size: 10px;
-      color: #6b7280;
-      font-weight: 500;
-    }
-
-    .flight-line {
-      position: relative;
-      width: 100%;
-      height: 2px;
-      background: #d1d5db;
-      margin: 2px 0;
-    }
-
-    .flight-line::after {
-      content: "✈";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -60%);
-      font-size: 12px;
-      color: #2563eb;
-    }
-
-    .flight-type {
-      font-size: 10px;
-      color: #9ca3af;
-      font-weight: 500;
-    }
-
-    .terms-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
-    }
-
-    .term-card {
-      border: 1px solid #dcdfe6;
-      border-radius: 18px;
-      padding: 14px 16px;
-      max-height: 260px;
-      overflow-y: auto;
-      box-sizing: border-box;
-      width: 100%;
-    }
-
-    @media (min-width: 768px) {
-      .term-card {
-        width: 47%;
-      }
-    }
-
-    .term-title {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 600;
-      text-transform: capitalize;
-    }
-
-    .admin-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-
-    .admin-avatar {
-      height: 50px;
-      width: 50px;
-      border-radius: 999px;
-      background: #2563eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f9fafb;
-      font-size: 20px;
-      font-weight: 700;
-      box-shadow: 0 0 0 2px #ffffff, 0 2px 6px rgba(15, 23, 42, 0.3);
       flex-shrink: 0;
     }
 
-    .admin-name {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-      color: #111827;
+    .service-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .admin-company {
-      margin: 2px 0 0;
-      font-size: 14px;
-      color: #6b7280;
-      font-weight: 500;
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
     }
 
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .contact-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .contact-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      color: #6b7280;
-      letter-spacing: 0.04em;
+    .service-title {
+      font-size: 18px;
       font-weight: 600;
-      margin-bottom: 2px;
+      color: var(--text-dark);
+      margin: 0;
     }
 
-    .contact-value {
-      font-size: 16px;
-      font-weight: 500;
-      color: #111827;
-      word-break: break-all;
+    .service-type-badge {
+      background: rgba(214, 158, 46, 0.15);
+      color: #b7791f;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
-    .footer-total {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(37, 99, 235, 0.04);
-      border: 1px solid rgba(37, 99, 235, 0.12);
+    .service-time {
+      font-size: 13px;
+      color: var(--primary-light);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--text-gray);
+      margin: 0;
+    }
+
+    /* --- Flights Visual --- */
+    .flight-route {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      max-width: 400px;
+      background: white;
+      border: 1px dashed var(--border);
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-top: 10px;
     }
 
-    .footer-total-title {
-      font-size: 14px;
+    .flight-node {
+      text-align: center;
+    }
+
+    .flight-time {
+      font-size: 18px;
       font-weight: 700;
-      margin: 0;
-      color: #111827;
+      color: var(--primary);
+      display: block;
     }
 
-    .footer-total-sub {
-      margin: 0;
+    .flight-lbl {
       font-size: 11px;
-      color: #6b7280;
+      color: var(--text-light);
+      text-transform: uppercase;
     }
 
-    .footer-total-price {
-      margin: 0;
-      font-size: 20px;
+    .flight-path {
+      flex: 1;
+      margin: 0 20px;
+      position: relative;
+      text-align: center;
+    }
+
+    .flight-path-line {
+      height: 2px;
+      background: var(--border);
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+    }
+
+    .flight-path-icon {
+      position: relative;
+      z-index: 1;
+      background: white;
+      padding: 0 8px;
+      color: var(--primary-light);
+      font-size: 16px;
+    }
+
+    .flight-duration {
+      font-size: 11px;
+      color: var(--text-gray);
+      background: white;
+      position: relative;
+      z-index: 1;
+      padding: 0 5px;
+      margin-top: -8px;
+      display: inline-block;
+    }
+
+    /* --- Pricing Section --- */
+    .pricing-wrapper {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 16px;
+      padding: 30px 40px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 40px;
+      box-shadow: 0 10px 25px rgba(26, 54, 93, 0.2);
+    }
+
+    .pricing-info {
+      flex: 1;
+    }
+
+    .pricing-label {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      margin: 0 0 5px;
+    }
+
+    .pricing-amount {
+      font-size: 42px;
       font-weight: 700;
-      color: #2563eb;
+      margin: 0 0 10px;
+      line-height: 1;
     }
 
-    @media (max-width: 700px) {
-      .card {
-        border-radius: 12px;
-        padding: 10px 12px;
+    .pricing-details {
+      font-size: 15px;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .pricing-savings {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 15px 24px;
+      border-radius: 12px;
+      text-align: right;
+    }
+
+    .savings-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin: 0 0 4px;
+    }
+
+    .savings-amount {
+      font-size: 20px;
+      font-weight: 600;
+      color: #68d391;
+      /* soft green */
+      margin: 0;
+    }
+
+    /* --- Terms Section --- */
+    .terms-section {
+      padding: 0 40px 40px;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .term-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .term-title {
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 600;
+      margin: 0 0 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .term-content {
+      font-size: 13px;
+      color: var(--text-gray);
+
+      ul {
+        padding-left: 20px;
+        margin: 0;
+      }
+    }
+
+    /* --- Footer --- */
+    .footer {
+      background: var(--text-dark);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      height: 50px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      filter: brightness(0) invert(1);
+      /* makes logo white if possible, optionally remove */
+    }
+
+    .footer-closing {
+      font-size: 20px;
+      font-weight: 300;
+      font-style: italic;
+      margin: 0 0 24px;
+      color: var(--accent);
+    }
+
+    .footer-contact-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+    }
+
+    .f-contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .f-contact-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      margin: 0 0 4px;
+    }
+
+    .f-contact-val {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* --- PDF Print Rules --- */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
       }
 
-      .banner-image {
-        height: 180px;
-        border-radius: 12px;
+      .page {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
       }
 
-      .price-summary {
-        padding: 10px;
+      .hero {
+        height: 600px;
+        /* larger hero for print cover */
+      }
+
+      /* Avoid breaking critical blocks */
+      .day-card,
+      .pricing-wrapper,
+      .term-box,
+      .service-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .footer {
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .terms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .pricing-savings {
+        text-align: center;
+        width: 100%;
+        box-sizing: border-box;
       }
 
       .service-card {
@@ -489,71 +598,12 @@
 
       .service-image {
         width: 100%;
-        height: 140px;
-      }
-    }
-
-    @media (max-width: 450px) {
-      .banner-image {
-        height: 140px;
+        height: 200px;
       }
 
-      .banner-title {
-        font-size: 22px;
-      }
-    }
-
-    @page {
-      size: A4;
-      margin: 10mm;
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-      }
-
-      .page {
-        max-width: 100%;
-        margin: 0;
-      }
-
-      .footer-card {
-        page-break-before: always;
-        break-before: always;
-      }
-
-      /* Avoid splitting footer itself */
-      .footer-card,
-      .footer-total {
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-
-      /* Avoid breaking in the middle of a service card */
-      .service-card {
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-
-      /* Let whole days stay together when possible */
-      .day-card {
-        page-break-inside: avoid;
-        break-inside: avoid;
-        margin-bottom: 8px;
-      }
-
-      /* Make sure headings don’t get orphaned */
-      h1,
-      h2,
-      h3 {
-        page-break-after: avoid;
-      }
-
-      /* Remove internal scrolls that don't make sense on PDF */
-      .term-card {
-        max-height: none;
-        overflow: visible;
+      .footer-contact-grid {
+        flex-direction: column;
+        gap: 20px;
       }
     }
   </style>
@@ -561,240 +611,246 @@
 
 <body>
   <% const _hidePrice=typeof hidePrice !=='undefined' ? hidePrice : false; %>
-    <main class="page">
-      <section class="card">
-        <h1 class="banner-title">
-          <%= itineraryDetails.itineraryName %>
-        </h1>
-        <p class="banner-sub">
-          <% let destText='' ; if (Array.isArray(itineraryDetails.destination)) {
-            destText=itineraryDetails.destination.join(', '); } else if
-          (typeof itineraryDetails.destination === ' string') { destText=itineraryDetails.destination; } %>
-            <%= destText %> &nbsp;–&nbsp;
-              Adult: <%= itineraryDetails.adult %> | Child: <%= itineraryDetails.child %>
-        </p>
-        <p class="banner-sub">
-          <%= itineraryDetails.startDate %> to <%= itineraryDetails.endDate %>
-        </p>
+    <% const paxAdult=Number(itineraryDetails.adult) || 0; %>
+      <% const paxChild=Number(itineraryDetails.child) || 0; %>
 
-        <img src="<%= itineraryDetails.coverImage || '/uploads/defaultCoverImage.jpg' %>" alt="Banner"
-          class="banner-image" />
+        <div class="page">
 
-        <% if (!_hidePrice) { %>
-          <div class="price-summary">
-            <div class="price-summary-left">
-              <p class="price-final">
-                ₹ <%= (Number(itineraryDetails.priceDetails?.finalPrice) || 0).toLocaleString('en-IN') %>
-              </p>
-              <p class="price-line">
-                <%= itineraryDetails.adult %> Adult<%= itineraryDetails.adult> 1
-                    ? "s" : "" %> &nbsp;|&nbsp; <%= itineraryDetails.child %> Child<%= itineraryDetails.child> 1 ? "ren"
-                        : "" %>
-              </p>
-              <p class="price-line">
-                Adult Rate:
-                <span class="price-line">
-                  ₹ <%= (Number(itineraryDetails.priceDetails?.adultRate) || 0).toLocaleString('en-IN') %>
-                </span>
-                &nbsp;|&nbsp; Child Rate:
-                <span class="price-line">
-                  ₹ <%= (Number(itineraryDetails.priceDetails?.childRate) || 0).toLocaleString('en-IN') %>
-                </span>
-              </p>
-              <p class="price-line">
-                Total PAX:
-                <span>
-                  <%= (Number(itineraryDetails.adult) || 0) + (Number(itineraryDetails.child) || 0) %>
-                </span>
-              </p>
-              <p class="price-line price-discount">
-                Discount: ₹ <%= (Number(itineraryDetails.priceDetails?.totalDiscount) || 0).toLocaleString('en-IN') %>
-              </p>
-              <p class="price-line price-tax">
-                Tax: ₹ <%= (Number(itineraryDetails.priceDetails?.totalTax) || 0).toLocaleString('en-IN') %>
+          <!-- HEADER BRANDING -->
+          <header class="header">
+            <img src="<%= companyDetails.companyLogo %>" alt="Company Logo" class="header-logo"
+              onerror="this.onerror=null; this.src='/uploads/defaultLogo.png';">
+            <div class="header-company-info">
+              <h2 class="header-company-name">
+                <%= companyDetails.companyName %>
+              </h2>
+              <p class="header-contact">
+                <%= companyDetails.companyPhone %> &nbsp;|&nbsp; <%= companyDetails.companyEmail %>
               </p>
             </div>
-            <div class="price-summary-right">
-              <p class="price-total-label">Total Price</p>
-              <p class="price-total-strike">
-                ₹ <%= ( (Number(itineraryDetails.priceDetails?.totalPriceWithoutDiscount) || 0) +
-                  (Number(itineraryDetails.priceDetails?.extraMarkup) || 0) +
-                  (Number(itineraryDetails.priceDetails?.totalMarkup) || 0) ).toLocaleString('en-IN') %>
-              </p>
-            </div>
-          </div>
-          <% } %>
-      </section>
+          </header>
 
-      <section class="card">
-        <% if (dayWiseBuildItems && Object.keys(dayWiseBuildItems).length> 0) {
-          %>
-          <div class="days-container">
-            <% Object.entries(dayWiseBuildItems).forEach(function(entry, index) { var dayLabel=entry[0]; var
-              value=entry[1]; var data=value.data || []; var dayInfo=value.dayInfo || {}; %>
-              <div class="day-card">
-                <div class="day-header">
-                  <span class="day-badge">Day <%= index + 1 %></span>
-                  <span class="day-label">
-                    <%= dayLabel %>
+          <!-- HERO SECTION -->
+          <section class="hero">
+            <img src="<%= itineraryDetails.coverImage || '/uploads/defaultCoverImage.jpg' %>" alt="Cover Image"
+              class="hero-bg" onerror="this.onerror=null; this.style.display='none';">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <h1 class="hero-title">
+                <%= itineraryDetails.itineraryName %>
+              </h1>
+
+              <div class="hero-subtitle">
+                <% let destText='' ; if (Array.isArray(itineraryDetails.destination)) {
+                  destText=itineraryDetails.destination.join(', '); 
+            } else if (typeof itineraryDetails.destination === ' string') { destText=itineraryDetails.destination; } %>
+                  <span><strong style="color: var(--accent);">Destination:</strong>
+                    <%= destText %>
                   </span>
-                  <% if (dayInfo.year) { %>
-                    <span class="day-year">
-                      <%= dayInfo.year %>
-                    </span>
-                    <% } %>
-                </div>
+                  <span>&bull;</span>
+                  <span>
+                    <%= paxAdult %> Adult<%= paxAdult> 1 ? 's' : '' %> <%= paxChild> 0 ? `, ${paxChild} Child${paxChild
+                          > 1 ? 'ren' : ''}` : '' %>
+                  </span>
+              </div>
 
-                <% if (dayInfo.title) { %>
-                  <div class="day-text-block">
-                    <strong>
-                      <%= dayInfo.title %>
-                    </strong>
+              <div class="hero-dates">
+                <%= itineraryDetails.startDate %> &nbsp;&rarr;&nbsp; <%= itineraryDetails.endDate %>
+              </div>
+            </div>
+          </section>
+
+          <!-- EMOTIONAL GREETING -->
+          <section class="greeting-section">
+            <% const clientName=itineraryDetails.user?.firstName || 'Valued Traveler' ; %>
+              <h3 class="greeting-text">"Dear <%= clientName %>, here is your customized journey."</h3>
+              <p class="greeting-subtext">Experience the best of <%= destText %>
+              </p>
+          </section>
+
+          <!-- ITINERARY DAYS -->
+          <section class="content-section">
+            <h2 class="section-title">Your Daily Experience</h2>
+
+            <% if (dayWiseBuildItems && Object.keys(dayWiseBuildItems).length> 0) { %>
+              <% Object.entries(dayWiseBuildItems).forEach(function(entry, index) { var dayLabel=entry[0]; var
+                value=entry[1]; var data=value.data || []; var dayInfo=value.dayInfo || {}; %>
+                <div class="day-card">
+                  <div class="day-header">
+                    <span class="day-badge">Day <%= index + 1 %></span>
+                    <span class="day-label">
+                      <%= dayLabel %>
+                        <%= dayInfo.year ? `, ${dayInfo.year}` : '' %>
+                    </span>
                   </div>
-                  <% } %>
-                    <% if (dayInfo.description) { %>
-                      <div class="day-description"><%- dayInfo.description %></div>
+
+                  <div class="day-body">
+                    <% if (dayInfo.title || dayInfo.description) { %>
+                      <div class="day-desc-block">
+                        <% if (dayInfo.title) { %>
+                          <h4 class="day-title">
+                            <%= dayInfo.title %>
+                          </h4>
+                          <% } %>
+                            <% if (dayInfo.description) { %>
+                              <div class="day-desc"><%- dayInfo.description %></div>
+                              <% } %>
+                      </div>
                       <% } %>
 
                         <div class="services-list">
                           <% data.forEach(function(item) { %>
                             <div class="service-card">
-                              <span class="service-icon-badge">
-                                <%= item.service || "" %>
-                              </span>
+                              <img src="<%= item.image || '/fallback.jpg' %>" alt="Service" class="service-image"
+                                onerror="this.onerror=null; this.src='/uploads/defaultLogo.png';">
 
-                              <div class="service-image-wrapper">
-                                <img src="<%= item.image || '/fallback.jpg' %>" alt="<%= item.name || 'Service' %>"
-                                  class="service-image" />
-                              </div>
-
-                              <div class="service-content">
-                                <div>
-                                  <h1 class="service-title">
+                              <div class="service-details">
+                                <div class="service-header">
+                                  <h5 class="service-title">
                                     <%= item.name %>
-                                  </h1>
-                                  <div class="service-meta">
-                                    <% if (item.date) { %>
-                                      <span style="color: #2563eb">
-                                        <%= item.date %>
-                                      </span>
-                                      <% } %>
-                                        <% if (item.date && item.service) { %>
-                                          <span>|</span>
-                                          <% } %>
-                                            <% if (item.service) { %>
-                                              <span class="service-pill">
-                                                <%= item.service %>
-                                              </span>
-                                              <% } %>
-                                  </div>
+                                  </h5>
+                                  <% if (item.service) { %>
+                                    <span class="service-type-badge">
+                                      <%= item.service %>
+                                    </span>
+                                    <% } %>
                                 </div>
 
-                                <% if (item.service==='flight' ) { %>
-                                  <div class="flight-box">
-                                    <div class="flight-route">
-                                      <div class="flight-route-row">
-                                        <div class="flight-time-col">
-                                          <span class="flight-time-main">
+                                <% if (item.date) { %>
+                                  <div class="service-time">
+                                    <%= item.date %>
+                                  </div>
+                                  <% } %>
+
+                                    <!-- Flight Specific Rendering -->
+                                    <% if (item.service==='flight' ) { %>
+                                      <div class="flight-route">
+                                        <!-- Departure Node -->
+                                        <div class="flight-node">
+                                          <span class="flight-time">
                                             <%= item.start || '--:--' %>
                                           </span>
-                                          <span class="flight-time-label">Dep</span>
+                                          <span class="flight-lbl">Departure</span>
                                         </div>
-                                        <div class="flight-middle">
-                                          <% if (item.duration) { %>
-                                            <span class="flight-duration">
+
+                                        <!-- Path Connecter -->
+                                        <div class="flight-path">
+                                          <div class="flight-path-line"></div>
+                                          <span class="flight-path-icon">&#9992;</span>
+                                          <% if(item.duration) { %>
+                                            <br /><span class="flight-duration">
                                               <%= item.duration %>
                                             </span>
                                             <% } %>
-                                              <div class="flight-line"></div>
-                                              <span class="flight-type">DIRECT</span>
                                         </div>
-                                        <div class="flight-time-col">
-                                          <span class="flight-time-main">
+
+                                        <!-- Arrival Node -->
+                                        <div class="flight-node">
+                                          <span class="flight-time">
                                             <%= item.end || '--:--' %>
                                           </span>
-                                          <span class="flight-time-label">Arr</span>
+                                          <span class="flight-lbl">Arrival</span>
                                         </div>
                                       </div>
-                                    </div>
-                                  </div>
-                                  <% } else { %>
-                                    <div class="service-description">
-                                      <%- item.description || 'No additional details available.' %>
-                                    </div>
-                                    <% } %>
+                                      <% } else { %>
+                                        <div class="service-desc">
+                                          <!-- Rendering HTML from rich text -->
+                                          <%- item.description || 'Details included.' %>
+                                        </div>
+                                        <% } %>
                               </div>
                             </div>
                             <% }); %>
                         </div>
+                  </div>
+                </div>
+                <% }); %>
+                  <% } else { %>
+                    <p style="text-align:center; color: var(--text-gray);">Itinerary details are being crafted.</p>
+                    <% } %>
+          </section>
+
+          <!-- PRICING SUMMARY -->
+          <% if (!_hidePrice && itineraryDetails.priceDetails) { %>
+            <div class="pricing-wrapper">
+              <div class="pricing-info">
+                <p class="pricing-label">Total Investment</p>
+                <h2 class="pricing-amount">₹ <%= (Number(itineraryDetails.priceDetails.finalPrice) ||
+                    0).toLocaleString('en-IN') %>
+                </h2>
+                <p class="pricing-details">
+                  Price for <%= paxAdult %> Adult<%= paxAdult> 1 ? 's' : '' %> <%= paxChild> 0 ? `& ${paxChild}
+                        Child${paxChild > 1 ? 'ren' : ''}` : '' %><br>
+                        Includes Taxes: ₹ <%= (Number(itineraryDetails.priceDetails.totalTax) ||
+                          0).toLocaleString('en-IN') %>
+                </p>
               </div>
-              <% }); %>
-          </div>
-          <% } else { %>
-            <p>No itinerary build data available.</p>
-            <% } %>
-      </section>
 
-      <section class="card">
-        <% if (itineraryDetails.packageTerms && itineraryDetails.packageTerms.length> 0) { %>
-          <div class="terms-container">
-            <% itineraryDetails.packageTerms.forEach(function(term) { %>
-              <div class="term-card">
-                <h3 class="term-title">
-                  <%= term.title %>
-                </h3>
-                <div><%- term.description %></div>
-              </div>
-              <% }); %>
-          </div>
-          <% } else { %>
-            <p>No tips available.</p>
-            <% } %>
-      </section>
-
-      <section class="card footer-card">
-        <div class="admin-header">
-          <div class="admin-avatar">
-            <% var adminUser=itineraryDetails.user || {}; var adminInitial=(adminUser.firstName &&
-              adminUser.firstName[0]) || 'T' ; %>
-              <%= adminInitial %>
-          </div>
-          <div>
-            <h3 class="admin-name">Travool Admin</h3>
-            <p class="admin-company">Tripocio</p>
-          </div>
-        </div>
-
-        <div class="contact-grid">
-          <div>
-            <p class="contact-label">Email Address</p>
-            <p class="contact-value">
-              <%= (adminUser.email) || 'Not Provided' %>
-            </p>
-          </div>
-          <div>
-            <p class="contact-label">Phone Number</p>
-            <p class="contact-value">
-              <%= (adminUser.mobile) || 'Not Provided' %>
-            </p>
-          </div>
-        </div>
-
-        <div class="contact-grid"></div>
-
-        <% if (!_hidePrice) { %>
-          <div class="footer-total">
-            <div>
-              <p class="footer-total-title">Total Price</p>
-              <p class="footer-total-sub">Incl. of all taxes</p>
+              <% if (Number(itineraryDetails.priceDetails.totalDiscount)> 0) { %>
+                <div class="pricing-savings">
+                  <p class="savings-label">Green Savings</p>
+                  <p class="savings-amount">₹ <%=
+                      (Number(itineraryDetails.priceDetails.totalDiscount)).toLocaleString('en-IN') %>
+                  </p>
+                </div>
+                <% } %>
             </div>
-            <p class="footer-total-price">
-              ₹ <%= (Number(itineraryDetails.priceDetails?.finalPrice) || 0).toLocaleString('en-IN') %>
-            </p>
-          </div>
-          <% } %>
-      </section>
-    </main>
+            <% } %>
+
+              <!-- TERMS & CONDITIONS -->
+              <% if (itineraryDetails.packageTerms && itineraryDetails.packageTerms.length> 0) { %>
+                <section class="terms-section">
+                  <h2 class="section-title" style="font-size: 24px; text-align:center; margin-bottom: 24px;">Important
+                    Information</h2>
+                  <div class="terms-grid">
+                    <% itineraryDetails.packageTerms.forEach(function(term) { %>
+                      <div class="term-box">
+                        <h3 class="term-title">
+                          <%= term.title %>
+                        </h3>
+                        <div class="term-content"><%- term.description %></div>
+                      </div>
+                      <% }); %>
+                  </div>
+                </section>
+                <% } %>
+
+                  <!-- FOOTER -->
+                  <footer class="footer">
+                    <h3 class="footer-closing">"We look forward to crafting your journey."</h3>
+
+                    <div class="footer-contact-grid">
+                      <div class="f-contact-item">
+                        <span class="f-contact-lbl">Your Travel Expert</span>
+                        <p class="f-contact-val">
+                          <%= itineraryDetails.user?.firstName || 'Travel Consultant' %>
+                            <%= itineraryDetails.user?.lastName || '' %>
+                        </p>
+                      </div>
+                      <div class="f-contact-item">
+                        <span class="f-contact-lbl">Email</span>
+                        <p class="f-contact-val">
+                          <%= companyDetails.companyEmail %>
+                        </p>
+                      </div>
+                      <div class="f-contact-item">
+                        <span class="f-contact-lbl">Phone</span>
+                        <p class="f-contact-val">
+                          <%= companyDetails.companyPhone %>
+                        </p>
+                      </div>
+                      <% if (companyDetails.companyGst) { %>
+                        <div class="f-contact-item">
+                          <span class="f-contact-lbl">GST No.</span>
+                          <p class="f-contact-val">
+                            <%= companyDetails.companyGst %>
+                          </p>
+                        </div>
+                        <% } %>
+                    </div>
+                  </footer>
+
+        </div>
 </body>
 
-</html> -->
+</html>

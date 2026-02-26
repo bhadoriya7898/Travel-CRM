@@ -1,9 +1,57 @@
 import ModalContainer from "./ui/ModalContainer";
-import logo from "../assets/images/logo.png";
 import { toWord } from "../utils/OtherUtils";
 import html2pdf from "html2pdf.js";
+import { useEffect, useState } from "react";
+import axiosInstance from "../utils/axiosInstance";
 
 const InvoiceModal = ({ isOpen, onClose, invoiceData }) => {
+  const [branchDetails, setBranchDetails] = useState(null);
+  const [defaultSettings, setDefaultSettings] = useState(null);
+  const [orgDetails, setOrgDetails] = useState(null);
+  const [isLoadingSettings, setIsLoadingSettings] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen || !invoiceData?.branchId) return;
+
+    const fetchBranchConfig = async () => {
+      setIsLoadingSettings(true);
+      try {
+        const [configRes, branchesRes, orgRes] = await Promise.all([
+          axiosInstance.get("/default-settings/get"),
+          axiosInstance.get("/branches/get"),
+          axiosInstance.get("/organisation-settings/get"),
+        ]);
+
+        if (configRes.data?.defaultSettings) {
+          const match = configRes.data.defaultSettings.find(
+            (s) => s.branch?._id?.toString() === invoiceData.branchId?.toString() || s.branch?.toString() === invoiceData.branchId?.toString()
+          );
+          setDefaultSettings(match || null);
+        }
+
+        if (branchesRes.data?.branches) {
+          const matchBranch = branchesRes.data.branches.find(
+            (b) => b._id?.toString() === invoiceData.branchId?.toString()
+          );
+          setBranchDetails(matchBranch || null);
+        }
+
+        if (orgRes.data?.organisationSettings?.length > 0) {
+          // Some setups have multiple organizations by branch, or just one root org
+          const matchedOrg = orgRes.data.organisationSettings.find(
+            (org) => org.branch?._id?.toString() === invoiceData.branchId?.toString()
+          );
+          setOrgDetails(matchedOrg || orgRes.data.organisationSettings[0]);
+        }
+      } catch (err) {
+        console.error("Failed fetching dynamic invoice settings:", err);
+      } finally {
+        setIsLoadingSettings(false);
+      }
+    };
+
+    fetchBranchConfig();
+  }, [isOpen, invoiceData?.branchId]);
   if (!isOpen || !invoiceData) return null;
 
   const handleDownload = () => {
@@ -72,14 +120,31 @@ const InvoiceModal = ({ isOpen, onClose, invoiceData }) => {
         {/* Company Header */}
         <div className="border border-black p-4 flex justify-between">
           <div>
-            <img src={logo} alt="logo" className="w-36 mb-2" />
-            <p>{companyAddress}</p>
-            <p>Email: {companyEmail}</p>
-            <p>GSTIN: {companyGst}</p>
+            {(invoiceData?.companyLogo || defaultSettings?.itineraryLogo) ? (
+              <img
+                src={invoiceData?.companyLogo || defaultSettings?.itineraryLogo}
+                alt="Company Logo"
+                className="w-36 mb-2 object-contain max-h-16"
+                crossOrigin="anonymous"
+              />
+            ) : (
+              <h1 className="text-2xl font-bold mb-2">
+                {invoiceData?.companyName || branchDetails?.name || orgDetails?.name || "Company Name"}
+              </h1>
+            )}
+            <p className="max-w-[300px] text-sm text-gray-800">
+              {branchDetails?.address || orgDetails?.address || invoiceData?.companyAddress}
+            </p>
+            <p className="text-sm text-gray-800">Email: {branchDetails?.email || orgDetails?.email || invoiceData?.companyEmail}</p>
+            {(branchDetails?.mobile || orgDetails?.mobile || invoiceData?.companyPhone) && (
+              <p className="text-sm text-gray-800">Phone: {branchDetails?.mobile || orgDetails?.mobile || invoiceData?.companyPhone}</p>
+            )}
+            <p className="text-sm text-gray-800">GSTIN: {branchDetails?.gstNumber || orgDetails?.gstn || invoiceData?.companyGst}</p>
           </div>
 
           <div className="text-right font-semibold">
             Original for Recipient
+            {isLoadingSettings && <p className="text-xs text-gray-400 font-normal mt-2 no-print">Loading fresh details...</p>}
           </div>
         </div>
 
@@ -166,7 +231,7 @@ const InvoiceModal = ({ isOpen, onClose, invoiceData }) => {
           </div>
 
           <div className="text-right">
-            <p className="font-semibold">For Company Name</p>
+            <p className="font-semibold">For {invoiceData?.companyName || branchDetails?.name || orgDetails?.name || "Company"}</p>
             <br /><br /><br />
             <p>Authorised Signatory</p>
           </div>

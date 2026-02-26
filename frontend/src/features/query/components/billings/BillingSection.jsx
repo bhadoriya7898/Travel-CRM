@@ -153,11 +153,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
     const invoiceNo = generateInvoiceId();
 
     return {
-      companyName: "Tripocio",
-      companyAddress:
-        "1206-A, Skye Corporate Park, AB Rd, opp. Shalimar Township, Near Dewas Naka, Indore, Madhya Pradesh 452001",
-      companyGst: "23AAHCT1188Q1ZS",
-      companyEmail: "info@tripocio.com",
+      branchId: queryDetails?.branch?._id || queryDetails?.branch || null,
       buyerName: queryDetails?.customerName || "Buyer",
       buyerAddress: queryDetails?.customerAddress || "",
       invoiceNo,
@@ -273,12 +269,12 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
     { key: "paymentId", label: "Payment ID" },
     { key: "transactionId", label: "Trans. ID" },
     { key: "type", label: "Type" },
-    { key: "amount", label: "Amount" },
+    { key: "amount", label: "Amount", align: "right", isNumeric: true },
     { key: "paymentDate", label: "Payment Date" },
     { key: "status", label: "Status" },
-    { key: "convenienceFee", label: "Convenience Fee" },
-    { key: "receipt", label: "Receipt" },
-    { key: "action", label: "Action" },
+    { key: "convenienceFee", label: "Convenience Fee", align: "right", isNumeric: true },
+    { key: "receipt", label: "Receipt", align: "center" },
+    { key: "action", label: "Action", align: "center", width: "220px", minWidth: "220px" },
   ];
 
   useEffect(() => {
@@ -354,7 +350,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
-                  className="text-sm text-text-primary align-middle px-2 py-2 break-words text-center"
+                  className={`text-sm text-text-primary align-middle px-3 py-2 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'} ${col.className || ''}`}
                 >
                   {col.key === "status" ? (
                     row.status && (
@@ -379,7 +375,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
                     </button>
                   ) : col.key === "action" ? (
                     row.status ? (
-                      <div className="flex items-center justify-center gap-2 w-full">
+                      <div className="flex items-center justify-center gap-2">
                         {row.status === "scheduled" && (
                           <Button
                             onClick={() => {

@@ -1,2 +1,50 @@
 @import "tailwindcss";
 
+@layer components {
+
+  /* Global CSS Table Fixes */
+  .global-table {
+    @apply w-full table-fixed border-collapse;
+  }
+
+  .global-table table {
+    @apply w-full table-fixed border-collapse;
+  }
+
+  .global-table th,
+  .global-table td {
+    @apply px-4 py-3 align-middle overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+
+  /* Default Alignments */
+  .global-table th {
+    @apply text-left;
+  }
+
+  .global-table td {
+    @apply text-left;
+  }
+
+  /* Structural Rules for stability */
+  .global-table tr {
+    @apply w-full;
+  }
+
+  /* Global Responsive Resets */
+  .responsive-container {
+    @apply w-full max-w-full overflow-x-hidden;
+  }
+
+  /* Force fixed-width generic containers to shrink on mobile */
+  input,
+  select,
+  textarea {
+    @apply max-w-full;
+  }
+}
+
+@layer utilities {
+  .fluid-w {
+    @apply w-full md:w-auto overflow-hidden text-ellipsis;
+  }
+}

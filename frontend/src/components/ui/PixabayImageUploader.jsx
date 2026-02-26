@@ -3,7 +3,7 @@ import axiosInstance from "../../utils/axiosInstance";
 import { useDebounce } from "use-debounce";
 import Loader from "../minorComponent/Loader";
 
-const PixabayImageUploader = ({ setSelectedImage = () => {} }) => {
+const PixabayImageUploader = ({ setSelectedImage = () => { } }) => {
   const [images, setImages] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [term] = useDebounce(searchTerm, 500);
@@ -44,7 +44,7 @@ const PixabayImageUploader = ({ setSelectedImage = () => {} }) => {
       {loading ? (
         <Loader />
       ) : images.length > 0 ? (
-        <ul className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {images.map(({ previewURL, id }) => (
             <ImageCard
               onSelect={() => setSelectedImage(previewURL)}

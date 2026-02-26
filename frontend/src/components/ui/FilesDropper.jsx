@@ -69,9 +69,9 @@ const FileDropper = ({
 
       <div
         className="rounded-xl p-6 bg-primary/10 text-center cursor-pointer"
-        // onClick={() => fileInputRef.current && fileInputRef.current.click()} // ✅ safe check
-        // onDragOver={(e) => e.preventDefault()}
-        // onDrop={onDrop}
+      // onClick={() => fileInputRef.current && fileInputRef.current.click()} // ✅ safe check
+      // onDragOver={(e) => e.preventDefault()}
+      // onDrop={onDrop}
       >
         {/* Hidden input */}
         <input
@@ -109,7 +109,7 @@ const FileDropper = ({
 
         {/* ✅ Image Preview Section */}
         {files && (
-          <div className="mt-4 grid grid-cols-3 gap-4">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {Array.isArray(files) ? (
               files.map((f, index) => (
                 <div
