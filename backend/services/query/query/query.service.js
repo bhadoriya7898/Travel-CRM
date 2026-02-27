@@ -210,7 +210,7 @@ export const recomputeQueryStatusOnPayments = async (query, SalesTarget) => {
   const proposalFound = query.proposals.find(({ confirmed }) => confirmed);
   if (
     proposalFound &&
-    totalPaidAmount >= proposalFound.itinerary.priceDetails.finalPrice
+    totalPaidAmount > 0
   ) {
     query.status = "confirmed";
     const assignUsers = query.assignTo || [];

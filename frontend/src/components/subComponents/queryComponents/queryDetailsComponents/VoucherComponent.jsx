@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
 import Button from "../../../ui/Button";
 import TextAreaBox from "../../../ui/TextAreaBox";
 import InputBox from "../../../ui/InputBox";
@@ -24,6 +25,7 @@ const AddVoucher = ({
   roomTypes,
   transferModes,
 }) => {
+  const { user } = useSelector((state) => state.auth);
   // ... (inside AddVoucher)
 
   const {
@@ -62,16 +64,17 @@ const AddVoucher = ({
     setValue("leadPaxName", fullName);
     const clientName = `${queryDetails?.firstName || ""} ${queryDetails?.lastName || ""}`.trim();
 
-    setValue(
-      "title",
-      `Dear ${clientName},
-
-Thank you for choosing Tripocio!
-We are delighted to confirm your reservation as follows:`
-    );
-
     // Fetch Dropdown Data
     const fetchData = async () => {
+      const companyName = user?.companyData?.name || user?.company?.name || user?.branch?.company?.name || "our company";
+      
+      setValue(
+        "title",
+        `Dear ${clientName},
+
+Thank you for choosing ${companyName}!
+We are delighted to confirm your reservation as follows:`
+      );
       try {
         const branchId = queryDetails?.branch?._id || queryDetails?.branch;
 
@@ -707,7 +710,9 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
   );
 };
 
-const ViewVoucher = ({ onClose, voucher }) => {
+const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
+  const { user } = useSelector((state) => state.auth);
+  
   if (!voucher) return null;
 
   const handlePrint = () => {
@@ -729,9 +734,18 @@ const ViewVoucher = ({ onClose, voucher }) => {
         {/* Company Logo */}
         <div className="flex justify-center">
           <img
-            src={logo}   //
+            src={
+              itineraryLogo ||
+              voucher?.hotel?.supplier?.company?.companyLogo ||
+              user?.company?.companyLogo ||
+              user?.branch?.company?.companyLogo ||
+              logo
+            }
             alt="Company Logo"
-            className="w-[200px]"
+            className="w-[200px] object-contain max-h-[100px]"
+            onError={(e) => {
+              e.target.src = logo;
+            }}
           />
         </div>
 
@@ -846,6 +860,21 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
   const [editVoucher, setEditVoucher] = useState(false);
   const [viewVoucher, setViewVoucher] = useState(false);
   const [selectedVoucher, setSelectedVoucher] = useState({});
+  const [defaultSettings, setDefaultSettings] = useState(null);
+
+  useEffect(() => {
+    const fetchDefaultSettings = async () => {
+      try {
+        const res = await axiosInstance.get("/default-settings/get");
+        if (res.data?.success && res.data?.defaultSettings?.length > 0) {
+          setDefaultSettings(res.data.defaultSettings[0]);
+        }
+      } catch (error) {
+        console.error("Failed to fetch default settings:", error);
+      }
+    };
+    fetchDefaultSettings();
+  }, []);
 
   return (
     <div className="w-full flex flex-col gap-[20px]">
@@ -1034,6 +1063,7 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
           onClose={() => setViewVoucher(false)}
           queryDetails={queryDetails}
           voucher={selectedVoucher} // pass full voucher object here
+          itineraryLogo={defaultSettings?.itineraryLogo}
         />
       )}
     </div>
