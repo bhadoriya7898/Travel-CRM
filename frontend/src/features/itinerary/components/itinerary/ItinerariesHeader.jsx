@@ -9,34 +9,39 @@ const ItinerariesHeader = ({
   setSelectedBranch,
   onCreate,
 }) => (
-  <div className="flex flex-row justify-between w-full flex-wrap gap-[20px]">
-    <h1 className="text-text-primary font-medium font-outfit text-[32px]">
+  <div className="w-full flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+
+    {/* Title */}
+    <h1 className="text-text-primary font-medium font-outfit text-2xl sm:text-3xl">
       Itineraries
     </h1>
 
-    <span className="w-[296px] h-[40px] md:flex items-center flex-row border-1 border-border-color rounded-[10px]">
-      <span className="pr-[11px]">
-        <CiSearch className="size-[24px]" />
-      </span>
+    {/* Search */}
+    <div className="w-full sm:w-[300px] lg:w-[350px] flex items-center border border-border-color rounded-lg px-3 py-2 bg-white">
+      <CiSearch className="size-5 text-text-secondary shrink-0" />
       <input
-        className="h-full w-full decoration-0 border-none outline-none"
+        className="ml-2 w-full bg-transparent outline-none text-sm sm:text-base"
         type="text"
         placeholder="Search By Name"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
-    </span>
+    </div>
 
-    <span className="flex flex-row gap-[20px]">
+    {/* Right Controls */}
+    <div className="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
       <BranchSelector
-        className="!w-[200px]"
+        className="w-full sm:w-[200px]"
         setSelectedBranch={setSelectedBranch}
         selectedBranch={selectedBranch}
       />
-      <Button onClick={onCreate} className="bg-primary text-white">
+      <Button
+        onClick={onCreate}
+        className="bg-primary text-white w-full sm:w-auto"
+      >
         Create Itinerary
       </Button>
-    </span>
+    </div>
   </div>
 );
 

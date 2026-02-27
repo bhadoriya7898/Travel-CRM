@@ -148,8 +148,8 @@ const Header = ({ toggleMaximize }) => {
                           setOpen(false);
                         }}
                         className={`flex items-center rounded-[10px] gap-[10px] px-4 py-2 cursor-pointer transition-colors ${searchCategory === option.value
-                            ? "bg-primary text-white"
-                            : "hover:bg-gray-100"
+                          ? "bg-primary text-white"
+                          : "hover:bg-gray-100"
                           }`}
                       >
                         {option.icon}

@@ -1,16 +1,9 @@
 import TableLayout from "../../../layout/TableLayout";
 
 const ClientFollowupsTable = ({ followups }) => (
-  <div className="flex flex-col bg-white p-[10px] rounded-[20px]">
+  <div className="flex flex-col bg-white p-[10px] rounded-[20px] min-w-0">
     <h2 className="text-lg font-semibold mb-3">Followups</h2>
-    <TableLayout
-      columns={[
-        { label: "Details", key: "description" },
-        { label: "Reminder", key: "reminderDate" },
-        { label: "Status", key: "status" },
-        { label: "Assigned", key: "assignedTo" },
-      ]}
-    >
+    <TableLayout columns={[ { label: "Details", key: "description" }, { label: "Reminder", key: "reminderDate" }, { label: "Status", key: "status" }, { label: "Assigned", key: "assignedTo" }, ]} >
       {followups?.map((row, idx) => (
         <tr key={idx}>
           <td>{row?.description}</td>

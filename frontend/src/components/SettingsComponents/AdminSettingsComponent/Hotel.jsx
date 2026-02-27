@@ -97,7 +97,7 @@ const Hotel = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col  gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white min-w-0">
         <AdminSettingHeader
           title="Hotel"
           searchQuery={searchQuery}
@@ -115,7 +115,7 @@ const Hotel = () => {
         <div>
           <TableLayout columns={tbColumns}>
             {currentData?.map((row) => (
-              <tr key={row.id} className="h-[30px]  rounded-lg ">
+              <tr key={row.id} className="h-[30px] rounded-lg">
                 {tbColumns.map((col) => (
                   <td
                     key={col.key}
@@ -124,16 +124,12 @@ const Hotel = () => {
                     {/* Conditional rendering */}
                     {col.key === "status" ? (
                       <Button
-                        className={`!py-[5px]  ${
-                          row.status === "active"
-                            ? "bg-primary text-white"
-                            : "bg-primary/50 text-white"
-                        }`}
+                        className={`!py-[5px] ${ row.status === "active" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                       >
                         {row.status}
                       </Button>
                     ) : col.key === "Icon" ? (
-                      <span className="flex flex-row gap-[3px] ">
+                      <span className="flex flex-row gap-[3px] min-w-0">
                         <img
                           className="h-[26px] w-[26px] rounded-[5px] border-1 border-border-color"
                           src={row.image}
@@ -141,7 +137,7 @@ const Hotel = () => {
                         />
                       </span>
                     ) : col.key === "category" ? (
-                      <span className="flex flex-row gap-[3px] ">
+                      <span className="flex flex-row gap-[3px] min-w-0">
                         {Array.from({ length: row[col.key] }, (_, i) => (
                           <FaStar key={i} className="text-[#B6CE00]" />
                         ))}

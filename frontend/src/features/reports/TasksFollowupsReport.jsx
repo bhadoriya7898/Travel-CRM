@@ -47,28 +47,31 @@ const TasksFollowupsReport = () => {
 
   return (
     <>
-      <section className="flex w-full flex-col gap-[35px] rounded-[20px] border border-border-color p-[20px] bg-white">
-        <TasksFollowupsHeader
+      <div className="w-full flex flex-col gap-6">
+        <section className="w-full min-w-0 flex flex-col gap-6 rounded-2xl border border-border-color bg-white p-4 sm:p-6">          <TasksFollowupsHeader
           selectedBranch={selectedBranch}
           setSelectedBranch={setSelectedBranch}
         />
 
-        <TasksFollowupsFilters
-          register={register}
-          handleSubmit={handleSubmit}
-          reset={reset}
-          isSubmitting={isSubmitting}
-          onSubmit={onFormSubmit}
-          tableColumns={tableColumns}
-          currentData={currentData}
-          summaryForExcel={summaryForExcel}
-          fetchFollowupReport={fetchFollowupReport}
-        />
+          <TasksFollowupsFilters
+            register={register}
+            handleSubmit={handleSubmit}
+            reset={reset}
+            isSubmitting={isSubmitting}
+            onSubmit={onFormSubmit}
+            tableColumns={tableColumns}
+            currentData={currentData}
+            summaryForExcel={summaryForExcel}
+            fetchFollowupReport={fetchFollowupReport}
+          />
 
-        <TasksFollowupsStats stats={stats} />
+          <TasksFollowupsStats stats={stats} />
 
-        <TasksFollowupsTable rows={currentData} columns={tableColumns} />
-      </section>
+          <TasksFollowupsTable rows={currentData} columns={tableColumns} />
+        </section>
+
+      </div>
+
 
       <TablePagination
         currentPage={currentPage}

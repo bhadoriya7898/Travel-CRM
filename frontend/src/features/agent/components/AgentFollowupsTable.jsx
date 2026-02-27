@@ -1,17 +1,9 @@
 import TableLayout from "../../../layout/TableLayout";
 
 const AgentFollowupsTable = ({ followups }) => (
-  <div className="flex flex-col bg-white p-[10px] rounded-[20px]">
+  <div className="flex flex-col bg-white p-[10px] rounded-[20px] min-w-0">
     <h2 className="text-lg font-semibold mb-3">Followup&apos;s</h2>
-    <TableLayout
-      columns={[
-        { label: "Query ID", key: "id" },
-        { label: "Details", key: "detail" },
-        { label: "Reminder", key: "reminder" },
-        { label: "Status", key: "status" },
-        { label: "Assigned", key: "assigned" },
-      ]}
-    >
+    <TableLayout columns={[ { label: "Query ID", key: "id" }, { label: "Details", key: "detail" }, { label: "Reminder", key: "reminder" }, { label: "Status", key: "status" }, { label: "Assigned", key: "assigned" }, ]} >
       {followups?.length > 0 ? (
         followups.map((row, idx) => (
           <tr key={idx}>

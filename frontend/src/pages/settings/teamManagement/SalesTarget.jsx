@@ -171,7 +171,7 @@ const SalesTarget = () => {
 
   return (
     <>
-      <div className="flex flex-wrap w-full justify-between items-center mb-4 gap-[20px]">
+      <div className="flex flex-wrap w-full justify-between items-center mb-4 gap-[20px] min-w-0">
         <h1 className="font-outfit font-semibold text-[24px] text-text-primary">
           Update Sales Target - {`${userData?.firstName} ${userData?.lastName}`}
         </h1>
@@ -189,7 +189,7 @@ const SalesTarget = () => {
       <form onSubmit={handleSubmit(onFormSubmit)}>
         <TableLayout columns={tbColumns}>
           {salesData?.map((row, i) => (
-            <tr key={row.id} className="h-[30px]  rounded-lg capitallise">
+            <tr key={row.id} className="h-[30px] rounded-lg capitallise">
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
@@ -224,9 +224,9 @@ const SalesTarget = () => {
                   ) : col.key === "achieved" ? (
                     <h1>{row?.achieved}%</h1>
                   ) : col.key === "progress" ? (
-                    <div className="w-[100px] bg-gray-500/20 h-4 rounded-[20px] ">
+                    <div className="w-[100px] bg-gray-500/20 h-4 rounded-[20px]">
                       <div
-                        className="bg-primary  rounded-[20px]  text-center h-full"
+                        className="bg-primary rounded-[20px] text-center h-full"
                         style={{ width: `${row?.achieved}%` }}
                       ></div>
                     </div>
@@ -238,7 +238,7 @@ const SalesTarget = () => {
             </tr>
           ))}
 
-          <tr className="h-[30px] font-bold ">
+          <tr className="h-[30px] font-bold">
             {tbColumns?.map((col) => (
               <td key={col.key} className="text-sm text-text-primary align-top">
                 {col.key === "targetAmount"
@@ -260,7 +260,7 @@ const SalesTarget = () => {
           </tr>
         </TableLayout>
 
-        <div className="flex w-full justify-end gap-[20px] mt-[40px]">
+        <div className="flex w-full justify-end gap-[20px] mt-[40px] min-w-0">
           <Button className="">Cancle</Button>
           <Button
             loading={isSubmitting}

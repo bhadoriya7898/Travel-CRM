@@ -61,17 +61,17 @@ const AddTransfer = ({ onChange, branch, reFetchDetails }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px] min-w-0"
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Add Transfer
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+        <div className="flex flex-col gap-[22px] w-full min-w-0">
+          <span className="w-full flex flex-row gap-[22px] justify-between min-w-0">
             <InputBox
               id="name"
               label="Transfer Name"
@@ -119,7 +119,7 @@ const AddTransfer = ({ onChange, branch, reFetchDetails }) => {
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px]">
+        <div className="flex justify-end w-full gap-[10px] min-w-0">
           <Button
             onClick={onChange}
             className="border-1 border-border-color !w-[50%] justify-center"
@@ -189,17 +189,17 @@ useEffect(() => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px] min-w-0"
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Edit Transfer
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+        <div className="flex flex-col gap-[22px] w-full min-w-0">
+          <span className="w-full flex flex-row gap-[22px] justify-between min-w-0">
             <InputBox
               id="name"
               label="Transfer Name"
@@ -247,7 +247,7 @@ useEffect(() => {
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px]">
+        <div className="flex justify-end w-full gap-[10px] min-w-0">
           <Button
             onClick={onChange}
             className="border-1 border-border-color !w-[50%] justify-center"
@@ -354,21 +354,21 @@ const UpdateTransferPrice = ({
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="bg-white rounded-[40px] p-[20px] flex flex-col flex-wrap gap-[59px]"
+        className="bg-white rounded-[40px] p-[20px] flex flex-col flex-wrap gap-[59px] min-w-0"
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Update Price
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
+        <div className="flex flex-col gap-[22px] w-full min-w-0">
           <h1 className="text-[24px] font-medium text-text-primary">
             {defaultData.name}
           </h1>
 
-          <span className="w-full flex flex-row flex-wrap gap-[22px]">
+          <span className="w-full flex flex-row flex-wrap gap-[22px] min-w-0">
             <InputBox
               id="fromDate"
               label="From Date"
@@ -480,13 +480,9 @@ const UpdateTransferPrice = ({
           </span>
         </div>
 
-        <div className="flex flex-wrap w-full">
+        <div className="flex flex-wrap w-full min-w-0">
           <div className="w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <TableLayout
-              columns={tbColumns}
-              className="w-full"
-              variant="modern"
-            >
+            <TableLayout columns={tbColumns} className="w-full" variant="modern" >
               {defaultData?.price
                 ?.slice()
                 .reverse()

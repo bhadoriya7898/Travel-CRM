@@ -70,18 +70,17 @@ const Queries = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border border-border-color p-[20px] bg-white">
-        <QueriesHeader
-          onToggleFilter={() => setFilterForm((prev) => !prev)}
-          onAddQuery={() => setAddQuery(true)}
-          filterFormOpen={filterForm}
-        >
-          <BranchSelector
-            className="!w-[200px]"
-            setSelectedBranch={setSelectedBranch}
-            selectedBranch={selectedBranch}
-          />
-        </QueriesHeader>
+      <div className="w-full max-w-full flex flex-col gap-6 sm:gap-8 rounded-2xl border border-border-color p-4 sm:p-6 bg-white overflow-hidden">        <QueriesHeader
+        onToggleFilter={() => setFilterForm((prev) => !prev)}
+        onAddQuery={() => setAddQuery(true)}
+        filterFormOpen={filterForm}
+      >
+        <BranchSelector
+          className="w-full sm:w-[200px]"
+          setSelectedBranch={setSelectedBranch}
+          selectedBranch={selectedBranch}
+        />
+      </QueriesHeader>
 
         <QueriesFilterForm
           watch={watch}

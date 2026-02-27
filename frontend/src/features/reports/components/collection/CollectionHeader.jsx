@@ -1,18 +1,24 @@
+// src/pages/Reports/components/CollectionHeader.jsx
+
 import BranchSelector from "../../../../components/ui/BranchSelector";
 
 const CollectionHeader = ({ selectedBranch, setSelectedBranch }) => (
-  <div className="flex flex-row justify-between w-full flex-wrap gap-[20px]">
-    <h1 className="text-text-primary font-medium font-outfit text-[32px]">
+  <div className="w-full flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+    {/* Title */}
+    <h1 className="text-text-primary font-medium font-outfit text-2xl sm:text-3xl">
       Collection Report
     </h1>
 
-    <span className="flex flex-row gap-[20px]">
+    {/* Branch Selector */}
+    <div className="w-full sm:w-[220px]">
       <BranchSelector
-        className="!w-[200px]"
+        className="w-full"
         setSelectedBranch={setSelectedBranch}
         selectedBranch={selectedBranch}
       />
-    </span>
+    </div>
+
   </div>
 );
 

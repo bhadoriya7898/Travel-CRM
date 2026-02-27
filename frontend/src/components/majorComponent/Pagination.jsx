@@ -168,7 +168,7 @@ const Pagination = ({
           }
           className="border border-border-color rounded-[8px] px-2 py-1 text-sm bg-white"
         >
-          {[5,10, 20, 30, 40, 50].map((size) => (
+          {[5, 10, 20, 30, 40, 50].map((size) => (
             <option key={size} value={size}>
               {size}
             </option>
@@ -196,11 +196,10 @@ const Pagination = ({
             <Button
               key={num}
               onClick={() => onPageChange(num)}
-              className={`min-w-[32px] h-[32px] flex items-center justify-center rounded px-2 ${
-                num === currentPage
+              className={`min-w-[32px] h-[32px] flex items-center justify-center rounded px-2 ${num === currentPage
                   ? "bg-primary text-white font-bold shadow-md"
                   : "bg-gray-100 hover:bg-gray-200 text-text-secondary"
-              }`}
+                }`}
             >
               {num}
             </Button>

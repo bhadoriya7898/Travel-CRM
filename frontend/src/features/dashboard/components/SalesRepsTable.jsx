@@ -9,7 +9,7 @@ const columns = [
 ];
 
 const SalesRepsTable = ({ rows }) => (
-  <div className="flex flex-1 max-w-full sm:max-w-auto sm:min-w-[380px]  flex-col gap-[15px] p-[10px] border-1 border-border-color rounded-[20px]  bg-white">
+  <div className="flex flex-1 max-w-full sm:max-w-auto sm:min-w-[380px] flex-col gap-[15px] p-[10px] border-1 border-border-color rounded-[20px] bg-white min-w-0">
     <h1 className="font-outfit text-[32px] font-medium text-text-primary">
       Sales Reps
     </h1>
@@ -19,7 +19,7 @@ const SalesRepsTable = ({ rows }) => (
           rows.map((row, index) => (
             <tr
               key={`${row.id || row._id || index}`}
-              className="h-[30px]  rounded-lg "
+              className="h-[30px] rounded-lg"
             >
               {columns.map((col) => (
                 <td
@@ -28,11 +28,7 @@ const SalesRepsTable = ({ rows }) => (
                 >
                   {col.key === "status" ? (
                     <Button
-                      className={`!py-[5px]  ${
-                        row.status === "active"
-                          ? "bg-primary text-white"
-                          : "bg-primary/50 text-white"
-                      }`}
+                      className={`!py-[5px] ${ row.status === "active" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                     >
                       {row.status}
                     </Button>
@@ -49,7 +45,7 @@ const SalesRepsTable = ({ rows }) => (
           <tr>
             <td
               colSpan={columns.length}
-              className="text-center text-text-secondary font-medium "
+              className="text-center text-text-secondary font-medium"
             >
               No records found
             </td>

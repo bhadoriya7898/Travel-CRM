@@ -47,16 +47,16 @@ const BranchSetting = () => {
 
   return (
     <>
-      <div className="flex flex-row justify-between w-full flex-wrap gap-[20px]">
+      <div className="flex flex-row justify-between w-full flex-wrap gap-[20px] min-w-0">
         <h1 className="font-outfit font-semibold text-[24px] text-text-primary">
           Branch
         </h1>
-        <span className="w-[296px] h-[40px]    md:flex items-center flex-row   border-1 border-border-color rounded-[10px]">
-          <span className="pr-[11px]  ">
-            <CiSearch className="size-[24px] " />
+        <span className="w-[296px] h-[40px] md:flex items-center flex-row border-1 border-border-color rounded-[10px] min-w-0">
+          <span className="pr-[11px]">
+            <CiSearch className="size-[24px]" />
           </span>
           <input
-            className=" h-full w-full decoration-0 border-none outline-none"
+            className="h-full w-full decoration-0 border-none outline-none"
             type="text"
             placeholder="Search By Name"
           />
@@ -72,7 +72,7 @@ const BranchSetting = () => {
       <div>
         <TableLayout columns={tbColumns}>
           {currentData.map((row) => (
-            <tr key={row._id} className="h-[30px]  rounded-lg capitalize ">
+            <tr key={row._id} className="h-[30px] rounded-lg capitalize">
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
@@ -80,11 +80,7 @@ const BranchSetting = () => {
                 >
                   {col.key === "status" ? (
                     <Button
-                      className={`!py-[5px] capitalize  ${
-                        row.status === "active"
-                          ? "bg-primary text-white"
-                          : "bg-primary/50 text-white"
-                      }`}
+                      className={`!py-[5px] capitalize ${ row.status === "active" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                     >
                       {row.status}
                     </Button>

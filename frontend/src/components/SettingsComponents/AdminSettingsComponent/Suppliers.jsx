@@ -88,7 +88,7 @@ const Suppliers = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col  gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white min-w-0">
         <AdminSettingHeader
           title="Supplier"
           searchQuery={searchQuery}
@@ -105,7 +105,7 @@ const Suppliers = () => {
         <div>
           <TableLayout columns={tbColumns}>
             {currentData?.map((row) => (
-              <tr key={row.id} className="h-[30px]  rounded-lg ">
+              <tr key={row.id} className="h-[30px] rounded-lg">
                 {tbColumns.map((col) => (
                   <td
                     key={col.key}
@@ -113,7 +113,7 @@ const Suppliers = () => {
                   >
                     {/* Conditional rendering */}
                     {col.key === "supplierName" ? (
-                      <span className=" ">
+                      <span className="">
                         {`${row.firstName} ${row.lastName} `}
                       </span>
                     ) : col.key === "createdAt" ? (

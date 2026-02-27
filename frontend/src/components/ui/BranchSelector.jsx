@@ -83,12 +83,13 @@ const BranchSelector = ({
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="border border-border-color rounded-[10px] min-h-[40px] w-full bg-white flex justify-between items-center p-[14px]"
-        >
-          {selectedBranch?.name ||
-            (user?.userType === "superAdmin"
-              ? "Select Company"
-              : "Select Branch")}
+          className="border border-border-color rounded-lg min-h-[40px] w-full bg-white flex justify-between items-center px-3 py-2 text-sm sm:text-base gap-2"        >
+          <span className="truncate text-left flex-1">
+            {selectedBranch?.name ||
+              (user?.userType === "superAdmin"
+                ? "Select Company"
+                : "Select Branch")}
+          </span>
           <FaAngleDown />
         </button>
 
@@ -108,11 +109,10 @@ const BranchSelector = ({
                       dispatch(setActiveCompany(branch._id));
                     }
                   }}
-                  className={`px-4 py-2 rounded cursor-pointer ${
-                    selectedBranch?._id === branch?._id
-                      ? "bg-primary text-white"
-                      : "hover:bg-gray-100"
-                  }`}
+                  className={`px-4 py-2 rounded cursor-pointer ${selectedBranch?._id === branch?._id
+                    ? "bg-primary text-white"
+                    : "hover:bg-gray-100"
+                    }`}
                 >
                   {branch?.name || "Unnamed"}
                 </div>

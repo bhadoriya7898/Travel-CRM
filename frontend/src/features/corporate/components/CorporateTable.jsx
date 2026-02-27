@@ -22,16 +22,12 @@ const CorporateTable = ({ rows }) => {
   return (
     <TableLayout columns={tbColumns}>
       {rows?.map((row) => (
-        <tr key={row._id} className="h-[30px]  rounded-lg ">
+        <tr key={row._id} className="h-[30px] rounded-lg">
           {tbColumns.map((col) => (
             <td key={col.key} className="text-sm text-text-primary align-top">
               {col.key === "status" ? (
                 <Button
-                  className={`!py-[5px]  ${
-                    row.status === "active"
-                      ? "bg-primary text-white"
-                      : "bg-primary/50 text-white"
-                  }`}
+                  className={`!py-[5px] ${ row.status === "active" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                 >
                   {row.status}
                 </Button>

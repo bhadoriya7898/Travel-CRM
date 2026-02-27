@@ -9,7 +9,7 @@ const columns = [
 ];
 
 const TodayToursTable = ({ rows }) => (
-  <div className="flex flex-1 max-w-full sm:max-w-auto sm:min-w-[380px] min-h-[496px] flex-col gap-[15px] p-[10px] border-1 border-border-color rounded-[20px]  bg-white">
+  <div className="flex flex-1 max-w-full sm:max-w-auto sm:min-w-[380px] min-h-[496px] flex-col gap-[15px] p-[10px] border-1 border-border-color rounded-[20px] bg-white min-w-0">
     <h1 className="font-outfit text-[32px] font-medium text-text-primary">
       Today Tours
     </h1>
@@ -17,7 +17,7 @@ const TodayToursTable = ({ rows }) => (
       <TableLayout className="h-full" columns={columns}>
         {rows?.length > 0 ? (
           rows.map((row) => (
-            <tr key={row.id || row._id} className="h-[30px]  rounded-lg ">
+            <tr key={row.id || row._id} className="h-[30px] rounded-lg">
               {columns?.map((col) => (
                 <td
                   key={col.key}
@@ -25,11 +25,7 @@ const TodayToursTable = ({ rows }) => (
                 >
                   {col.key === "status" ? (
                     <Button
-                      className={`!py-[5px]  ${
-                        row.status === "confirmed"
-                          ? "bg-primary text-white"
-                          : "bg-primary/50 text-white"
-                      }`}
+                      className={`!py-[5px] ${ row.status === "confirmed" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                     >
                       {row.status}
                     </Button>
@@ -46,7 +42,7 @@ const TodayToursTable = ({ rows }) => (
           <tr>
             <td
               colSpan={columns.length}
-              className="text-center text-text-secondary font-medium "
+              className="text-center text-text-secondary font-medium"
             >
               No records found
             </td>

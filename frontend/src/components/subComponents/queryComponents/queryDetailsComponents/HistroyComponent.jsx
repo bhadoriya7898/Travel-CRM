@@ -12,10 +12,10 @@ const HistroySection = () => {
   ];
 
   return (
-    <div className="w-full flex flex-col gap-[20px]">
-      <h1 className="font-outfit font-bold text-[20px] ">Histroy</h1>
+    <div className="w-full flex flex-col gap-[20px] min-w-0">
+      <h1 className="font-outfit font-bold text-[20px]">Histroy</h1>
 
-      <div className="flex flex-col flex-wrap justify-between w-full gap-[20px]">
+      <div className="flex flex-col flex-wrap justify-between w-full gap-[20px] min-w-0">
         <TableLayout columns={tbColumns} className="w-full"></TableLayout>
       </div>
     </div>

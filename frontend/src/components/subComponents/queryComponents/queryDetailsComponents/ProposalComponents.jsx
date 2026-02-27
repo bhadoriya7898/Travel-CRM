@@ -31,37 +31,37 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
   const [confirmModel, setConfirmModel] = useState(false);
   const [viewQuotation, setViewQuotation] = useState(false);
   return (
-    <div className="w-full flex flex-col gap-[20px]">
-      <div className="flex flex-row items-center justify-between w-full flex-wrap gap-[20px]">
+    <div className="w-full flex flex-col gap-[20px] min-w-0">
+      <div className="flex flex-row items-center justify-between w-full flex-wrap gap-[20px] min-w-0">
         <h1 className="font-outfit font-bold text-[20px]">Proposal</h1>
-        <span className="flex flex-row gap-[20px] flex-wrap ">
+        <span className="flex flex-row gap-[20px] flex-wrap min-w-0">
           <Button className="bg-primary text-white">All Proposal</Button>
           {/* <Button>Archived Proposal</Button> */}
         </span>
       </div>
       {/* { confirmed, itinerary, _id } */}
-      <div className="flex flex-col gap-[10px] ">
+      <div className="flex flex-col gap-[10px] min-w-0">
         {queryDetails?.proposals?.length > 0 ? (
           queryDetails.proposals?.map((proposal) => (
             <div
               key={proposal?._id}
-              className="bg-primary/5 p-[20px] rounded-[15px] min-h-[268px] flex flex-col md:flex-row  gap-[20px]"
+              className="bg-primary/5 p-[20px] rounded-[15px] min-h-[268px] flex flex-col flex-col lg:flex-row gap-[20px] min-w-0"
             >
               <img
                 src={proposal?.itinerary?.coverImage || BuildBanner}
                 alt="image"
                 className="h-full rounded-[20px] w-[40%]"
               />
-              <div className="flex flex-col w-full gap-[10px]">
-                <div className="flex flex-row justify-between flex-wrap gap-[10px]">
-                  <span className="flex flex-col">
+              <div className="flex flex-col w-full gap-[10px] min-w-0">
+                <div className="flex flex-row justify-between flex-wrap gap-[10px] min-w-0">
+                  <span className="flex flex-col min-w-0">
                     <h1>{proposal?.itinerary?.itineraryName}</h1>
                     <h3 className="text-wrap">
                       {proposal?.itinerary?.destinations?.join(",") || proposal?.itinerary?.destination}
                     </h3>
                   </span>
 
-                  <span className="flex flex-row gap-[10px] ">
+                  <span className="flex flex-row gap-[10px] min-w-0">
                     <Button
                       onClick={() => {
                         navigate(
@@ -84,8 +84,8 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                 </div>
 
                 <DashLine />
-                <div className="flex flex-col gap-[10px]">
-                  <div className="flex flex-row gap-[35px]">
+                <div className="flex flex-col gap-[10px] min-w-0">
+                  <div className="flex flex-row gap-[35px] min-w-0">
                     <span>
                       <h1>Pax </h1>
                       <h3>
@@ -94,7 +94,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                       </h3>
                     </span>
                   </div>
-                  <div className="flex flex-row gap-[35px]">
+                  <div className="flex flex-row gap-[35px] min-w-0">
                     <span className="">
                       <h1>From </h1>
                       <h3>{proposal?.itinerary?.startDate}</h3>
@@ -104,7 +104,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                       <h3>{proposal?.itinerary?.endDate}</h3>
                     </span>
                   </div>
-                  <div className="flex flex-row gap-[35px]">
+                  <div className="flex flex-row gap-[35px] min-w-0">
                     <span>
                       <h1>By {proposal?.itinerary?.user?.firstName}</h1>
                     </span>
@@ -128,7 +128,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                     setConfirmProposalId(proposal);
                     setConfirmModel(true);
                   }}
-                  className="bg-green-100 justify-center "
+                  className="bg-green-100 justify-center"
                 >
                   {proposal?.confirmed ? "Confirmed" : "Make Confirm"}
                 </Button>
@@ -137,7 +137,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                     setConfirmProposalId(proposal);
                     setViewQuotation(true);
                   }}
-                  className="bg-primary text-white justify-center "
+                  className="bg-primary text-white justify-center"
                 >
                   + View Quotation
                 </Button>
@@ -149,7 +149,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
         )}
       </div>
 
-      <div className="flex flex-row justify-between">
+      <div className="flex flex-row justify-between min-w-0">
         <Button
           onClick={() => setAddItineraries(true)}
           className="w-[40%] bg-primary text-white justify-center"
@@ -231,15 +231,15 @@ const ConfirmModel = ({
 
   return (
     <ModalContainer>
-      <div className="w-[561px]  bg-white  rounded-[40px] p-[20px] flex flex-col gap-[20px]">
-        <div className="flex flex-row justify-between items-center">
+      <div className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[20px] min-w-0">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Alert
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[10px] w-full justify-center items-center">
+        <div className="flex flex-col gap-[10px] w-full justify-center items-center min-w-0">
           <img src={alertIcon} alt="Alert Img" />
           <h1 className="font-outfit font-medium text-[30px] text-text-primary text-center">
             You are about to confirm an itinerary
@@ -249,10 +249,10 @@ const ConfirmModel = ({
           </h3>
         </div>
 
-        <div className="flex justify-center w-full gap-[10px]">
+        <div className="flex justify-center w-full gap-[10px] min-w-0">
           <Button
             onClick={() => handleConfirm()}
-            className="bg-primary text-center text-white !w-[50%]  justify-center"
+            className="bg-primary text-center text-white !w-[50%] justify-center"
           >
             Confirm itinerary
           </Button>
@@ -307,16 +307,16 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
   return (
     <>
       <ModalContainer>
-        <div className="w-[961px] max-w-[80%] bg-white rounded-[40px] p-[20px] flex flex-col gap-[20px]">
-          <div className="flex flex-row justify-between items-center">
+        <div className="w-[961px] max-w-[80%] bg-white rounded-[40px] p-[20px] flex flex-col gap-[20px] min-w-0">
+          <div className="flex flex-row justify-between items-center min-w-0">
             <h1 className="font-outfit font-bold text-[32px] text-text-primary">
               View Quotation
             </h1>
             <Button onClick={onChange}>X</Button>
           </div>
 
-          <div className="flex flex-col gap-[10px] w-full ">
-            <span className="flex items-center w-full justify-center">
+          <div className="flex flex-col gap-[10px] w-full min-w-0">
+            <span className="flex items-center w-full justify-center min-w-0">
               <img
                 className="text-center w-[200px]"
                 src={logo}
@@ -382,12 +382,12 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
             </div>
           </div>
 
-          <div className="flex flex-col gap-[30px]">
+          <div className="flex flex-col gap-[30px] min-w-0">
             <h1 className="bg-[#E9F7EF] px-4 py-2 rounded font-semibold text-[18px] text-green-700">
               Total Package Price:{" "}
               {proposalDetails?.itinerary?.priceDetails?.totalPrice} INR
             </h1>
-            <div className="flex flex-col gap-[20px]">
+            <div className="flex flex-col gap-[20px] min-w-0">
               <h1 className="font-outfit font-semibold text-[30px] text-text-primary">
                 Itinerary Details
               </h1>
@@ -395,7 +395,7 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
               {Object.keys(dayWiseBuildItems).length > 0 ? (
                 Object?.entries(dayWiseBuildItems)?.map(
                   ([dayLabel, items], dayIdx) => (
-                    <div className="flex flex-col gap-[5px]" key={dayLabel}>
+                    <div className="flex flex-col gap-[5px] min-w-0" key={dayLabel}>
                       <h1 className="text-lg font-semibold">
                         Day {dayIdx + 1} - {dayLabel}
                       </h1>
@@ -436,7 +436,7 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
             </div>
           </div>
 
-          <div className="flex justify-center w-full gap-[10px]">
+          <div className="flex justify-center w-full gap-[10px] min-w-0">
             <Button
               onClick={() => setShareItinerary(true)}
               className="bg-primary text-center text-white !w-[50%] justify-center"
@@ -512,16 +512,16 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px]  bg-white  rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px] min-w-0"
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Itinerary Setup
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
+        <div className="flex flex-col gap-[22px] w-full min-w-0">
           <InputBox
             label="Itinerary Name*"
             id="itineraryName"
@@ -533,7 +533,7 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
             required
           />
 
-          <span className="w-full flex flex-row  gap-[22px]">
+          <span className="w-full flex flex-row gap-[22px] min-w-0">
             <InputBox
               label="Start Date*"
               id="startDate"
@@ -559,7 +559,7 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
             />
           </span>
 
-          <span className="w-full flex flex-row  gap-[22px]">
+          <span className="w-full flex flex-row gap-[22px] min-w-0">
             <InputBox
               label="Adult*"
               id="adult"
@@ -604,17 +604,17 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px]">
+        <div className="flex justify-end w-full gap-[10px] min-w-0">
           <Button
             onClick={onChange}
-            className="border-1  border-border-color  !w-[50%] justify-center"
+            className="border-1 border-border-color !w-[50%] justify-center"
           >
             Cancel
           </Button>
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-center text-white !w-[50%]  justify-center"
+            className="bg-primary text-center text-white !w-[50%] justify-center"
           >
             Save
           </Button>

@@ -2,8 +2,8 @@ import TableLayout from "../../../../layout/TableLayout";
 import { formatWorkingHours } from "../../../../utils/formateDate";
 
 const AttendanceTable = ({ rows, columns }) => (
-  <div className="flex flex-col gap-[40px]">
-    <div className="flex flex-col gap-[20px]">
+  <div className="flex flex-col gap-[40px] min-w-0">
+    <div className="flex flex-col gap-[20px] min-w-0">
       <TableLayout columns={columns}>
         {rows?.map((row, index) => (
           <tr key={row.id || index} className="h-[30px] rounded-lg">

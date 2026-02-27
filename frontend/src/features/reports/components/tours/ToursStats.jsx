@@ -1,24 +1,28 @@
+// src/pages/Reports/components/ToursStats.jsx
+
 const StatCard = ({ count, label, bgColor }) => (
-  <span
-    className={`h-[67px] min-w-[86px] w-[200px] max-w-[200px] rounded-[14px] flex flex-col flex-wrap gap-[7px] justify-center items-center px-[7px] py-[2px] ${bgColor}`}
+  <div
+    className={`rounded-xl flex flex-col justify-center items-center px-4 py-4 min-h-[80px] ${bgColor}`}
   >
-    <h1 className="text-text-primary text-[21px] font-outfit font-bold">
+    <h1 className="text-text-primary text-lg sm:text-xl font-outfit font-bold">
       {count}
     </h1>
-    <h3 className="font-outfit font-medium text-text-secondary text-[15px] capitalize">
+    <h3 className="font-outfit font-medium text-text-secondary text-sm capitalize text-center">
       {label}
     </h3>
-  </span>
+  </div>
 );
 
 const ToursStats = ({ stats }) => (
-  <div className="flex justify-between flex-row flex-wrap gap-[25px] w-full">
+  <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
     <StatCard count={stats.total} label="Total" bgColor="bg-[#655BE6]/20" />
+
     <StatCard
       count={stats.completed}
       label="Completed"
       bgColor="bg-[#0CB5B5]/20"
     />
+
     <StatCard
       count={stats.upcoming}
       label="Upcoming"

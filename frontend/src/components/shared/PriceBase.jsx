@@ -380,8 +380,8 @@ const PriceBase = ({
 
   return (
     <>
-      <div className="flex flex-col gap-10 p-8 rounded-2xl border border-gray-200 bg-white w-full">
-        <header className="flex flex-col md:flex-row md:justify-between md:items-center gap-3">
+      <div className="flex flex-col gap-10 p-8 rounded-2xl border border-gray-200 bg-white w-full min-w-0">
+        <header className="flex flex-col flex-col lg:flex-row md:justify-between md:items-center gap-3 min-w-0">
           <h1 className="text-3xl font-semibold font-outfit text-gray-900">
             {itinerariesDetails?.itineraryName}{" "}
             {itinerariesDetails?.startDate &&
@@ -411,7 +411,7 @@ const PriceBase = ({
               {tbColumns.map((col) => (
                 <td key={col.key} className={`text-sm text-gray-700 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'}`}>
                   {col.key === "icon" ? (
-                    <div className="bg-primary/15 text-primary w-8 h-8 flex items-center justify-center rounded-lg mx-auto">
+                    <div className="bg-primary/15 text-primary w-8 h-8 flex items-center justify-center rounded-lg mx-auto min-w-0">
                       {(() => {
                         const IconComponent =
                           iconsList[row.category || row.service];
@@ -421,7 +421,7 @@ const PriceBase = ({
                       })()}
                     </div>
                   ) : col.key === "item" ? (
-                    <span className="flex flex-col items-center">
+                    <span className="flex flex-col items-center min-w-0">
                       <h1>{row?.name}</h1>
                       <h3 className="text-xs lowercase">{row?.day}</h3>
                     </span>
@@ -473,8 +473,8 @@ const PriceBase = ({
           ))}
         </TableLayout>
 
-        <div className="flex flex-col items-end gap-4">
-          <div className="flex gap-4">
+        <div className="flex flex-col items-end gap-4 min-w-0">
+          <div className="flex gap-4 min-w-0">
             {/* TOGGLE TAX FORM */}
             <Button
               onClick={() => {
@@ -482,10 +482,7 @@ const PriceBase = ({
                 setShowDiscountForm(false);
                 setAddExtraMarkup(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${showTaxForm
-                ? "bg-primary text-white"
-                : "bg-gray-100 text-gray-900"
-                }`}
+              className={`px-4 py-2 rounded shadow-sm ${showTaxForm ? "bg-primary text-white" : "bg-gray-100 text-gray-900" }`}
             >
               + Add Tax
             </Button>
@@ -497,10 +494,7 @@ const PriceBase = ({
                 setShowTaxForm(false);
                 setAddExtraMarkup(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${showDiscountForm
-                ? "bg-primary text-white"
-                : "bg-gray-100 text-gray-900"
-                }`}
+              className={`px-4 py-2 rounded shadow-sm ${showDiscountForm ? "bg-primary text-white" : "bg-gray-100 text-gray-900" }`}
             >
               + Add Discount
             </Button>
@@ -512,10 +506,7 @@ const PriceBase = ({
                 setShowTaxForm(false);
                 setShowDiscountForm(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${addExtraMarkup
-                ? "bg-primary text-white"
-                : "bg-gray-100 text-gray-900"
-                }`}
+              className={`px-4 py-2 rounded shadow-sm ${addExtraMarkup ? "bg-primary text-white" : "bg-gray-100 text-gray-900" }`}
             >
               + Extra Markup
             </Button>
@@ -525,7 +516,7 @@ const PriceBase = ({
           {showTaxForm && (
             <form
               onSubmit={handleApplyTax}
-              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end"
+              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end min-w-0"
             >
               <Selector
                 control={control}
@@ -548,7 +539,7 @@ const PriceBase = ({
                 required
               />
 
-              <div className="flex items-end">
+              <div className="flex items-end min-w-0">
                 <Button
                   loading={isSubmitting}
                   type="submit"
@@ -564,7 +555,7 @@ const PriceBase = ({
           {showDiscountForm && (
             <form
               onSubmit={handleApplyDiscount}
-              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end"
+              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end min-w-0"
             >
               <Selector
                 control={control}
@@ -588,7 +579,7 @@ const PriceBase = ({
                 }}
                 className="!w-[100px]"
               />
-              <div className="flex items-end">
+              <div className="flex items-end min-w-0">
                 <Button
                   loading={isSubmitting}
                   type="submit"
@@ -604,7 +595,7 @@ const PriceBase = ({
           {addExtraMarkup && (
             <form
               onSubmit={handleExtraMarkup}
-              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end"
+              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end min-w-0"
             >
               <InputBox
                 id="extraMarkup"
@@ -613,7 +604,7 @@ const PriceBase = ({
                 placeholder="1000"
                 className="!w-[200px]"
               />
-              <div className="flex items-end">
+              <div className="flex items-end min-w-0">
                 <Button
                   loading={isSubmitting}
                   type="submit"

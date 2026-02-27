@@ -1,0 +1,56 @@
+  return (
+    <div className="w-full flex flex-col gap-6 capitalize min-w-0 max-w-full overflow-hidden">
+      <h1 className="font-outfit font-bold text-[20px] min-w-0">Post Sales Supplier</h1>
+      {hasData ? (
+        <div className="w-full flex flex-col gap-4 capitalize min-w-0 max-w-full">
+          <ServiceCard
+            title="Accommodation"
+            icon={Accommodation}
+            data={queryDetails?.postSalesSupplier?.accommodation}
+            serviceType="accommodation"
+          />
+          <ServiceCard
+            title="Activity"
+            icon={Activity}
+            data={queryDetails?.postSalesSupplier?.activity}
+            serviceType="activity"
+          />
+          <ServiceCard
+            title="Flight"
+            icon={Flight}
+            data={queryDetails?.postSalesSupplier?.flight}
+            serviceType="flight"
+          />
+          <ServiceCard
+            title="Insurance"
+            icon={Insurance}
+            data={queryDetails?.postSalesSupplier?.insurance}
+            serviceType="insurance"
+          />
+          <ServiceCard
+            title="Transport"
+            icon={Transport}
+            data={queryDetails?.postSalesSupplier?.transport}
+            serviceType="transport"
+          />
+        </div>
+      ) : (
+        <h1 className="text-text-secondary items-center font-medium mt-4">
+          No Post Sales Supplier Found Confirm Proposal First
+        </h1>
+      )}
+
+      {/* update payment */}
+      {updatePayment && (
+        <UpdatePayment
+          serviceDetails={selectedService}
+          onChange={() => setUpdatePayment(false)}
+          refetchQueryDetails={refetchQueryDetails}
+          queryDetails={queryDetails}
+        />
+      )}
+    </div>
+  );
+};
+
+export default PostSalesSupplierSection;

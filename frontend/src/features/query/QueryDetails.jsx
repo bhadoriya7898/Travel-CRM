@@ -57,8 +57,8 @@ const QueryDetails = () => {
         />
       </div>
 
-      <div className="flex flex-wrap w-full">
-        <div className="flex flex-row gap-[20px] w-full">
+      <div className="w-full">
+        <div className="flex flex-col lg:flex-row gap-[20px] w-full">
           <QueryNavBars
             setActiveTab={setActiveTab}
             activeTab={activeTab}

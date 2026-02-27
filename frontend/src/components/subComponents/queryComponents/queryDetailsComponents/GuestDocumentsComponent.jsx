@@ -45,17 +45,17 @@ const AddGuest = ({ onChange, queryDetails, refetchQueryDetails }) => {
   };
   return (
     <ModalContainer>
-      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px]">
-        <span className="flex flex-row justify-between items-center gap-[40px]">
-          <h1 className="text-[24px] font-semibold  ">Add Guest </h1>
+      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px] min-w-0">
+        <span className="flex flex-row justify-between items-center gap-[40px] min-w-0">
+          <h1 className="text-[24px] font-semibold">Add Guest </h1>
           <Button onClick={() => onChange()}>X</Button>
         </span>
 
         <form
           onSubmit={handleSubmit(onFormSubmit)}
-          className="flex flex-col gap-[25px]"
+          className="flex flex-col gap-[25px] min-w-0"
         >
-          <div className="flex flex-row gap-[20px]">
+          <div className="flex flex-row gap-[20px] min-w-0">
             <InputBox
               label="First Name"
               id="firstName"
@@ -81,7 +81,7 @@ const AddGuest = ({ onChange, queryDetails, refetchQueryDetails }) => {
             />
           </div>
 
-          <div className="flex flex-row gap-[20px]">
+          <div className="flex flex-row gap-[20px] min-w-0">
             <Selector
               control={control}
               id={"gender"}
@@ -119,7 +119,7 @@ const AddGuest = ({ onChange, queryDetails, refetchQueryDetails }) => {
             bg="bg-white"
           />
 
-          <div className="flex justify-end">
+          <div className="flex justify-end min-w-0">
             <Button
               loading={isSubmitting}
               className="bg-primary text-white"
@@ -176,17 +176,17 @@ const EditGuest = ({
 
   return (
     <ModalContainer>
-      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px]">
-        <span className="flex flex-row justify-between items-center gap-[40px]">
-          <h1 className="text-[24px] font-semibold  ">Add Guest </h1>
+      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px] min-w-0">
+        <span className="flex flex-row justify-between items-center gap-[40px] min-w-0">
+          <h1 className="text-[24px] font-semibold">Add Guest </h1>
           <Button onClick={() => onChange()}>X</Button>
         </span>
 
         <form
           onSubmit={handleSubmit(onFormSubmit)}
-          className="flex flex-col gap-[25px]"
+          className="flex flex-col gap-[25px] min-w-0"
         >
-          <div className="flex flex-row gap-[20px]">
+          <div className="flex flex-row gap-[20px] min-w-0">
             <InputBox
               label="First Name*"
               id="firstName"
@@ -210,7 +210,7 @@ const EditGuest = ({
             />
           </div>
 
-          <div className="flex flex-row gap-[20px]">
+          <div className="flex flex-row gap-[20px] min-w-0">
             <Selector
               control={control}
               id={"gender"}
@@ -247,7 +247,7 @@ const EditGuest = ({
             bg="bg-white"
           />
 
-          <div className="flex justify-end">
+          <div className="flex justify-end min-w-0">
             <Button
               loading={isSubmitting}
               className="bg-primary text-white"
@@ -310,8 +310,8 @@ const UploadDocuments = ({
 
   return (
     <ModalContainer>
-      <div className="w-full max-w-lg mx-auto flex flex-col gap-5 bg-white p-6 rounded-2xl shadow-lg">
-        <div className="flex items-center justify-between">
+      <div className="w-full max-w-lg mx-auto flex flex-col gap-5 bg-white p-6 rounded-2xl shadow-lg min-w-0">
+        <div className="flex items-center justify-between min-w-0">
           <h1 className="text-xl font-semibold">Upload Documents</h1>
           <Button onClick={onChange} className="px-2 py-1 text-sm">
             ✕
@@ -320,7 +320,7 @@ const UploadDocuments = ({
 
         <form
           onSubmit={handleSubmit(onFormSubmit)}
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-4 min-w-0"
         >
           {[
             { name: "govId", label: "Gov ID (PAN, Aadhaar, etc.)" },
@@ -328,7 +328,7 @@ const UploadDocuments = ({
             { name: "passportBack", label: "Passport Back" },
             { name: "visa", label: "Visa" },
           ].map((field) => (
-            <div key={field.name} className="flex flex-col gap-1">
+            <div key={field.name} className="flex flex-col gap-1 min-w-0">
               <label className="font-medium text-sm text-text-secondary">
                 {field.label}
               </label>
@@ -345,7 +345,7 @@ const UploadDocuments = ({
             </div>
           ))}
 
-          <div className="flex justify-end">
+          <div className="flex justify-end min-w-0">
             <Button
               loading={isSubmitting}
               className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium"
@@ -388,8 +388,8 @@ const PreviewDocs = ({ selectedGuest, onChange }) => {
 
   return (
     <ModalContainer>
-      <div className="w-full max-w-lg mx-auto flex flex-col gap-5 bg-white p-6 rounded-2xl shadow-lg">
-        <div className="flex items-center justify-between">
+      <div className="w-full max-w-lg mx-auto flex flex-col gap-5 bg-white p-6 rounded-2xl shadow-lg min-w-0">
+        <div className="flex items-center justify-between min-w-0">
           <h1 className="text-xl font-semibold">Uploaded Documents</h1>
           <Button onClick={onChange} className="px-2 py-1 text-sm">
             ✕
@@ -402,7 +402,7 @@ const PreviewDocs = ({ selectedGuest, onChange }) => {
               img.src && (
                 <div
                   key={img.label}
-                  className="flex flex-col items-start gap-2 border border-border-color rounded-xl p-3"
+                  className="flex flex-col items-start gap-2 border border-border-color rounded-xl p-3 min-w-0"
                 >
                   <label className="font-medium text-sm text-text-secondary">
                     {img.label}
@@ -425,7 +425,7 @@ const PreviewDocs = ({ selectedGuest, onChange }) => {
       {/* Fullscreen lightbox */}
       {fullImage && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 min-w-0"
           onClick={() => setFullImage(null)}
         >
           <img
@@ -465,9 +465,9 @@ const GuestDocumentSection = ({ queryDetails, refetchQueryDetails }) => {
   ];
 
   return (
-    <div className="w-full flex flex-col gap-5">
+    <div className="w-full flex flex-col gap-5 min-w-0">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
         <h1 className="font-outfit font-semibold text-lg text-text-primary">
           Guest Documents
         </h1>
@@ -508,7 +508,7 @@ const GuestDocumentSection = ({ queryDetails, refetchQueryDetails }) => {
                       View
                     </button>
                   ) : col.key === "documentEdit" ? (
-                    <div className="inline-flex gap-2">
+                    <div className="inline-flex gap-2 min-w-0">
                       <Button
                         onClick={() => {
                           setSelectedGuest(row);

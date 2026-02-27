@@ -1,17 +1,19 @@
+// src/pages/Reports/components/ProfitLossSummaryCards.jsx
+
 const ProfitLossSummaryCards = ({ dataColumns }) => (
-  <div className="flex justify-between flex-row flex-wrap gap-[25px] w-full">
+  <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
     {dataColumns?.map((data) => (
-      <span
+      <div
         key={data?.label}
-        className={`h-[67px] min-w-[86px] w-[200px] max-w-[200px] rounded-[14px] flex flex-col flex-wrap gap-[7px] justify-center items-center px-[7px] py-[2px] ${data?.style}`}
+        className={`rounded-xl flex flex-col justify-center items-center px-4 py-4 min-h-[80px] ${data?.style}`}
       >
-        <h1 className="text-text-primary text-[21px] font-outfit font-bold">
+        <h1 className="text-text-primary text-lg sm:text-xl font-outfit font-bold">
           {data?.count}
         </h1>
-        <h3 className="font-outfit font-medium text-text-secondary text-[15px] capitalize">
+        <h3 className="font-outfit font-medium text-text-secondary text-sm capitalize text-center">
           {data?.label}
         </h3>
-      </span>
+      </div>
     ))}
   </div>
 );

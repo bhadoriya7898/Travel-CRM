@@ -81,7 +81,7 @@ const RoomType = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col  gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white min-w-0">
         <AdminSettingHeader
           title="Room Type"
           searchQuery={searchQuery}
@@ -98,7 +98,7 @@ const RoomType = () => {
 
         <TableLayout columns={tbColumns}>
           {currentData?.map((row) => (
-            <tr key={row.id} className="h-[30px]  rounded-lg ">
+            <tr key={row.id} className="h-[30px] rounded-lg">
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
@@ -106,7 +106,7 @@ const RoomType = () => {
                 >
                   {/* Conditional rendering */}
                   {col.key === "RoomTypeName" ? (
-                    <span className=" ">
+                    <span className="">
                       {`${row.firstName} ${row.lastName} `}
                     </span>
                   ) : col.key === "createdAt" ? (

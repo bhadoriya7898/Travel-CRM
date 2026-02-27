@@ -4,11 +4,11 @@
 
   /* Global CSS Table Fixes */
   .global-table {
-    @apply w-full table-fixed border-collapse;
+    @apply w-full border-collapse;
   }
 
   .global-table table {
-    @apply w-full table-fixed border-collapse;
+    @apply w-full border-collapse;
   }
 
   .global-table th,

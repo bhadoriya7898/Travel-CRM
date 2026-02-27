@@ -14,19 +14,18 @@ import { TablePagination } from "../../components/majorComponent/Pagination";
 
 const TeamManagement = () => {
   const navigate = useNavigate();
+
   const [inviteTeamMember, setInviteTeamMember] = useState(false);
   const [editTeamMember, setEditTeamMember] = useState(false);
-
   const [selectedBranch, setSelectedBranch] = useState();
-  const [selectedTeamMember, setSelectedTeamMember] = useState(false);
+  const [selectedTeamMember, setSelectedTeamMember] = useState(null);
   const [teamMembers, setTeamMembers] = useState([]);
-  const [filteredBraches, setFilteredBraches] = useState([]);
-
+  const [filteredBranches, setFilteredBranches] = useState([]);
   const [tree, setTree] = useState([]);
+
   const fetchTeamMembers = async () => {
     try {
       const res = await axiosInstance.get("/users/get");
-      console.log(res.data.users);
       setTeamMembers(res.data.users);
     } catch (error) {
       console.error("Error fetching users:", error);
@@ -45,7 +44,6 @@ const TeamManagement = () => {
   const filterByBranch = () => {
     let filtered = teamMembers;
 
-    // Filter by branch if selected
     if (selectedBranch?._id) {
       filtered = filtered.filter(
         ({ branch }) =>
@@ -53,7 +51,7 @@ const TeamManagement = () => {
       );
     }
 
-    setFilteredBraches(filtered);
+    setFilteredBranches(filtered);
   };
 
   useEffect(() => {
@@ -75,84 +73,106 @@ const TeamManagement = () => {
     { key: "Edit", label: "Edit" },
   ];
 
-  const { currentPage, totalPages, currentData, goToPage } = usePagination(
-    filteredBraches,
-    10
-  );
+  const { currentPage, totalPages, currentData, goToPage } =
+    usePagination(filteredBranches, 10);
 
   return (
-    <>
-      <div className="flex flex-wrap w-full justify-between items-center mb-4 gap-[20px]">
-        <h1 className="font-outfit font-semibold text-[24px] text-text-primary">
+    <div className="w-full flex flex-col gap-6">
+
+      {/* Header Section */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <h1 className="font-outfit font-semibold text-xl lg:text-2xl text-text-primary">
           Team - People within your organisation
         </h1>
 
-        <div className="flex  items-center gap-2 ">
-          {/* {user.userType === "admin" && ( */}
+        <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
 
           <BranchSelector
-            className="!w-[200px]"
+            className="w-full sm:w-[200px]"
             setSelectedBranch={setSelectedBranch}
             selectedBranch={selectedBranch}
           />
 
           <Button
             onClick={() => setInviteTeamMember(true)}
-            className="bg-primary text-white"
+            className="bg-primary text-white w-full sm:w-auto"
           >
             Invite Team Member
           </Button>
+
         </div>
-        {/* )} */}
       </div>
 
-      <TableLayout columns={tbColumns}>
-        {currentData?.map((row) => (
-          <tr key={row.id} className="h-[30px]  rounded-lg capitalize">
-            {tbColumns.map((col) => (
-              <td key={col.key} className="text-sm text-text-primary align-top">
-                {col.key === "name" ? (
-                  `${row.firstName} ${row.lastName}`
-                ) : col.key === "userType" ? (
-                  `${row.userType} (${row?.role?.name})`
-                ) : col.key === "status" ? (
-                  <Button
-                    className={`!py-[5px] ${
-                      row.status === "active"
-                        ? "bg-primary text-white"
-                        : "bg-primary/50 text-white"
-                    }`}
-                  >
-                    {row.status}
-                  </Button>
-                ) : col.key === "setTarget" ? (
-                  <Button
-                    onClick={() => navigate(`sales-target/${row?._id}`)}
-                    className="bg-primary/50 font-medium font-outfit text-[17px] !min-w-[75px]"
-                  >
-                    Set Target
-                  </Button>
-                ) : col.key === "Edit" ? (
-                  <Button
-                    className="bg-white"
-                    onClick={() => {
-                      setSelectedTeamMember(row);
-                      setEditTeamMember(true);
-                    }}
-                  >
-                    <RiEditLine />
-                  </Button>
-                ) : col.key === "branch" ? (
-                  <span>{row?.branch?.name}</span>
-                ) : (
-                  row[col.key]
-                )}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </TableLayout>
+      {/* Table Section */}
+      <div className="w-full min-w-0">
+        <TableLayout columns={tbColumns}>
+          {currentData?.map((row) => (
+            <tr key={row._id} className="capitalize">
+              {tbColumns.map((col) => (
+                <td
+                  key={col.key}
+                  className="text-sm text-text-primary align-top whitespace-nowrap"
+                >
+                  {col.key === "name"
+                    ? `${row.firstName} ${row.lastName}`
+                    : col.key === "userType"
+                      ? `${row.userType} (${row?.role?.name || "-"})`
+                      : col.key === "status"
+                        ? (
+                          <Button
+                            className={`!py-[5px] ${row.status === "active"
+                                ? "bg-primary text-white"
+                                : "bg-primary/50 text-white"
+                              }`}
+                          >
+                            {row.status}
+                          </Button>
+                        )
+                        : col.key === "setTarget"
+                          ? (
+                            <Button
+                              onClick={() =>
+                                navigate(`sales-target/${row?._id}`)
+                              }
+                              className="bg-primary/50 text-sm"
+                            >
+                              Set Target
+                            </Button>
+                          )
+                          : col.key === "Edit"
+                            ? (
+                              <Button
+                                className="bg-white"
+                                onClick={() => {
+                                  setSelectedTeamMember(row);
+                                  setEditTeamMember(true);
+                                }}
+                              >
+                                <RiEditLine />
+                              </Button>
+                            )
+                            : col.key === "branch"
+                              ? row?.branch?.name
+                              : row[col.key]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </TableLayout>
+      </div>
 
+      {/* Pagination */}
+      <div className="w-full">
+        <TablePagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={goToPage}
+          totalRecords={filteredBranches?.length}
+        />
+      </div>
+
+      {/* Modals */}
       {inviteTeamMember && (
         <InviteTeamMember
           onChange={() => setInviteTeamMember(false)}
@@ -160,6 +180,7 @@ const TeamManagement = () => {
           rolesTree={tree}
         />
       )}
+
       {editTeamMember && (
         <EditTeamMember
           onChange={() => setEditTeamMember(false)}
@@ -167,13 +188,7 @@ const TeamManagement = () => {
           reFetchData={fetchTeamMembers}
         />
       )}
-      <TablePagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={goToPage}
-        totalRecords={filteredBraches?.length}
-      />
-    </>
+    </div>
   );
 };
 

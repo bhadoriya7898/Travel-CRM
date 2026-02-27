@@ -56,17 +56,17 @@ const AddActivity = ({ onChange, branch, reFetchDetails }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px] min-w-0"
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Add Activity
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
-          <span className="w-full flex flex-row gap-[22px]">
+        <div className="flex flex-col gap-[22px] w-full min-w-0">
+          <span className="w-full flex flex-row gap-[22px] min-w-0">
             <InputBox
               id="name"
               label="Activity Name"
@@ -113,7 +113,7 @@ const AddActivity = ({ onChange, branch, reFetchDetails }) => {
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px]">
+        <div className="flex justify-end w-full gap-[10px] min-w-0">
           <Button
             onClick={onChange}
             className="border-1 border-border-color !w-[50%] justify-center"
@@ -187,17 +187,17 @@ const EditActivity = ({ onChange, branch, defaultData, reFetchDetails }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px] min-w-0"
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Edit Activity
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+        <div className="flex flex-col gap-[22px] w-full min-w-0">
+          <span className="w-full flex flex-row gap-[22px] justify-between min-w-0">
             <InputBox
               id="name"
               label="Activity Name"
@@ -246,7 +246,7 @@ const EditActivity = ({ onChange, branch, defaultData, reFetchDetails }) => {
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px]">
+        <div className="flex justify-end w-full gap-[10px] min-w-0">
           <Button
             onClick={onChange}
             className="border-1 border-border-color !w-[50%] justify-center"
@@ -334,21 +334,21 @@ const UpdateActivityPrice = ({
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="bg-white rounded-[40px] p-[20px] flex flex-col flex-wrap gap-[59px]"
+        className="bg-white rounded-[40px] p-[20px] flex flex-col flex-wrap gap-[59px] min-w-0"
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Update Price
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
+        <div className="flex flex-col gap-[22px] w-full min-w-0">
           <h1 className="text-[24px] font-medium text-text-primary">
             {defaultData.name}
           </h1>
 
-          <span className="w-full flex flex-row flex-wrap gap-[22px]">
+          <span className="w-full flex flex-row flex-wrap gap-[22px] min-w-0">
             <InputBox
               id="fromDate"
               label="From Date"
@@ -413,7 +413,7 @@ const UpdateActivityPrice = ({
           </span>
         </div>
 
-        <div className="flex flex-wrap w-full gap-[10px]">
+        <div className="flex flex-wrap w-full gap-[10px] min-w-0">
           <TableLayout columns={tbColumns} variant="modern" className="w-full">
             {defaultData?.price?.map((row) => (
               <tr
@@ -426,7 +426,7 @@ const UpdateActivityPrice = ({
                     className="px-6 py-4 text-sm text-text-primary text-center align-middle whitespace-nowrap first:text-left last:text-right"
                   >
                     {col.key === "Edit" ? (
-                      <div className="flex justify-center items-center w-full h-full">
+                      <div className="flex justify-center items-center w-full h-full min-w-0">
                         <Button type="button" onClick={() => handleEdit(row)}>
                           Edit
                         </Button>

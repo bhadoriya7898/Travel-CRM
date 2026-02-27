@@ -79,7 +79,7 @@ const Tax = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border border-border-color p-[10px] bg-white">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border border-border-color p-[10px] bg-white min-w-0">
         <AdminSettingHeader
           title="Tax"
           searchQuery={searchQuery}
@@ -102,11 +102,7 @@ const Tax = () => {
                     <span>{formatDate(row.createdAt)}</span>
                   ) : col.key === "status" ? (
                     <span
-                      className={`capitalize ${
-                        row[col.key] === "active"
-                          ? "bg-primary"
-                          : "bg-text-primary"
-                      } text-white p-3 font-semibold rounded-xl`}
+                      className={`capitalize ${ row[col.key] === "active" ? "bg-primary" : "bg-text-primary" } text-white p-3 font-semibold rounded-xl`}
                     >
                       {row[col.key]}
                     </span>
@@ -196,9 +192,9 @@ const AddTax = ({ onChange, fetchTaxDetails, branch }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[400px] bg-white rounded-[20px] p-[20px] flex flex-col gap-[20px]"
+        className="w-[400px] bg-white rounded-[20px] p-[20px] flex flex-col gap-[20px] min-w-0"
       >
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[24px]">Add Tax</h1>
           <Button onClick={onChange}>X</Button>
         </div>
@@ -280,9 +276,9 @@ const EditTax = ({ onChange, fetchTaxDetails, branch, data }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[400px] bg-white rounded-[20px] p-[20px] flex flex-col gap-[20px]"
+        className="w-[400px] bg-white rounded-[20px] p-[20px] flex flex-col gap-[20px] min-w-0"
       >
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center min-w-0">
           <h1 className="font-outfit font-bold text-[24px]">Edit Tax</h1>
           <Button onClick={onChange}>X</Button>
         </div>

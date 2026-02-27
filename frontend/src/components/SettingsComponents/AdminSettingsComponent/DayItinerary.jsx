@@ -96,14 +96,14 @@ const DayItinerary = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col  gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white">
-        <div className="flex flex-row justify-between w-full flex-wrap gap-[10px]">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white min-w-0">
+        <div className="flex flex-row justify-between w-full flex-wrap gap-[10px] min-w-0">
           <h1 className="text-text-primary font-medium font-outfit text-[32px]">
             Day Itinerary
           </h1>
-          <span className="w-[296px] h-[40px]    md:flex items-center flex-row   border-1 border-border-color rounded-[10px]">
-            <span className="pr-[11px]  ">
-              <CiSearch className="size-[24px] " />
+          <span className="w-[296px] h-[40px] md:flex items-center flex-row border-1 border-border-color rounded-[10px] min-w-0">
+            <span className="pr-[11px]">
+              <CiSearch className="size-[24px]" />
             </span>
             <input
               className="h-full w-full decoration-0 border-none outline-none"
@@ -113,7 +113,7 @@ const DayItinerary = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </span>
-          <span className="flex flex-row gap-[20px] flex-wrap">
+          <span className="flex flex-row gap-[20px] flex-wrap min-w-0">
             <BranchSelector
               className="!w-[200px]"
               setSelectedBranch={setSelectedBranch}
@@ -129,10 +129,10 @@ const DayItinerary = () => {
           </span>
         </div>
 
-        <div className="w-full flex items-center justify-between p-[10px] rounded-[20px] bg-primary/5 flex-wrap gap-[10px]">
-          <Button className="border-1  border-primary text-primary">
+        <div className="w-full flex items-center justify-between p-[10px] rounded-[20px] bg-primary/5 flex-wrap gap-[10px] min-w-0">
+          <Button className="border-1 border-primary text-primary">
             <a
-              className="flex flex-row items-center gap-[10px]"
+              className="flex flex-row items-center gap-[10px] min-w-0"
               download={"day_itinerary_schema.xlsx"}
               href="../../../assets/FormateFile/day_itinerary_schema.xlsx"
             >
@@ -152,7 +152,7 @@ const DayItinerary = () => {
         <div>
           <TableLayout columns={tbColumns}>
             {currentData?.map((row) => (
-              <tr key={row.id} className="h-[30px]  rounded-lg ">
+              <tr key={row.id} className="h-[30px] rounded-lg">
                 {tbColumns.map((col) => (
                   <td
                     key={col.key}
@@ -160,16 +160,12 @@ const DayItinerary = () => {
                   >
                     {col.key === "status" ? (
                       <Button
-                        className={`!py-[5px]  ${
-                          row.status === "active"
-                            ? "bg-primary text-white"
-                            : "bg-primary/50 text-white"
-                        }`}
+                        className={`!py-[5px] ${ row.status === "active" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                       >
                         {row.status}
                       </Button>
                     ) : col.key === "Icon" ? (
-                      <span className="flex flex-row gap-[3px] ">
+                      <span className="flex flex-row gap-[3px] min-w-0">
                         <img
                           className="h-[26px] w-[26px] rounded-[5px] border-1 border-border-color"
                           src={row.image}

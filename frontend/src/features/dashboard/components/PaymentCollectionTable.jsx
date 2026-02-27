@@ -3,7 +3,7 @@ import TableLayout from "../../../layout/TableLayout";
 import formatDate from "../../../utils/formateDate";
 
 const PaymentCollectionTable = ({ rows, columns }) => (
-  <div className="flex flex-1 max-w-full sm:max-w-auto sm:min-w-[380px] min-h-[496px] flex-col gap-[15px] p-[10px] border-1 border-border-color rounded-[20px] bg-white">
+  <div className="flex flex-1 max-w-full sm:max-w-auto sm:min-w-[380px] min-h-[496px] flex-col gap-[15px] p-[10px] border-1 border-border-color rounded-[20px] bg-white min-w-0">
     <h1 className="font-outfit text-[32px] font-medium text-text-primary">
       Payment Collection
     </h1>
@@ -13,7 +13,7 @@ const PaymentCollectionTable = ({ rows, columns }) => (
           rows.map((row, index) => (
             <tr
               key={`${row.id || row._id || index}`}
-              className="h-[30px]  rounded-lg "
+              className="h-[30px] rounded-lg"
             >
               {columns?.map((col) => (
                 <td
@@ -22,13 +22,7 @@ const PaymentCollectionTable = ({ rows, columns }) => (
                 >
                   {col.key === "status" ? (
                     <Button
-                      className={`!py-[5px] capitalize text-white !cursor-default ${
-                        row?.status === "paid"
-                          ? "bg-primary "
-                          : row?.status === "scheduled"
-                          ? "bg-yellow-500"
-                          : "bg-red-400/50"
-                      }`}
+                      className={`!py-[5px] capitalize text-white !cursor-default ${ row?.status === "paid" ? "bg-primary " : row?.status === "scheduled" ? "bg-yellow-500" : "bg-red-400/50" }`}
                     >
                       {row.status || "Pending"}
                     </Button>
@@ -45,7 +39,7 @@ const PaymentCollectionTable = ({ rows, columns }) => (
           <tr>
             <td
               colSpan={columns.length}
-              className="text-center text-text-secondary font-medium "
+              className="text-center text-text-secondary font-medium"
             >
               No records found
             </td>

@@ -147,8 +147,7 @@ const InviteTeamMember = ({ onChange, reFetchData, rolesTree }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px]  bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px]"
-      >
+        className="w-full max-w-2xl bg-white rounded-2xl p-4 sm:p-6 flex flex-col gap-6 max-h-[90vh] overflow-y-auto"      >
         <div className="flex flex-row justify-between items-center">
           <h1 className="font-outfit font-bold text-[32px] text-text-primary">
             Invite Team Member
@@ -157,8 +156,8 @@ const InviteTeamMember = ({ onChange, reFetchData, rolesTree }) => {
         </div>
 
         {/* Basic User Info */}
-        <div className="flex flex-col gap-[22px] w-full">
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+        <div className="flex flex-col gap-4 w-full">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InputBox
               label="First Name"
               id="firstName"
@@ -181,8 +180,9 @@ const InviteTeamMember = ({ onChange, reFetchData, rolesTree }) => {
               registerOptions={{ required: "Last name is required !" }}
               errorMessage={errors?.lastName?.message}
             />
-          </span>
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+          </div>
+
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InputBox
               label="Email"
               id="email"
@@ -202,20 +202,21 @@ const InviteTeamMember = ({ onChange, reFetchData, rolesTree }) => {
               register={register}
               setValue={setValue}
               options={roles}
-              className={" !w-full"}
+              className="w-full"
               required
             />
-          </span>
-          <span className="w-full flex flex-row gap-[22px]">
+          </div>
+
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
             {subRoles.length > 0 && (
               <Selector
                 control={control}
-                id={"subRole"}
+                id="subRole"
                 label="Sub Role*"
                 register={register}
                 setValue={setValue}
                 options={subRoles}
-                className={" !w-full"}
+                className="w-full"
                 required
               />
             )}
@@ -232,30 +233,34 @@ const InviteTeamMember = ({ onChange, reFetchData, rolesTree }) => {
               className="w-full"
               bg="bg-white"
             />
-          </span>
-          <div className="flex flex-col gap-2">
+          </div>
+
+          <div className="flex flex-col gap-2 w-full">
             <span className="pl-1 w-auto whitespace-normal text-text-secondary">
               Branch
             </span>
             <BranchSelector
+              className="w-full"
               setSelectedBranch={setSelectedBranch}
               selectedBranch={selectedBranch}
             />
           </div>
         </div>
 
-        <ActiveToggleButton
-          className="w-full"
-          id="status"
-          register={register}
-          control={control}
-        />
+        <div className="w-full">
+          <ActiveToggleButton
+            className="!w-auto !justify-start gap-4 !p-0"
+            id="status"
+            register={register}
+            control={control}
+          />
+        </div>
 
         <div className="flex justify-end w-full">
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white !w-[50%] justify-center"
+            className="bg-primary text-white w-full sm:w-auto sm:min-w-[160px] justify-center"
           >
             Save
           </Button>
@@ -309,18 +314,18 @@ const EditTeamMember = ({ onChange, reFetchData, defaultData }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px]  bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="w-full max-w-2xl bg-white rounded-2xl p-4 sm:p-6 flex flex-col gap-6 max-h-[90vh] overflow-y-auto"
       >
         <div className="flex flex-row justify-between items-center">
-          <h1 className="font-outfit font-bold text-[32px] text-text-primary">
+          <h1 className="font-outfit font-bold text-2xl sm:text-[32px] text-text-primary">
             Edit Team Member
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
         {/* Basic User Info */}
-        <div className="flex flex-col gap-[22px] w-full ">
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+        <div className="flex flex-col gap-4 w-full">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InputBox
               label="First Name"
               id="firstName"
@@ -343,9 +348,9 @@ const EditTeamMember = ({ onChange, reFetchData, defaultData }) => {
               className="w-full"
               bg="bg-white"
             />
-          </span>
+          </div>
 
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InputBox
               label="Email"
               id="email"
@@ -370,11 +375,12 @@ const EditTeamMember = ({ onChange, reFetchData, defaultData }) => {
                   value: defaultData?.role?._id || "",
                 },
               ]}
-              className={" !w-full"}
+              className="w-full"
               required
             />
-          </span>
-          <span className="w-full flex flex-row gap-[22px]">
+          </div>
+
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
             <InputBox
               label="Priority No"
               id="rolePriority"
@@ -387,31 +393,34 @@ const EditTeamMember = ({ onChange, reFetchData, defaultData }) => {
               className="w-full"
               bg="bg-white"
             />
-          </span>
-          <span className="w-full flex flex-row gap-[22px]">
+          </div>
+
+          <div className="w-full flex">
             <label className="flex items-center gap-2">
               <input
                 type="checkbox"
                 {...register("resetPassword")}
-                className=" accent-primary"
+                className="accent-primary w-4 h-4 cursor-pointer"
               />
-              <span>Send password reset email</span>
+              <span className="text-text-primary">Send password reset email</span>
             </label>
-          </span>
+          </div>
         </div>
 
-        <ActiveToggleButton
-          className="w-full"
-          id="status"
-          register={register}
-          control={control}
-        />
+        <div className="w-full">
+          <ActiveToggleButton
+            className="!w-auto !justify-start gap-4 !p-0"
+            id="status"
+            register={register}
+            control={control}
+          />
+        </div>
 
         <div className="flex justify-end w-full">
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white !w-[50%] justify-center"
+            className="bg-primary text-white w-full sm:w-auto sm:min-w-[160px] justify-center"
           >
             Update
           </Button>

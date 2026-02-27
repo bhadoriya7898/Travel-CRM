@@ -2,18 +2,9 @@ import TableLayout from "../../../layout/TableLayout";
 import formatDate from "../../../utils/formateDate";
 
 const ClientQueriesTable = ({ queries }) => (
-  <div className="flex flex-col bg-white p-[10px] rounded-[20px]">
+  <div className="flex flex-col bg-white p-[10px] rounded-[20px] min-w-0">
     <h2 className="text-lg font-semibold mb-3">Queries</h2>
-    <TableLayout
-      columns={[
-        { label: "ID", key: "id" },
-        { label: "Destination", key: "destination" },
-        { label: "From", key: "from" },
-        { label: "To", key: "to" },
-        { label: "Status", key: "status" },
-        { label: "Date", key: "date" },
-      ]}
-    >
+    <TableLayout columns={[ { label: "ID", key: "id" }, { label: "Destination", key: "destination" }, { label: "From", key: "from" }, { label: "To", key: "to" }, { label: "Status", key: "status" }, { label: "Date", key: "date" }, ]} >
       {queries?.map((row, idx) => (
         <tr key={idx}>
           <td>{row?.id}</td>

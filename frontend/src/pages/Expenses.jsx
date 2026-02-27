@@ -187,13 +187,13 @@ const Expenses = () => {
   );
   return (
     <>
-      <div className="flex w-full flex-col  gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white">
-        <div className="flex flex-row justify-between w-full flex-wrap gap-[20px]">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white min-w-0">
+        <div className="flex flex-row justify-between w-full flex-wrap gap-[20px] min-w-0">
           <h1 className="text-text-primary font-medium font-outfit text-[32px]">
             Expenses
           </h1>
 
-          <span className="flex flex-row gap-[20px]">
+          <span className="flex flex-row gap-[20px] min-w-0">
             <BranchSelector
               className="!w-[200px]"
               setSelectedBranch={setSelectedBranch}
@@ -211,7 +211,7 @@ const Expenses = () => {
 
         <form
           onSubmit={handleSubmit(handleFilterByQuery)}
-          className="flex flex-row flex-wrap gap-[10px]"
+          className="flex flex-row flex-wrap gap-[10px] min-w-0"
         >
           <InputBox
             id="toDate"
@@ -219,7 +219,7 @@ const Expenses = () => {
             label={"To Date"}
             placeholder="DD-MM-YYYY"
             register={register}
-            className=" !w-[200px]"
+            className="!w-[200px]"
           />
           <InputBox
             id="fromDate"
@@ -227,7 +227,7 @@ const Expenses = () => {
             label={"From Date"}
             placeholder="DD-MM-YYYY"
             register={register}
-            className=" !w-[200px]"
+            className="!w-[200px]"
           />
           <InputBox
             id="Keyword"
@@ -235,7 +235,7 @@ const Expenses = () => {
             label={"Keyword"}
             placeholder="Keyword"
             register={register}
-            className=" !w-[200px]"
+            className="!w-[200px]"
           />
 
           <Selector
@@ -270,8 +270,8 @@ const Expenses = () => {
           </Button>
         </form>
 
-        <div className="flex flex-row flex-wrap gap-[11px] w-full justify-between">
-          <span className="w-full sm:w-[310px] h-[67px] rounded-[14px] text-center border-1 border-border-color ">
+        <div className="flex flex-row flex-wrap gap-[11px] w-full justify-between min-w-0">
+          <span className="w-full sm:w-[310px] h-[67px] rounded-[14px] text-center border-1 border-border-color">
             <h1 className="font-outfit font-bold text-[22px] text-text-primary">
               {" "}
               &#x20b9; {amountStates.totel}
@@ -281,7 +281,7 @@ const Expenses = () => {
             </h3>
           </span>
 
-          <span className="w-full sm:w-[310px] h-[67px] rounded-[14px] text-center border-1 border-border-color ">
+          <span className="w-full sm:w-[310px] h-[67px] rounded-[14px] text-center border-1 border-border-color">
             <h1 className="font-outfit font-bold text-[22px] text-text-primary">
               &#x20b9; {amountStates.paid}
             </h1>
@@ -290,7 +290,7 @@ const Expenses = () => {
             </h3>
           </span>
 
-          <span className="w-full sm:w-[310px] h-[67px] rounded-[14px] text-center border-1 border-border-color ">
+          <span className="w-full sm:w-[310px] h-[67px] rounded-[14px] text-center border-1 border-border-color">
             <h1 className="font-outfit font-bold text-[22px] text-text-primary">
               &#x20b9; {amountStates.pending}
             </h1>
@@ -303,7 +303,7 @@ const Expenses = () => {
         <div>
           <TableLayout columns={tbColumns}>
             {currentData?.map((row) => (
-              <tr key={row.id} className="h-[30px]  rounded-lg ">
+              <tr key={row.id} className="h-[30px] rounded-lg">
                 {tbColumns.map((col) => (
                   <td
                     key={col.key}
@@ -311,7 +311,7 @@ const Expenses = () => {
                   >
                     {/* Conditional rendering */}
                     {col.key === "supplierName" ? (
-                      <span className=" ">
+                      <span className="">
                         {`${row.firstName} ${row.lastName} `}
                       </span>
                     ) : col.key === "date" ? (

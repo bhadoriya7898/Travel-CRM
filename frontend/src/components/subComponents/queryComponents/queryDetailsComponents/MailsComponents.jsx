@@ -59,24 +59,24 @@ const ComposeMail = ({ onChange, queryDetails, refetchQueryDetails }) => {
 
   return (
     <ModalContainer>
-      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px]">
-        <span className="flex flex-row justify-between items-center">
-          <h1 className="text-[24px] font-semibold  ">Compose Email</h1>
+      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px] min-w-0">
+        <span className="flex flex-row justify-between items-center min-w-0">
+          <h1 className="text-[24px] font-semibold">Compose Email</h1>
           <Button onClick={() => onChange()}>X</Button>
         </span>
 
         <form
           onSubmit={handleSubmit(onFormSubmit)}
-          className="flex flex-col gap-[25px]"
+          className="flex flex-col gap-[25px] min-w-0"
         >
           <h1>From : {user?.email}</h1>
 
           <DashLine />
-          <div className="flex flex-row gap-[12px] items-center cursor-pointer ">
-            <span className="h-[42px] w-[42px] bg-primary rounded-full flex items-center justify-center text-secondery">
+          <div className="flex flex-row gap-[12px] items-center cursor-pointer min-w-0">
+            <span className="h-[42px] w-[42px] bg-primary rounded-full flex items-center justify-center text-secondery min-w-0">
               {user.firstName[0]}
             </span>
-            <span className=" lg:flex flex-col ">
+            <span className="lg:flex flex-col min-w-0">
               <h1 className="font-bold text-text-primary text-[16px]">{`${user?.firstName} ${user?.lastName}`}</h1>
               <span className="text-[16px]">
                 <p>
@@ -120,7 +120,7 @@ const ComposeMail = ({ onChange, queryDetails, refetchQueryDetails }) => {
             name="attachments"
             multiple
           />
-          <div className="flex justify-end">
+          <div className="flex justify-end min-w-0">
             <Button
               loading={isSubmitting}
               className="bg-primary text-white"
@@ -146,9 +146,9 @@ const MailsSection = ({ queryDetails, refetchQueryDetails }) => {
   ];
   console.log(queryDetails?.mails);
   return (
-    <div className="w-full flex flex-col gap-[20px]">
-      <div className="flex flex-row items-center justify-between">
-        <span className="flex flex-row gap-[20px]">
+    <div className="w-full flex flex-col gap-[20px] min-w-0">
+      <div className="flex flex-row items-center justify-between min-w-0">
+        <span className="flex flex-row gap-[20px] min-w-0">
           <Button
             onClick={() => setComposeMail(true)}
             className="bg-primary text-white"
@@ -166,15 +166,15 @@ const MailsSection = ({ queryDetails, refetchQueryDetails }) => {
         <TableLayout columns={tbColumns}>
           {queryDetails?.mails?.length > 0 ? (
             queryDetails?.mails.map((row) => (
-              <tr key={row.id} className="h-[30px]  rounded-lg ">
+              <tr key={row.id} className="h-[30px] rounded-lg">
                 {tbColumns.map((col) => (
                   <td
                     key={col.key}
                     className="text-sm text-text-primary align-top"
                   >
                     {col.key === "to" ? (
-                      <span className="inline-flex gap-[4px] items-center">
-                        <FaArrowAltCircleLeft className="text-primary " />
+                      <span className="inline-flex gap-[4px] items-center min-w-0">
+                        <FaArrowAltCircleLeft className="text-primary" />
                         <h1>{row?.to}</h1>
                       </span>
                     ) : col.key === "createdAt" ? (

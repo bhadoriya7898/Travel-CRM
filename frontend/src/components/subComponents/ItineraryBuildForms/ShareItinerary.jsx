@@ -165,30 +165,26 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
 
   return (
     <ModalContainer>
-      <div className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[40px]">
+      <div className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[40px] min-w-0">
         {/* Header */}
-        <div className="flex flex-row justify-between items-center">
-          <h1 className="font-outfit font-bold text-[32px] text-text-primary inline-flex items-center gap-[10px]">
+        <div className="flex flex-row justify-between items-center min-w-0">
+          <h1 className="font-outfit font-bold text-[32px] text-text-primary inline-flex items-center gap-[10px] min-w-0">
             <FaTelegramPlane /> Share
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-row w-full justify-between">
+        <div className="flex flex-row w-full justify-between min-w-0">
           <span
             onClick={() => setPrivatly(true)}
-            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${
-              isPrivatly ? "bg-primary text-white" : "bg-secondery"
-            }`}
+            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${ isPrivatly ? "bg-primary text-white" : "bg-secondery" }`}
           >
             SHARE PRIVATELY
           </span>
           <span
             onClick={() => setPrivatly(false)}
-            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${
-              !isPrivatly ? "bg-primary text-white" : "bg-secondery"
-            }`}
+            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${ !isPrivatly ? "bg-primary text-white" : "bg-secondery" }`}
           >
             SHARE PUBLICLY
           </span>
@@ -198,7 +194,7 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
         {isPrivatly ? (
           <form
             onSubmit={handleSubmit(onFormSubmit)}
-            className="flex flex-col gap-[30px]"
+            className="flex flex-col gap-[30px] min-w-0"
           >
             <span>
               <div className="text-[16px] mb-[16px]">
@@ -211,7 +207,7 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
             </span>
 
             {/* 🔍 Search Bar */}
-            <div className="flex justify-between items-center mb-[10px]">
+            <div className="flex justify-between items-center mb-[10px] min-w-0">
               <input
                 type="text"
                 value={searchQuery}
@@ -222,7 +218,7 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
             </div>
 
             {/* 📋 Client List */}
-            <div className="flex flex-col gap-[10px]">
+            <div className="flex flex-col gap-[10px] min-w-0">
               {filteredClients?.length > 0 ? (
                 <TableLayout columns={tbColumns} className={"!max-h-[200px]"}>
                   {filteredClients.map((row) => (
@@ -259,7 +255,7 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
             </div>
 
             {/* CC & Message */}
-            <div className="flex flex-col gap-[20px] w-full">
+            <div className="flex flex-col gap-[20px] w-full min-w-0">
               <InputBox
                 id="ccmail"
                 register={register}
@@ -284,12 +280,12 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
             </Button>
           </form>
         ) : (
-          <div className="flex flex-col gap-[30px]">
+          <div className="flex flex-col gap-[30px] min-w-0">
             <h1>
               Activate link to enable the ability to share this itinerary with
               anyone (no sign-in required).
             </h1>
-            <div className="flex items-center gap-[8px]">
+            <div className="flex items-center gap-[8px] min-w-0">
               <input
                 type="checkbox"
                 checked={linkSharing}
@@ -301,21 +297,21 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
               </span>
             </div>
             <span>
-              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap">
+              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap min-w-0">
                 With Price (Copy this link)
                 <Button
                   onClick={() => handleWhatsappShare(withPriceLink)}
-                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded"
+                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded min-w-0"
                 >
                   <FaWhatsapp /> Tour Package
                 </Button>
               </div>
-              <div className="flex gap-[8px] items-center   rounded-[10px] p-[4px] border-1 border-border-color">
+              <div className="flex gap-[8px] items-center rounded-[10px] p-[4px] border-1 border-border-color min-w-0">
                 <input
                   type="text"
                   value={withPriceLink}
                   readOnly
-                  className="flex-1 bg-transparent p-1 outline-none select-all"
+                  className="flex-1 bg-transparent p-1 outline-none select-all min-w-0"
                   onFocus={(e) => e.target.select()}
                 />
                 <Button onClick={() => copyLink(withPriceLink)} className="">
@@ -324,22 +320,22 @@ const ShareItinerary = ({ onChange, itineraryId = "" }) => {
               </div>
             </span>
             <span>
-              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap">
+              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap min-w-0">
                 Without Price (Copy this link)
                 <Button
                   onClick={() => handleWhatsappShare(withoutPriceLink)}
-                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded"
+                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded min-w-0"
                 >
                   <FaWhatsapp /> Tour Package
                 </Button>
               </div>
 
-              <div className="flex gap-[8px] items-center   rounded-[10px] p-[4px] border-1 border-border-color">
+              <div className="flex gap-[8px] items-center rounded-[10px] p-[4px] border-1 border-border-color min-w-0">
                 <input
                   type="text"
                   value={withoutPriceLink}
                   readOnly
-                  className="flex-1 bg-transparent p-1 outline-none select-all"
+                  className="flex-1 bg-transparent p-1 outline-none select-all min-w-0"
                   onFocus={(e) => e.target.select()}
                 />
                 <Button
@@ -514,30 +510,26 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
 
   return (
     <ModalContainer>
-      <div className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[40px]">
+      <div className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[40px] min-w-0">
         {/* Header */}
-        <div className="flex flex-row justify-between items-center">
-          <h1 className="font-outfit font-bold text-[32px] text-text-primary inline-flex items-center gap-[10px]">
+        <div className="flex flex-row justify-between items-center min-w-0">
+          <h1 className="font-outfit font-bold text-[32px] text-text-primary inline-flex items-center gap-[10px] min-w-0">
             <FaTelegramPlane /> Share
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-row w-full justify-between">
+        <div className="flex flex-row w-full justify-between min-w-0">
           <span
             onClick={() => setPrivatly(true)}
-            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${
-              isPrivatly ? "bg-primary text-white" : "bg-secondery"
-            }`}
+            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${ isPrivatly ? "bg-primary text-white" : "bg-secondery" }`}
           >
             SHARE PRIVATELY
           </span>
           <span
             onClick={() => setPrivatly(false)}
-            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${
-              !isPrivatly ? "bg-primary text-white" : "bg-secondery"
-            }`}
+            className={`w-[40%] p-[10px] rounded-[10px] cursor-pointer text-center ${ !isPrivatly ? "bg-primary text-white" : "bg-secondery" }`}
           >
             SHARE PUBLICLY
           </span>
@@ -547,7 +539,7 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
         {isPrivatly ? (
           <form
             onSubmit={handleSubmit(onFormSubmit)}
-            className="flex flex-col gap-[30px]"
+            className="flex flex-col gap-[30px] min-w-0"
           >
             <span>
               <div className="text-[16px] mb-[16px]">
@@ -560,7 +552,7 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
             </span>
 
             {/* 🔍 Search Bar */}
-            <div className="flex justify-between items-center mb-[10px]">
+            <div className="flex justify-between items-center mb-[10px] min-w-0">
               <input
                 type="text"
                 value={searchQuery}
@@ -572,7 +564,7 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
 
             {/* 📋 Client List */}
 
-            <div className="flex flex-col gap-[10px]">
+            <div className="flex flex-col gap-[10px] min-w-0">
               {filteredClients?.length > 0 ? (
                 <TableLayout columns={tbColumns} className={"!max-h-[200px]"}>
                   {filteredClients.map((row) => (
@@ -615,7 +607,7 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
             </div>
 
             {/* CC & Message */}
-            <div className="flex flex-col gap-[20px] w-full">
+            <div className="flex flex-col gap-[20px] w-full min-w-0">
               <InputBox
                 id="ccmail"
                 register={register}
@@ -642,12 +634,12 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
             </Button>
           </form>
         ) : (
-          <div className="flex flex-col gap-[30px]">
+          <div className="flex flex-col gap-[30px] min-w-0">
             <h1>
               Activate link to enable the ability to share this itinerary with
               anyone (no sign-in required).
             </h1>
-            <div className="flex items-center gap-[8px]">
+            <div className="flex items-center gap-[8px] min-w-0">
               <input
                 type="checkbox"
                 checked={linkSharing}
@@ -659,21 +651,21 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
               </span>
             </div>
             <span>
-              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap">
+              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap min-w-0">
                 With Price (Copy this link)
                 <Button
                   onClick={() => handleWhatsappShare(withPriceLink)}
-                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded"
+                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded min-w-0"
                 >
                   <FaWhatsapp /> Tour Package
                 </Button>
               </div>
-              <div className="flex gap-[8px] items-center   rounded-[10px] p-[4px] border-1 border-border-color">
+              <div className="flex gap-[8px] items-center rounded-[10px] p-[4px] border-1 border-border-color min-w-0">
                 <input
                   type="text"
                   value={withPriceLink}
                   readOnly
-                  className="flex-1 bg-transparent p-1 outline-none select-all"
+                  className="flex-1 bg-transparent p-1 outline-none select-all min-w-0"
                   onFocus={(e) => e.target.select()}
                 />
                 <Button onClick={() => copyLink(withPriceLink)} className="">
@@ -682,22 +674,22 @@ const ShareProposal = ({ onChange, proposalId = "", queryId }) => {
               </div>
             </span>
             <span>
-              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap">
+              <div className="font-bold mb-[4px] inline-flex items-center justify-between w-full flex-wrap min-w-0">
                 Without Price (Copy this link)
                 <Button
                   onClick={() => handleWhatsappShare(withoutPriceLink)}
-                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded"
+                  className="flex items-center bg-green-200 gap-2 px-3 py-1 rounded min-w-0"
                 >
                   <FaWhatsapp /> Tour Package
                 </Button>
               </div>
 
-              <div className="flex gap-[8px] items-center   rounded-[10px] p-[4px] border-1 border-border-color">
+              <div className="flex gap-[8px] items-center rounded-[10px] p-[4px] border-1 border-border-color min-w-0">
                 <input
                   type="text"
                   value={withoutPriceLink}
                   readOnly
-                  className="flex-1 bg-transparent p-1 outline-none select-all"
+                  className="flex-1 bg-transparent p-1 outline-none select-all min-w-0"
                   onFocus={(e) => e.target.select()}
                 />
                 <Button

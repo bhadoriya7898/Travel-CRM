@@ -80,7 +80,7 @@ const Currency = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col  gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white min-w-0">
         <AdminSettingHeader
           title="Currency"
           searchQuery={searchQuery}
@@ -92,7 +92,7 @@ const Currency = () => {
 
         <TableLayout columns={tbColumns}>
           {currentData?.map((row) => (
-            <tr key={row.id} className="h-[30px]  rounded-lg ">
+            <tr key={row.id} className="h-[30px] rounded-lg">
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
@@ -100,11 +100,7 @@ const Currency = () => {
                 >
                   {col.key === "status" ? (
                     <Button
-                      className={`!py-[5px]  ${
-                        row.status === "active"
-                          ? "bg-primary text-white"
-                          : "bg-primary/50 text-white"
-                      }`}
+                      className={`!py-[5px] ${ row.status === "active" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                     >
                       {row.status}
                     </Button>

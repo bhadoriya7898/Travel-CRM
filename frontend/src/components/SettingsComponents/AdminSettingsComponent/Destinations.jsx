@@ -82,7 +82,7 @@ const Destinations = () => {
 
   return (
     <>
-      <div className="flex w-full flex-col  gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white">
+      <div className="flex w-full flex-col gap-[35px] rounded-[20px] border-1 border-border-color p-[10px] bg-white min-w-0">
         <AdminSettingHeader
           title="Destination"
           searchQuery={searchQuery}
@@ -98,7 +98,7 @@ const Destinations = () => {
         />
         <TableLayout columns={tbColumns}>
           {currentData?.map((row) => (
-            <tr key={row.id} className="h-[30px]  rounded-lg ">
+            <tr key={row.id} className="h-[30px] rounded-lg">
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
@@ -107,11 +107,7 @@ const Destinations = () => {
                   {/* Conditional rendering */}
                   {col.key === "Status" ? (
                     <Button
-                      className={`!py-[5px]  ${
-                        row.Status === "Active"
-                          ? "bg-primary text-white"
-                          : "bg-primary/50 text-white"
-                      }`}
+                      className={`!py-[5px] ${ row.Status === "Active" ? "bg-primary text-white" : "bg-primary/50 text-white" }`}
                     >
                       {row.Status}
                     </Button>

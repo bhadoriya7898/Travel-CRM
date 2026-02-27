@@ -1,3 +1,5 @@
+// src/pages/Reports/components/ProfitLossFilters.jsx
+
 import Button from "../../../../components/ui/Button";
 import InputBox from "../../../../components/ui/InputBox";
 import Selector from "../../../../components/ui/Selector";
@@ -20,69 +22,81 @@ const ProfitLossFilters = ({
 }) => (
   <form
     onSubmit={handleSubmit(onSubmit)}
-    className="flex flex-row flex-wrap gap-[10px]"
+    className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
   >
+    {/* From Date */}
     <InputBox
       id="fromDate"
       type="date"
-      label={"From Date"}
+      label="From Date"
       placeholder="DD-MM-YYYY"
       register={register}
-      className="!w-[200px]"
+      className="w-full"
     />
+
+    {/* To Date */}
     <InputBox
       id="toDate"
       type="date"
-      label={"To Date"}
+      label="To Date"
       placeholder="DD-MM-YYYY"
       register={register}
-      className="!w-[200px]"
+      className="w-full"
     />
+
+    {/* Keyword */}
     <InputBox
       id="Keyword"
       type="text"
-      label={"Keyword"}
+      label="Keyword"
       placeholder="Keyword"
       register={register}
-      className="!w-[200px]"
+      className="w-full"
     />
 
+    {/* Destination */}
     <Selector
       control={control}
-      id={"destination"}
-      label=""
+      id="destination"
+      label="Destination"
       register={register}
       setValue={setValue}
       options={destinationOptions}
-      className=""
       required={false}
+      className="w-full"
     />
 
-    <Button loading={isSubmitting} type="submit">
-      <FiSearch />
-    </Button>
-    <Button
-      type="button"
-      onClick={() => {
-        reset();
-        fetchProfitAndLossDetails();
-      }}
-    >
-      Reset
-    </Button>
+    {/* Buttons Section */}
+    <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-wrap gap-3 items-center">
 
-    <ExportToExcel
-      data={filteredBranches}
-      columns={tbColumns}
-      fileName="Profit_Loss_Report"
-      summaryData={dataColumns.map((col) => ({
-        label: col.label,
-        count: col.count,
-      }))}
-      summaryTitle="Report Summary"
-      buttonText="Export"
-      disabled={filteredBranches.length === 0}
-    />
+      <Button loading={isSubmitting} type="submit">
+        <FiSearch />
+      </Button>
+
+      <Button
+        type="button"
+        onClick={() => {
+          reset();
+          fetchProfitAndLossDetails();
+        }}
+      >
+        Reset
+      </Button>
+
+      <ExportToExcel
+        data={filteredBranches}
+        columns={tbColumns}
+        fileName="Profit_Loss_Report"
+        summaryData={dataColumns.map((col) => ({
+          label: col.label,
+          count: col.count,
+        }))}
+        summaryTitle="Report Summary"
+        buttonText="Export"
+        disabled={filteredBranches.length === 0}
+      />
+
+    </div>
   </form>
 );
 

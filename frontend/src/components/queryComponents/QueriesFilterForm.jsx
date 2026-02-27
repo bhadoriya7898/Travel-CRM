@@ -87,14 +87,14 @@ const QueriesFilterForm = ({
     onSubmit();
   }, [statusChange]);
   return (
-    <form onSubmit={onSubmit} className="flex flex-row flex-wrap gap-[10px]">
+    <form onSubmit={onSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
       <InputBox
         id="fromDate"
         type="date"
         label="From Date"
         placeholder="DD-MM-YYYY"
         register={register}
-        className="!w-[200px]"
+        className="w-full"
       />
 
       <InputBox
@@ -103,7 +103,7 @@ const QueriesFilterForm = ({
         label="To Date"
         placeholder="DD-MM-YYYY"
         register={register}
-        className="!w-[200px]"
+        className="w-full"
       />
 
       <InputBox
@@ -112,75 +112,88 @@ const QueriesFilterForm = ({
         label="Keyword"
         placeholder="Keyword"
         register={register}
-        className="!w-[200px]"
+        className="w-full"
       />
 
-      <Selector
-        control={control}
-        id="destination"
-        label="Destination"
-        register={register}
-        setValue={setValue}
-        options={destinationOptions}
-      />
+      <div className="w-full">
+        <Selector
+          control={control}
+          id="destination"
+          label="Destination"
+          register={register}
+          setValue={setValue}
+          options={destinationOptions}
+        />
+      </div>
 
-      <Selector
-        control={control}
-        id="user"
-        label="Assign To"
-        register={register}
-        setValue={setValue}
-        options={[
-          { label: "All", value: "" },
-          ...(rolesByBranch[selectedBranch?._id]?.map((role) => ({
-            label: role?.name,
-            value: role?._id,
-          })) || []),
-        ]}
-      />
+      <div className="w-full">
+        <Selector
+          control={control}
+          id="user"
+          label="Assign To"
+          register={register}
+          setValue={setValue}
+          options={[
+            { label: "All", value: "" },
+            ...(rolesByBranch[selectedBranch?._id]?.map((role) => ({
+              label: role?.name,
+              value: role?._id,
+            })) || []),
+          ]}
+        />
+      </div>
 
-      <Selector
-        control={control}
-        id="leadSource"
-        label="Source"
-        register={register}
-        setValue={setValue}
-        options={sourceOptions}
-      />
+      <div className="w-full">
+        <Selector
+          control={control}
+          id="leadSource"
+          label="Source"
+          register={register}
+          setValue={setValue}
+          options={sourceOptions}
+        />
+      </div>
 
-      <Selector
-        control={control}
-        id="type"
-        label="Client type"
-        register={register}
-        setValue={setValue}
-        options={[
-          { label: "All", value: "" },
-          { label: "Client", value: "Client" },
-          { label: "Agent", value: "Agent" },
-          { label: "Corporate", value: "Corporate" },
-        ]}
-      />
-      <Selector
-        control={control}
-        id="status"
-        label="Status"
-        register={register}
-        setValue={setValue}
-        options={queryStatus}
-      />
+      <div className="w-full">
+        <Selector
+          control={control}
+          id="type"
+          label="Client type"
+          register={register}
+          setValue={setValue}
+          options={[
+            { label: "All", value: "" },
+            { label: "Client", value: "Client" },
+            { label: "Agent", value: "Agent" },
+            { label: "Corporate", value: "Corporate" },
+          ]}
+        />
+      </div>
 
-      <Button loading={isSubmitting} type="submit">
-        <FiSearch />
-      </Button>
+      <div className="w-full">
+        <Selector
+          control={control}
+          id="status"
+          label="Status"
+          register={register}
+          setValue={setValue}
+          options={queryStatus}
+        />
+      </div>
 
-      <Button
-        onClick={onResetFilters}
-        className="bg-primary text-white"
-        type="button"
-      >
-        Reset
-      </Button>
+      <div className="col-span-1 sm:col-span-2 lg:col-span-4 flex flex-wrap gap-3 justify-start lg:justify-end">
+        <Button loading={isSubmitting} type="submit" className="shrink-0">
+          <FiSearch />
+        </Button>
+
+        <Button
+          onClick={onResetFilters}
+          className="bg-primary text-white shrink-0"
+          type="button"
+        >
+          Reset
+        </Button>
+      </div>
     </form>
   );
 };
