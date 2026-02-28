@@ -66,14 +66,21 @@ const AddVoucher = ({
 
     // Fetch Dropdown Data
     const fetchData = async () => {
-      const companyName = user?.companyData?.name || user?.company?.name || user?.branch?.company?.name || "our company";
+      let companyName = user?.companyData?.name || user?.company?.name || user?.branch?.company?.name || "our company";
+      
+      try {
+        // Fetch dynamic company name from the backend API
+        const userRes = await axiosInstance.get("users/me");
+        if (userRes.data.success && userRes.data.user?.companyData?.name) {
+          companyName = userRes.data.user.companyData.name;
+        }
+      } catch (error) {
+        console.error("Error fetching user profile for company name:", error);
+      }
 
       setValue(
         "title",
-        `Dear ${clientName},
-
-Thank you for choosing ${companyName}!
-We are delighted to confirm your reservation as follows:`
+        `Dear ${clientName}, Thank you for choosing ${companyName}! We are delighted to confirm your reservation as follows:`
       );
       try {
         const branchId = queryDetails?.branch?._id || queryDetails?.branch;
@@ -712,6 +719,23 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
 
 const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
   const { user } = useSelector((state) => state.auth);
+  const [companyName, setCompanyName] = useState(
+    user?.companyData?.name || user?.company?.name || user?.branch?.company?.name || "our company"
+  );
+  
+  useEffect(() => {
+    const fetchCompany = async () => {
+      try {
+        const userRes = await axiosInstance.get("users/me");
+        if (userRes.data.success && userRes.data.user?.companyData?.name) {
+          setCompanyName(userRes.data.user.companyData.name);
+        }
+      } catch (error) {
+        console.error("Error fetching company name for voucher:", error);
+      }
+    };
+    fetchCompany();
+  }, []);
 
   if (!voucher) return null;
 
@@ -750,9 +774,11 @@ const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
         </div>
 
         {/* Greeting Section */}
-        <div className="text-[15px] text-gray-700 leading-relaxed">
-          {voucher?.title}
-        </div>
+        <div className="text-[15px] text-gray-700 leading-relaxed"
+            dangerouslySetInnerHTML={{
+                __html: voucher?.title?.replace(/Tripocio!?/gi, `<b>${companyName}</b>`)
+            }}
+        />
 
         {/* Main Info Box (Quotation Style) */}
         <div className="bg-[#F2F3F7] p-[20px] rounded-[15px]">
@@ -818,7 +844,7 @@ const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
 
         {/* Footer */}
         <div className="border-t pt-[15px] text-center text-sm text-gray-500 italic">
-          Thank you for choosing our company.
+          Thank you for choosing {companyName}.
           We wish you a pleasant stay!
         </div>
 

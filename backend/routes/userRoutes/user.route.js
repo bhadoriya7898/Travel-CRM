@@ -8,12 +8,16 @@ import {
   userProfileUpdate,
   userRegister,
   userUpdate,
+  getMyProfile,
 } from "../../controllers/userController/user.controller.js";
 import { isLoggedIn } from "../../middlewares/isLoggedIn.js";
 import { checkUserType } from "../../middlewares/checkUserType.js";
 import { tenantResolver } from "../../middlewares/tenantResolver.js";
 
 export const userRouter = express.Router();
+
+//! Get My Profile (private)
+userRouter.get("/me", isLoggedIn, tenantResolver, getMyProfile);
 
 //! Login User(public)
 userRouter.post("/login", userLogin);

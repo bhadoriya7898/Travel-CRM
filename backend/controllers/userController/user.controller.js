@@ -612,3 +612,40 @@ export const changePassword = asyncHandler(async (req, res) => {
     .status(201)
     .json({ success: true, message: "Password changed successfully !" });
 });
+
+
+export const getMyProfile = asyncHandler(async (req, res) => {
+  const _id = req?.userAuth?._id;
+
+  if (!_id) {
+    throw new Error("Not authorized, no user found in request!");
+  }
+
+  // Trigger the database connection pipeline to ensure the DB connection is cached
+  // and the "New database connection established" log fires as expected.
+  // We do this here because we fetch the profile from Master DB below.
+    await req.getTenantModel("User");
+ 
+
+  // Fetch from MasterUser to get the core details (safest for account owners that may not exist in Tenant DB)
+  const user = await MasterUser.findById(_id)
+    .populate("company")
+    .select("-password");
+
+  if (!user) {
+    throw new Error("User not found!");
+  }
+
+  // Map company to companyData similar to how login handles it natively
+  const userObj = user.toObject();
+  
+  if (userObj.company) {
+    userObj.companyData = userObj.company;
+  }
+
+  res.status(200).json({
+    success: true,
+    message: "User profile fetched successfully!",
+    user: userObj,
+  });
+});
