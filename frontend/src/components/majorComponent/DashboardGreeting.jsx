@@ -17,7 +17,7 @@ export default function DashboardClock() {
   const h = time.getHours() % 12;
 
   // Calculate rotation angles
-//   const secondDeg = (s / 60) * 360;
+  //   const secondDeg = (s / 60) * 360;
   const minuteDeg = (m / 60) * 360 + (s / 60) * 6;
   const hourDeg = (h / 12) * 360 + (m / 60) * 30;
 
@@ -88,41 +88,41 @@ export default function DashboardClock() {
             className={""}
           />
         </div> */}
-           <div className="clock-face hidden sm:block">
-        {/* Marks */}
-        <div className="tick t1" />
-        <div className="tick t2" />
-        {/* <div className="tick t3" /> */}
-        <div className="tick t4" />
-        <div className="tick t5" />
-        {/* <div className="tick t6" /> */}
-        <div className="tick t7" />
-        <div className="tick t8" />
-        {/* <div className="tick t9" /> */}
-        <div className="tick t10" />
-        <div className="tick t11" />
-        {/* Hands */}
-       <div
-  className="hand hour"
-  style={{ transform: `translate(-50%, -100%) rotate(${hourDeg}deg)` }}
-/>
-<div
-  className="hand minute"
-  style={{ transform: `translate(-50%, -100%) rotate(${minuteDeg}deg)` }}
-/>
-{/* <div
+        <div className="clock-face hidden sm:block">
+          {/* Marks */}
+          <div className="tick t1" />
+          <div className="tick t2" />
+          {/* <div className="tick t3" /> */}
+          <div className="tick t4" />
+          <div className="tick t5" />
+          {/* <div className="tick t6" /> */}
+          <div className="tick t7" />
+          <div className="tick t8" />
+          {/* <div className="tick t9" /> */}
+          <div className="tick t10" />
+          <div className="tick t11" />
+          {/* Hands */}
+          <div
+            className="hand hour"
+            style={{ transform: `translate(-50%, -100%) rotate(${hourDeg}deg)` }}
+          />
+          <div
+            className="hand minute"
+            style={{ transform: `translate(-50%, -100%) rotate(${minuteDeg}deg)` }}
+          />
+          {/* <div
   className="hand second"
   style={{ transform: `translate(-50%, -100%) rotate(${secondDeg}deg)` }}
 /> */}
 
-        {/* Numbers */}
-        <div className="number num12">12</div>
-        <div className="number num3">3</div>
-        <div className="number num6">6</div>
-        <div className="number num9">9</div>
-        {/* Center Dot */}
-        <div className="center-dot" />
-      </div>
+          {/* Numbers */}
+          <div className="number num12">12</div>
+          <div className="number num3">3</div>
+          <div className="number num6">6</div>
+          <div className="number num9">9</div>
+          {/* Center Dot */}
+          <div className="center-dot" />
+        </div>
 
 
       </div>

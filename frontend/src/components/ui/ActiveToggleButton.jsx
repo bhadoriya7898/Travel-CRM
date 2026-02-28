@@ -6,8 +6,8 @@ const ActiveToggleButton = ({
   id,
   control,
   label = "Active",
-  className,
-  onClick = () => {},
+  className = "",
+  onClick = () => { },
 }) => {
   const { field } = useController({
     name: id,
@@ -22,24 +22,34 @@ const ActiveToggleButton = ({
     }
   }, [field.value, field.onChange]);
 
+  const isActive = value === "active";
+
   return (
     <div
-      className={`flex items-center justify-between w-full min-w-sm p-2 ${className}`}
+      className={`flex items-center justify-between gap-4 ${className}`}
     >
-      <span className="text-lg font-semibold">{label}</span>
+      <span className="text-sm sm:text-base font-medium text-text-primary">
+        {label}
+      </span>
 
       <button
         type="button"
         onClick={() => {
           onClick();
-          field.onChange(value === "active" ? "inactive" : "active");
+          field.onChange(isActive ? "inactive" : "active");
         }}
-        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 cursor-pointer 
-          ${value === "active" ? "bg-primary" : "bg-gray-300"}`}
+        className={`
+          relative inline-flex h-6 w-11 items-center 
+          rounded-full transition-colors duration-300
+          ${isActive ? "bg-primary" : "bg-gray-300"}
+        `}
       >
         <span
-          className={`inline-block h-5 w-5 transform rounded-full bg-white  transition-transform duration-300  
-            ${value === "active" ? "translate-x-6" : "translate-x-1"}`}
+          className={`
+            inline-block h-5 w-5 transform rounded-full bg-white
+            transition-transform duration-300 shadow
+            ${isActive ? "translate-x-6" : "translate-x-1"}
+          `}
         />
       </button>
     </div>

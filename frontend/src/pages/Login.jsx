@@ -14,48 +14,58 @@ const Login = () => {
     handleSubmit,
     formState: { isSubmitting },
   } = useForm();
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { user, loading, error } = useSelector((state) => state.auth);
+  const { loading } = useSelector((state) => state.auth);
 
   const onSubmit = async (data) => {
     try {
-      const result = await dispatch(loginUser(data)).unwrap(); // wait for success
-
+      const result = await dispatch(loginUser(data)).unwrap();
       if (result?.token) {
         navigate("/");
       }
     } catch (err) {
-      const message = err?.message || err?.response?.data?.message || "Something went wrong";
+      const message =
+        err?.message ||
+        err?.response?.data?.message ||
+        "Something went wrong";
       toast.error(message);
-      console.error("Login failed:", err);
     }
   };
 
   return (
     <AuthLayout>
-      <div className="  flex flex-col gap-[97px] items-center justify-center w-[420px] p-2">
-        <div className="w-full">
-          <h1 className="text-primary font-outfit font-bold text-[32px]">
+      <div className="w-full max-w-[420px] mx-auto px-4 flex flex-col gap-10">
+
+        {/* Header */}
+        <div className="flex flex-col gap-2 text-center sm:text-left">
+          <h1 className="text-primary font-bold text-2xl sm:text-3xl">
             Hi, Welcome back
           </h1>
-          <p>More effectively with optimized workflows.</p>
+          <p className="text-text-secondary text-sm sm:text-base">
+            More effectively with optimized workflows.
+          </p>
         </div>
 
+        {/* Form */}
         <form
-          method="post"
           onSubmit={handleSubmit(onSubmit)}
-          className="flex flex-col items-center justify-center w-full gap-[40px]"
+          className="flex flex-col gap-8"
         >
-          <span className="w-full">
-            <h1 className="font-outfit font-bold  ">Sign in to your account</h1>
-            <p className="text-text-secondary">
-              Don't have an account?
-              <Link className="text-primary">Get started</Link>
+          <div className="flex flex-col gap-2">
+            <h2 className="font-semibold text-text-primary">
+              Sign in to your account
+            </h2>
+            <p className="text-text-secondary text-sm">
+              Don't have an account?{" "}
+              <Link to="/register" className="text-primary font-medium">
+                Get started
+              </Link>
             </p>
-          </span>
+          </div>
 
-          <div className="flex flex-col gap-[24px] w-full">
+          <div className="flex flex-col gap-6">
             <InputBox
               id="email"
               label="Email"
@@ -63,8 +73,9 @@ const Login = () => {
               required
               placeholder="Enter Email"
               type="email"
-              className={"w-full "}
+              className="w-full"
             />
+
             <InputBox
               id="password"
               label="Password"
@@ -72,16 +83,16 @@ const Login = () => {
               required
               placeholder="Enter Password"
               type="password"
-              className={"w-full"}
+              className="w-full"
             />
 
             <Button
               type="submit"
-              className="bg-primary text-white w-full text-center justify-center disabled:opacity-50"
+              className="bg-primary text-white w-full justify-center"
               disabled={loading}
               loading={isSubmitting}
             >
-              {loading ? "Login..." : "Login"}
+              {loading ? "Logging in..." : "Login"}
             </Button>
           </div>
         </form>

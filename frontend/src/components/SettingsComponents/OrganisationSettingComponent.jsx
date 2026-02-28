@@ -31,11 +31,11 @@ const EditOrganisation = ({ onChange, data, fetchOrganizationDetails }) => {
     }
   }, [data, reset]);
 
-  const onFormSubmit = async (data) => {
+  const onFormSubmit = async (formData) => {
     try {
       const res = await axiosInstance.put(
         "/organisation-settings/update",
-        data
+        formData
       );
       toast.success(res.data.message);
       onChange();
@@ -49,17 +49,32 @@ const EditOrganisation = ({ onChange, data, fetchOrganizationDetails }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px]  bg-white  rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="
+          w-full 
+          max-w-[600px] 
+          mx-auto
+          bg-white 
+          rounded-[24px] 
+          p-4 sm:p-6 
+          flex flex-col 
+          gap-8
+        "
       >
-        <div className="flex flex-row justify-between items-center">
-          <h1 className="font-outfit font-bold text-[32px] text-text-primary">
-            Edit Organisation settings
+        {/* Header */}
+        <div className="flex justify-between items-center">
+          <h1 className="font-outfit font-bold text-xl sm:text-2xl text-text-primary">
+            Edit Organisation Settings
           </h1>
-          <Button onClick={onChange}>X</Button>
+          <Button type="button" onClick={onChange}>
+            X
+          </Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+        {/* Form Fields */}
+        <div className="flex flex-col gap-5 w-full">
+
+          {/* Row 1 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <InputBox
               label="Organisation Name"
               id="name"
@@ -71,20 +86,22 @@ const EditOrganisation = ({ onChange, data, fetchOrganizationDetails }) => {
               className="w-full"
               bg="bg-white"
             />
+
             <InputBox
               label="Email"
               id="email"
               register={register}
-              registerOptions={{ required: "Email  is required" }}
+              registerOptions={{ required: "Email is required" }}
               errorMessage={errors?.email?.message}
               type="email"
               placeholder="Enter your email"
               className="w-full"
               bg="bg-white"
             />
-          </span>
+          </div>
 
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+          {/* Row 2 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <InputBox
               label="Phone"
               id="mobile"
@@ -96,66 +113,75 @@ const EditOrganisation = ({ onChange, data, fetchOrganizationDetails }) => {
               className="w-full"
               bg="bg-white"
             />
+
             <InputBox
               label="Address"
               id="address"
               register={register}
-              registerOptions={{ required: "Address  is required" }}
+              registerOptions={{ required: "Address is required" }}
               errorMessage={errors?.address?.message}
               type="text"
               placeholder="Enter your address"
               className="w-full"
               bg="bg-white"
             />
-          </span>
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+          </div>
+
+          {/* Row 3 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <InputBox
               label="State"
               id="state"
               register={register}
-              type="text"
               registerOptions={{ required: "State is required" }}
               errorMessage={errors?.state?.message}
+              type="text"
               placeholder="Enter state name"
               className="w-full"
               bg="bg-white"
             />
+
             <InputBox
               label="Country"
               id="country"
               register={register}
-              registerOptions={{ required: "Country  is required" }}
+              registerOptions={{ required: "Country is required" }}
               errorMessage={errors?.country?.message}
               type="text"
               placeholder="Enter country name"
               className="w-full"
               bg="bg-white"
             />
-          </span>
+          </div>
+
+          {/* GST */}
           <InputBox
             label="GSTN"
             id="gstn"
             register={register}
-            registerOptions={{ required: "GSTIN  is required" }}
+            registerOptions={{ required: "GSTIN is required" }}
             errorMessage={errors?.gstn?.message}
             type="text"
-            placeholder="Enter gst no."
+            placeholder="Enter GST number"
             className="w-full uppercase"
             bg="bg-white"
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px]">
+        {/* Footer Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4 w-full">
           <Button
+            type="button"
             onClick={onChange}
-            className="border-1  border-border-color  !w-[50%] justify-center"
+            className="border border-border-color w-full sm:w-1/2 justify-center"
           >
             Cancel
           </Button>
+
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-center text-white !w-[50%]  justify-center"
+            className="bg-primary text-white w-full sm:w-1/2 justify-center"
           >
             Save
           </Button>

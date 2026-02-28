@@ -49,11 +49,7 @@ const APIDocs = () => {
         const { data } = await axiosInstance.get(
           `/api-token/get/feature?feature=add_query&branch=${selectedBranch._id}`
         );
-        if (data.success && data.apiToken?.tokens?.authToken) {
-          setToken(data.apiToken.tokens); // tokens is an object; use tokens.authToken for just the string
-        } else {
-          setToken(null);
-        }
+        setToken(data?.apiToken?.tokens || null);
       } catch {
         setToken(null);
       }
@@ -68,12 +64,10 @@ const APIDocs = () => {
         const res = await axiosInstance.get(
           `admin-settings/additional-features?feature=add_query&branch=${selectedBranch._id}`
         );
-        if (res?.data?.additionalFeature) {
-          setValue(
-            "enabled",
-            res.data.additionalFeature.enabled === true ? "active" : "inactive"
-          );
-        }
+        setValue(
+          "enabled",
+          res?.data?.additionalFeature?.enabled ? "active" : "inactive"
+        );
       } catch (error) {
         console.log(error);
       }
@@ -87,10 +81,8 @@ const APIDocs = () => {
       const { data } = await axiosInstance.post("/query/api-token", {
         branch: selectedBranch._id,
       });
-      if (data.success && data.tokens?.authToken) {
-        setToken(data.tokens);
-        setCopied(false);
-      }
+      setToken(data?.tokens || null);
+      setCopied(false);
     } catch (err) {
       console.log(err);
     }
@@ -121,53 +113,55 @@ const APIDocs = () => {
   };
 
   return (
-    <div>
-      <div className="flex w-full justify-between items-center flex-wrap mb-4 gap-[20px]">
-        <h1 className="font-outfit font-semibold text-[24px] text-text-primary">
+    <div className="flex flex-col gap-6">
+
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <h1 className="font-semibold text-xl md:text-2xl text-text-primary">
           Third-Party Integrations
         </h1>
-        <span className="flex flex-row gap-3 flex-wrap">
-          <div className="flex  items-center gap-2 ">
-            <BranchSelector
-              className="!w-[200px]"
-              setSelectedBranch={setSelectedBranch}
-              selectedBranch={selectedBranch}
-            />
-          </div>
-        </span>
+
+        <BranchSelector
+          className="w-full md:w-[220px]"
+          setSelectedBranch={setSelectedBranch}
+          selectedBranch={selectedBranch}
+        />
       </div>
-      <p className="mb-4 text-text-secondary">
-        Generate an API token to securely add queries from a third-party
-        website.
+
+      <p className="text-text-secondary text-sm md:text-base">
+        Generate an API token to securely add queries from a third-party website.
         <br />
         <span className="text-primary font-semibold">
           Use the generated token in your request headers.
         </span>
       </p>
-      <div>
-        <ActiveToggleButton
-          label="Enable / Disable "
-          className="!w-fit"
-          id="enabled"
-          register={register}
-          control={control}
-          onClick={toggleFeature}
-        />
-      </div>
+
+      {/* Toggle */}
+      <ActiveToggleButton
+        label="Enable / Disable"
+        className="w-fit"
+        id="enabled"
+        register={register}
+        control={control}
+        onClick={toggleFeature}
+      />
+
       {status === "active" && (
-        <div>
-          <div className="flex items-center gap-5 flex-wrap mb-6">
+        <>
+          {/* Token Section */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             <Button
               onClick={generateToken}
-              className="bg-primary text-white"
+              className="bg-primary text-white w-full sm:w-auto"
               type="button"
             >
               Generate API Token
             </Button>
+
             {token?.authToken && (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <div
-                  className="max-w-xs truncate bg-gray-100 p-2 rounded border border-gray-200 text-gray-700 text-sm overflow-hidden"
+                  className="max-w-[200px] sm:max-w-[350px] truncate bg-gray-100 p-2 rounded border text-sm"
                   title={token.authToken}
                 >
                   {token.authToken}
@@ -178,26 +172,22 @@ const APIDocs = () => {
                 >
                   <MdContentCopy />
                 </Button>
+                {copied && (
+                  <span className="text-green-600 text-sm">Copied!</span>
+                )}
               </div>
             )}
           </div>
-          <div className="flex flex-col gap-[10px]">
-            <span className="block font-semibold text-gray-700">
+
+          {/* Code Example */}
+          <div className="flex flex-col gap-3">
+            <span className="font-semibold text-gray-700">
               Example: Add Query via API
             </span>
-            <pre className="bg-border-color p-[10px] rounded-[10px]">
-              <h1 className="flex justify-end">
-                <Button
-                  onClick={() =>
-                    navigator.clipboard.writeText(
-                      JSON.stringify(sampleBody, null, 2)
-                    )
-                  }
-                >
-                  <MdContentCopy />
-                </Button>
-              </h1>
-              {`fetch("https://travelcrm-0vyo.onrender.com/api/v1/query/create/third-party", {
+
+            <div className="relative">
+              <pre className="bg-gray-100 p-4 rounded-lg text-sm overflow-x-auto whitespace-pre-wrap break-words">
+                {`fetch("https://travelcrm-0vyo.onrender.com/api/v1/query/create/third-party", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
@@ -205,21 +195,32 @@ const APIDocs = () => {
   },
   body: JSON.stringify(${JSON.stringify(sampleBody, null, 2)})
 });`}
-            </pre>
-          </div>
-          <div className="flex flex-col gap-[10px]">
-            <div className="text-text-secondary">
-              <span className="font-semibold">Enums:</span> type (client, agent,
-              corporate), priority (general, hot) <br />
-              <span className="font-semibold">Optional fields:</span> lastName,
-              child, infant, company, gst, address, secondMobile, secondEmail,
-              assignTo, service, remark
+              </pre>
+
+              <Button
+                className="absolute top-2 right-2 bg-white shadow"
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    JSON.stringify(sampleBody, null, 2)
+                  )
+                }
+              >
+                <MdContentCopy />
+              </Button>
             </div>
-            <p className="text-red-600 font-medium ">
-              Keep your API token secure. Never share it publicly.
-            </p>
           </div>
-        </div>
+
+          {/* Notes */}
+          <div className="text-text-secondary text-sm">
+            <span className="font-semibold">Enums:</span> type (client, agent, corporate), priority (general, hot)
+            <br />
+            <span className="font-semibold">Optional fields:</span> lastName, child, infant, company, gst, address, secondMobile, secondEmail, assignTo, service, remark
+          </div>
+
+          <p className="text-red-600 font-medium">
+            Keep your API token secure. Never share it publicly.
+          </p>
+        </>
       )}
     </div>
   );

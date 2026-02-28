@@ -67,7 +67,7 @@ const AddVoucher = ({
     // Fetch Dropdown Data
     const fetchData = async () => {
       const companyName = user?.companyData?.name || user?.company?.name || user?.branch?.company?.name || "our company";
-      
+
       setValue(
         "title",
         `Dear ${clientName},
@@ -712,7 +712,7 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
 
 const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
   const { user } = useSelector((state) => state.auth);
-  
+
   if (!voucher) return null;
 
   const handlePrint = () => {
