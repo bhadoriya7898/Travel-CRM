@@ -29,13 +29,13 @@ const DayWiseBuildItems = ({
           return (
             <div
               key={index}
-              className="bg-secondery p-[20px] rounded-[20px] h-[166px] min-h-[166px] flex flex-row gap-[10px] items-center justify-between flex-wrap relative mx-[20px] my-[15px]"
+              className="bg-secondery p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between relative w-full min-w-0"
             >
-              <span className="absolute -top-3 -left-3 bg-primary/15 p-1 rounded-full cursor-pointer">
+              <span className="absolute -top-2 -left-2 bg-primary/15 p-1 rounded-full cursor-pointer">
                 {Icon ? <Icon size={18} className="text-text-primary" /> : null}
               </span>
 
-              <div className="flex flex-row items-center h-full gap-[10px]">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full min-w-0">
                 <img
                   onClick={() =>
                     setImageUploader({
@@ -47,30 +47,30 @@ const DayWiseBuildItems = ({
                   }
                   src={item?.image}
                   alt="img"
-                  className="h-full border-1 rounded-[10px] aspect-square cursor-pointer"
+                  className="w-full sm:w-32 h-40 sm:h-32 object-cover border rounded-lg flex-shrink-0 cursor-pointer"
                 />
 
-                <div className="flex flex-col">
-                  <h1>{item?.name}</h1>
-                  <h3>{item?.date}</h3>
+                <div className="flex flex-col gap-1 min-w-0">
+                  <h1 className="text-sm sm:text-base font-semibold truncate">{item?.name}</h1>
+                  <h3 className="text-xs sm:text-sm text-gray-600 truncate">{item?.date}</h3>
                 </div>
               </div>
-              <div>
+              <div className="w-full sm:w-auto flex sm:justify-end">
                 <Button
-                  className="bg-primary text-white  hover:opacity-90"
+                  className="w-full sm:w-auto bg-primary text-white hover:opacity-90 justify-center text-sm px-3 py-2"
                   onClick={() => {
                     setEditItinerary(true);
                     setSelectedItinerary(item);
                   }}
                 >
-                  <RiEdit2Line /> Edit
+                  <RiEdit2Line className="shrink-0" /> Edit
                 </Button>
               </div>
             </div>
           );
         })
       ) : (
-        <p className="text-gray-500">No Day Itinerary found for this day.</p>
+        <p className="text-gray-500 text-sm px-2">No Day Itinerary found for this day.</p>
       )}
     </>
   );

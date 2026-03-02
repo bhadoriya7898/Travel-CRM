@@ -17,30 +17,31 @@ const PackageTerms = ({
   return (
     <form
       onSubmit={handleSubmit(updatePackageTerms)}
-      className="py-[20px] p-[20px] rounded-[20px] w-full"
+      className="py-4 px-4 sm:px-6 rounded-2xl w-full min-w-0"
     >
       <h1
-        className="font-outfit font-medium text-[32px] text-text-primary inline-flex gap-[10px] items-center text-center cursor-pointer"
+        className="font-outfit font-medium text-lg sm:text-xl lg:text-2xl text-text-primary inline-flex gap-2 items-center text-center cursor-pointer min-w-0"
         onClick={() => setPackageTermsDiv(!packageTermsDiv)}
       >
         Package Terms{" "}
         {packageTermsDiv ? <MdKeyboardArrowDown /> : <MdKeyboardArrowRight />}{" "}
       </h1>
       {packageTermsDiv && packageTerms.length > 0 && (
-        <div className="flex flex-col gap-[10px] mt-4">
+        <div className="flex flex-col gap-4 mt-4 min-w-0">
           {packageTerms.map((terms) => (
-            <Editor
-              key={terms.id}
-              title={terms.title}
-              id={terms.id}
-              value={terms.description}
-              control={control}
-            />
+            <div key={terms.id} className="w-full min-w-0">
+              <Editor
+                title={terms.title}
+                id={terms.id}
+                value={terms.description}
+                control={control}
+              />
+            </div>
           ))}
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white w-fit"
+            className="bg-primary text-white w-full sm:w-auto mt-2"
           >
             Update Package Terms
           </Button>

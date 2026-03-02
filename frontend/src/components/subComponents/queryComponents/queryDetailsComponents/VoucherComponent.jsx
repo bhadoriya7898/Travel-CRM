@@ -67,7 +67,7 @@ const AddVoucher = ({
     // Fetch Dropdown Data
     const fetchData = async () => {
       let companyName = user?.companyData?.name || user?.company?.name || user?.branch?.company?.name || "our company";
-      
+
       try {
         // Fetch dynamic company name from the backend API
         const userRes = await axiosInstance.get("users/me");
@@ -217,32 +217,54 @@ const AddVoucher = ({
 
   return (
     <ModalContainer>
-      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px] min-w-[700px]">
-        <span className="flex flex-row justify-between items-center">
-          <h2 className="text-2xl font-semibold">Add Voucher</h2>
-          <Button onClick={onClose}>X</Button>
+      <div
+        className="
+      w-full
+      max-w-[95%]
+      sm:max-w-[700px]
+      bg-white
+      rounded-2xl sm:rounded-[20px]
+      p-4 sm:p-6
+      flex
+      flex-col
+      gap-6
+      max-h-[90vh]
+      overflow-y-auto
+      min-w-0
+    "
+      >
+        {/* HEADER */}
+        <span className="flex justify-between items-center">
+          <h2 className="text-xl sm:text-2xl font-semibold">
+            Add Voucher
+          </h2>
+          <Button type="button" onClick={onClose}>
+            X
+          </Button>
         </span>
 
         <form
           onSubmit={handleSubmit(onFormSubmit)}
-          className="flex flex-col gap-[20px]"
+          className="flex flex-col gap-5"
         >
-          <TextAreaBox id={"title"} register={register} />
+          <TextAreaBox id="title" register={register} />
+
           <InputBox
             id="confirmationNo"
             label="Confirmation No"
             register={register}
             type="number"
             placeholder="Confirmation No"
-            className={"w-full"}
+            className="w-full"
           />
+
           <InputBox
             id="supplier"
             label="Supplier"
             register={register}
             type="text"
-            placeholder="Supplier "
-            className={"w-full"}
+            placeholder="Supplier"
+            className="w-full"
             isfrezz
           />
 
@@ -265,6 +287,7 @@ const AddVoucher = ({
             options={destinationsData}
             className="w-full"
           />
+
           <InputBox
             id="leadPaxName"
             label="Lead Pax Name"
@@ -273,39 +296,48 @@ const AddVoucher = ({
             placeholder="Lead Pax Name"
             className="w-full"
           />
-          <InputBox
-            id="checkInDate"
-            label="Check In"
-            register={register}
-            type="date"
-            className="w-full"
-            isfrezz
-          />
-          <InputBox
-            id="checkOutDate"
-            label="Check Out"
-            register={register}
-            type="date"
-            className="w-full"
-            isfrezz
-          />
-          <InputBox
-            id="nights"
-            label="Nights"
-            register={register}
-            type="number"
-            className="w-full"
-            min={0}
-            isfrezz
-          />
-          <InputBox
-            id="totalRooms"
-            label="Total No. Of Rooms"
-            register={register}
-            type="number"
-            className="w-full"
-            min={0}
-          />
+
+          {/* Dates in 2 columns on desktop */}
+          <div className="flex flex-col sm:flex-row gap-4">
+            <InputBox
+              id="checkInDate"
+              label="Check In"
+              register={register}
+              type="date"
+              className="w-full"
+              isfrezz
+            />
+
+            <InputBox
+              id="checkOutDate"
+              label="Check Out"
+              register={register}
+              type="date"
+              className="w-full"
+              isfrezz
+            />
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <InputBox
+              id="nights"
+              label="Nights"
+              register={register}
+              type="number"
+              min={0}
+              className="w-full"
+              isfrezz
+            />
+
+            <InputBox
+              id="totalRooms"
+              label="Total No. Of Rooms"
+              register={register}
+              type="number"
+              min={0}
+              className="w-full"
+            />
+          </div>
 
           <Selector
             control={control}
@@ -351,49 +383,46 @@ const AddVoucher = ({
 
           <Editor control={control} id="remarks" title="Remarks" />
 
-          {/* Inclusions / Exclusions Section */}
-          <div className="flex flex-col gap-[10px]">
+          {/* Inclusions */}
+          <div className="flex flex-col gap-2">
             <label className="font-bold">Inclusions</label>
-            {/* Map checkboxes or lists as needed */}
-            {queryDetails?.postSalesSupplier?.transport.map((transport) => (
-              <label
-                key={transport?._id}
-                className="inline-flex items-center gap-[4px] mt-[5px]"
-              >
-                <input
-                  key={transport?._id}
-                  className="  accent-primary "
-                  type="checkbox"
-                  value={transport?._id}
-                  {...register("transports")}
-                />
 
-                {transport.name}
-              </label>
-            ))}
+            <div className="flex flex-col gap-2 max-h-[150px] overflow-y-auto pr-1">
+              {queryDetails?.postSalesSupplier?.transport?.map((transport) => (
+                <label
+                  key={transport?._id}
+                  className="inline-flex items-center gap-2 text-sm"
+                >
+                  <input
+                    className="accent-primary"
+                    type="checkbox"
+                    value={transport?._id}
+                    {...register("transports")}
+                  />
+                  {transport.name}
+                </label>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-col gap-[10px]">
+
+          {/* Terms */}
+          <div className="flex flex-col gap-2">
             <label className="font-bold">Terms</label>
+
             {getValues("terms") && (
               <div
-                className="text-sm text-gray-700 leading-relaxed"
+                className="text-sm text-gray-700 leading-relaxed max-h-[150px] overflow-y-auto p-2 border rounded"
                 dangerouslySetInnerHTML={{ __html: getValues("terms") }}
               />
             )}
-
-
-            {/* <Editor
-              control={control}
-              id="terms"
-              title="Inclusions & Exclusions"
-            /> */}
           </div>
 
-          <div className="flex justify-end">
+          {/* FOOTER */}
+          <div className="flex flex-col sm:flex-row justify-end gap-3">
             <Button
               loading={isSubmitting}
               type="submit"
-              className="bg-primary text-white"
+              className="bg-primary text-white w-full sm:w-auto"
             >
               Save Voucher
             </Button>
@@ -555,32 +584,54 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
 
   return (
     <ModalContainer>
-      <div className="flex flex-col gap-[20px] bg-white p-[20px] rounded-[20px] min-w-[700px]">
-        <span className="flex flex-row justify-between items-center">
-          <h2 className="text-2xl font-semibold">Edit Voucher</h2>
-          <Button onClick={onClose}>X</Button>
+      <div
+        className="
+      w-full
+      max-w-[95%]
+      sm:max-w-[700px]
+      bg-white
+      rounded-2xl sm:rounded-[20px]
+      p-4 sm:p-6
+      flex
+      flex-col
+      gap-6
+      max-h-[90vh]
+      overflow-y-auto
+      min-w-0
+    "
+      >
+        {/* HEADER */}
+        <span className="flex justify-between items-center">
+          <h2 className="text-xl sm:text-2xl font-semibold">
+            Edit Voucher
+          </h2>
+          <Button type="button" onClick={onClose}>
+            X
+          </Button>
         </span>
 
         <form
           onSubmit={handleSubmit(onFormSubmit)}
-          className="flex flex-col gap-[20px]"
+          className="flex flex-col gap-5"
         >
-          <TextAreaBox id={"title"} register={register} />
+          <TextAreaBox id="title" register={register} />
+
           <InputBox
             id="confirmationNo"
             label="Confirmation No"
             register={register}
             type="number"
             placeholder="Confirmation No"
-            className={"w-full"}
+            className="w-full"
           />
+
           <InputBox
             id="supplier"
             label="Supplier"
             register={register}
             type="text"
-            placeholder="Supplier "
-            className={"w-full"}
+            placeholder="Supplier"
+            className="w-full"
             isfrezz
           />
 
@@ -603,6 +654,7 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
             options={destinationsData}
             className="w-full"
           />
+
           <InputBox
             id="leadPaxName"
             label="Lead Pax Name"
@@ -611,36 +663,47 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
             placeholder="Lead Pax Name"
             className="w-full"
           />
-          <InputBox
-            id="checkInDate"
-            label="Check In"
-            register={register}
-            type="date"
-            className="w-full"
-          />
-          <InputBox
-            id="checkOutDate"
-            label="Check Out"
-            register={register}
-            type="date"
-            className="w-full"
-          />
-          <InputBox
-            id="nights"
-            label="Nights"
-            register={register}
-            type="number"
-            className="w-full"
-            min={0}
-          />
-          <InputBox
-            id="totalRooms"
-            label="Total No. Of Rooms"
-            register={register}
-            type="number"
-            className="w-full"
-            min={0}
-          />
+
+          {/* Dates in 2 columns on desktop */}
+          <div className="flex flex-col sm:flex-row gap-4">
+            <InputBox
+              id="checkInDate"
+              label="Check In"
+              register={register}
+              type="date"
+              className="w-full"
+            />
+
+            <InputBox
+              id="checkOutDate"
+              label="Check Out"
+              register={register}
+              type="date"
+              className="w-full"
+            />
+          </div>
+
+          {/* Nights / Rooms */}
+          <div className="flex flex-col sm:flex-row gap-4">
+            <InputBox
+              id="nights"
+              label="Nights"
+              register={register}
+              type="number"
+              min={0}
+              className="w-full"
+            />
+
+            <InputBox
+              id="totalRooms"
+              label="Total No. Of Rooms"
+              register={register}
+              type="number"
+              min={0}
+              className="w-full"
+            />
+          </div>
+
           <Selector
             control={control}
             id="roomType"
@@ -650,6 +713,7 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
             options={roomTypesData}
             className="w-full"
           />
+
           <InputBox
             id="noOfPax"
             label="No. of Pax"
@@ -657,6 +721,7 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
             type="number"
             className="w-full"
           />
+
           <Selector
             control={control}
             id="transferMode"
@@ -669,6 +734,7 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
             ]}
             className="w-full"
           />
+
           <Selector
             control={control}
             id="mealPlan"
@@ -681,32 +747,37 @@ const EditVoucher = ({ onClose, queryDetails, refetchQueryDetails, voucherData =
 
           <Editor control={control} id="remarks" title="Remarks" />
 
-          <div className="flex flex-col gap-[10px]">
+          {/* Inclusions */}
+          <div className="flex flex-col gap-3">
             <label className="font-bold">Inclusions</label>
-            {transportOptions.map((transport) => (
-              <label
-                key={transport._id}
-                className="inline-flex items-center gap-[4px] mt-[5px]"
-              >
-                <input
-                  className="accent-primary"
-                  type="checkbox"
-                  value={transport._id}
-                  {...register("transports")}
-                  defaultChecked={voucherData?.transports?.some(
-                    (t) => t._id === transport._id
-                  )}
-                />
-                {transport.name}
-              </label>
-            ))}
+
+            <div className="flex flex-col gap-2 max-h-[150px] overflow-y-auto pr-1">
+              {transportOptions.map((transport) => (
+                <label
+                  key={transport._id}
+                  className="inline-flex items-center gap-2 text-sm"
+                >
+                  <input
+                    className="accent-primary"
+                    type="checkbox"
+                    value={transport._id}
+                    {...register("transports")}
+                    defaultChecked={voucherData?.transports?.some(
+                      (t) => t._id === transport._id
+                    )}
+                  />
+                  {transport.name}
+                </label>
+              ))}
+            </div>
           </div>
 
-          <div className="flex justify-end">
+          {/* FOOTER */}
+          <div className="flex flex-col sm:flex-row justify-end gap-3">
             <Button
               loading={isSubmitting}
               type="submit"
-              className="bg-primary text-white"
+              className="bg-primary text-white w-full sm:w-auto"
             >
               Update Voucher
             </Button>
@@ -722,7 +793,7 @@ const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
   const [companyName, setCompanyName] = useState(
     user?.companyData?.name || user?.company?.name || user?.branch?.company?.name || "our company"
   );
-  
+
   useEffect(() => {
     const fetchCompany = async () => {
       try {
@@ -745,14 +816,14 @@ const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
 
   return (
     <ModalContainer id="print-section">
-      <div className="w-[961px] max-w-[90%] bg-white rounded-[40px] p-[30px] flex flex-col gap-[25px]">
+      <div className="w-full max-w-[95%] lg:max-w-[900px] max-h-[90vh] overflow-y-auto min-w-0 bg-white rounded-2xl sm:rounded-[40px] p-4 sm:p-[30px] flex flex-col gap-6 sm:gap-[25px]">
 
         {/* Header */}
-        <div className="flex flex-row justify-between items-center">
-          <h1 className="font-outfit font-bold text-[30px] text-text-primary">
+        <div className="flex flex-col sm:flex-row justify-between items-center sm:gap-0 gap-3 min-w-0">
+          <h1 className="font-outfit font-bold text-xl sm:text-[30px] text-text-primary text-center sm:text-left">
             Reservation Voucher
           </h1>
-          <Button onClick={onClose}>X</Button>
+          <Button onClick={onClose} className="w-full sm:w-auto justify-center">X</Button>
         </div>
 
         {/* Company Logo */}
@@ -775,14 +846,14 @@ const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
 
         {/* Greeting Section */}
         <div className="text-[15px] text-gray-700 leading-relaxed"
-            dangerouslySetInnerHTML={{
-                __html: voucher?.title?.replace(/Tripocio!?/gi, `<b>${companyName}</b>`)
-            }}
+          dangerouslySetInnerHTML={{
+            __html: voucher?.title?.replace(/Tripocio!?/gi, `<b>${companyName}</b>`)
+          }}
         />
 
         {/* Main Info Box (Quotation Style) */}
-        <div className="bg-[#F2F3F7] p-[20px] rounded-[15px]">
-          <div className="grid grid-cols-2 gap-y-3 gap-x-6 text-[15px]">
+        <div className="bg-[#F2F3F7] p-4 sm:p-[20px] rounded-[15px] min-w-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-[15px] break-words">
 
             <VoucherField label="Confirmation No" value={voucher?.confirmationNo} />
             <VoucherField
@@ -849,11 +920,11 @@ const ViewVoucher = ({ onClose, voucher, itineraryLogo }) => {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex justify-end gap-[10px]">
-          <Button className="bg-primary text-white" onClick={handlePrint}>
+        <div className="flex flex-col sm:flex-row justify-end gap-3 mt-4 sm:mt-0">
+          <Button className="w-full sm:w-auto bg-primary text-white justify-center" onClick={handlePrint}>
             Print
           </Button>
-          <Button className="bg-primary text-white">
+          <Button className="w-full sm:w-auto bg-primary text-white justify-center">
             Send Mail
           </Button>
         </div>
@@ -903,9 +974,9 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
   }, []);
 
   return (
-    <div className="w-full flex flex-col gap-[20px]">
+    <div className="w-full flex flex-col gap-[20px] min-w-0 overflow-hidden">
       {/* <h1 className="font-outfit font-bold text-[20px]">Voucher</h1> */}
-      <div className="flex flex-row justify-between flex-wrap gap-[20px]">
+      <div className="flex flex-col sm:flex-row justify-between flex-wrap gap-[20px] min-w-0">
         <h1 className="font-outfit font-bold text-[20px]">
           Customer/Query Details
         </h1>
@@ -933,11 +1004,11 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
       </div>
 
       {/* Customer Details Div */}
-      <div className="bg-secondery flex rounded-[15px]  p-[10px] gap-[40px] flex-col">
+      <div className="bg-secondery flex rounded-2xl sm:rounded-[15px] p-4 sm:p-6 gap-6 flex-col min-w-0">
         <h1 className="font-outfit font-bold text-[20px]">
           Customer Information
         </h1>
-        <div className="flex flex-row flex-wrap justify-between">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0 break-words">
           <div className="flex flex-col">
             <h1 className="font-inter font-normal text-[15px] text-text-secondary">
               Customer Name
@@ -967,10 +1038,10 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
       </div>
 
       {/* Query Information Div */}
-      <div className="bg-secondery flex rounded-[15px]  p-[10px] gap-[40px] flex-col">
+      <div className="bg-secondery flex rounded-2xl sm:rounded-[15px] p-4 sm:p-6 gap-6 flex-col min-w-0">
         <h1 className="font-outfit font-bold text-[20px]">Query Details</h1>
 
-        <div className="flex flex-row flex-wrap justify-between">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0 break-words">
           <div className="flex flex-col">
             <h1 className="font-inter font-normal text-[15px] text-text-secondary">
               Check In
@@ -1013,39 +1084,39 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
 
       </div>
 
-      <div className="flex justify-between w-full">
+      <div className="flex flex-col sm:flex-row justify-between w-full gap-3 sm:gap-0 min-w-0">
         <h1 className="font-outfit font-bold text-[20px]">Voucher</h1>
         <Button
           onClick={() => setAddVoucher(true)}
-          className="bg-primary text-white"
+          className="w-full sm:w-auto bg-primary text-white justify-center"
         >
           + Create New Voucher
         </Button>
       </div>
 
-      <div className="flex flex-col gap-[10px]">
+      <div className="flex flex-col gap-4 min-w-0">
         {queryDetails?.vouchers?.length > 0 &&
           queryDetails.vouchers.map((voucher) => (
 
-            <div className="flex border-1 p-2 border-border-color rounded-[20px] w-full justify-between">
-              <div className="flex h-full flex-row gap-[10px]">
-                <div className="h-full">
-                  <CiFileOn size={40} className="h-[50px]" />
+            <div className="flex flex-col sm:flex-row border-1 p-4 border-border-color rounded-2xl gap-4 w-full justify-between min-w-0" key={voucher._id}>
+              <div className="flex h-full flex-row gap-[10px] items-center sm:items-start min-w-0">
+                <div className="h-full shrink-0">
+                  <CiFileOn size={40} className="h-[50px] w-auto" />
                 </div>
 
-                <div>
-                  <h3>Voucher - {formatDate(voucher?.createdAt)}</h3>
-                  <h1>ID : {voucher?.count}</h1>
+                <div className="min-w-0 break-words">
+                  <h3 className="font-semibold text-wrap truncate">Voucher - {formatDate(voucher?.createdAt)}</h3>
+                  <h1 className="text-sm text-gray-600 truncate">ID : {voucher?.count}</h1>
                 </div>
               </div>
 
-              <div className="flex flex-row flex-wrap gap-[20px]">
+              <div className="flex flex-col sm:flex-row gap-2 mt-3 sm:mt-0 min-w-0">
                 <Button
                   onClick={() => {
                     setViewVoucher(true);
                     setSelectedVoucher(voucher);
                   }}
-                  className="bg-primary text-white"
+                  className="w-full sm:w-auto bg-primary text-white justify-center"
                 >
                   View
                 </Button>
@@ -1054,6 +1125,7 @@ const VoucherSection = ({ queryDetails, refetchQueryDetails }) => {
                     setEditVoucher(true);
                     setSelectedVoucher(voucher);
                   }}
+                  className="w-full sm:w-auto justify-center"
                 >
                   Edit
                 </Button>

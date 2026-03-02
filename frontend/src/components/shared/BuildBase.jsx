@@ -332,21 +332,21 @@ const BuildBase = ({
   return (
     <>
       {/* Header and Cover Image */}
-      <div className="flex flex-col rounded-[20px] gap-[18px] p-[10px] border-1 border-border-color text-text-primary w-full bg-white">
-        <h1 className="font-outfit font-medium text-[32px] text-text-primary">
+      <div className="flex flex-col rounded-2xl gap-4 p-4 sm:p-6 border-1 border-border-color text-text-primary w-full bg-white min-w-0">
+        <h1 className="font-outfit font-medium text-xl sm:text-2xl lg:text-3xl text-text-primary">
           Itineraries Build
         </h1>
 
-        <div className="flex flex-col gap-[40px] w-full">
-          <div className="w-full flex flex-col gap-[15px] ">
-            <div className="h-[270px] w-full">
+        <div className="flex flex-col gap-6 w-full min-w-0">
+          <div className="w-full flex flex-col gap-4 min-w-0">
+            <div className="h-40 sm:h-56 lg:h-64 w-full min-w-0">
               <img
-                className="w-full h-full rounded-[20px]"
+                className="w-full h-full object-cover rounded-2xl"
                 src={itineraryDetails?.coverImage || defaultCoverImage}
                 alt="banner"
               />
             </div>
-            <div className="w-full flex flex-row items-center justify-between font-outfit font-semibold text-[32px] text-text-primary">
+            <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-outfit font-semibold text-lg sm:text-xl lg:text-2xl text-text-primary min-w-0">
               <h1>
                 {itineraryDetails?.itineraryName} (
                 {daysFromDate(
@@ -362,29 +362,28 @@ const BuildBase = ({
               </h1>
               <Button
                 onClick={() => setCoverImageUploader(true)}
-                className="bg-primary text-white"
+                className="w-full sm:w-auto bg-primary text-white justify-center"
               >
-                <RiEdit2Line /> Edit
+                <RiEdit2Line className="shrink-0" /> Edit
               </Button>
             </div>
           </div>
 
           {/* Day Tabs */}
-          <div className="flex flex-row gap-4 overflow-x-auto whitespace-nowrap w-full py-2 max-w-full">
+          <div className="flex flex-row gap-4 overflow-x-auto scrollbar-thin whitespace-nowrap w-full py-2 max-w-full min-w-0">
             {datesRange?.map((date, index) => (
               <div
                 key={index}
                 ref={(el) => (dayRefs.current[index] = el)}
                 onClick={() => daySwitch(index, date)}
-                className={`min-w-[269px] flex flex-col flex-wrap rounded-[20px] p-[15px] gap-[16px] cursor-pointer ${
-                  index + 1 === selectedDay
+                className={`min-w-[200px] sm:min-w-[240px] flex flex-col flex-wrap rounded-xl p-4 gap-3 cursor-pointer ${index + 1 === selectedDay
                     ? "bg-primary text-white"
                     : "bg-secondery"
-                }`}
+                  }`}
               >
-                <div className="flex flex-col gap-[20px]">
-                  <div className="flex flex-row justify-between">
-                    <div className="flex flex-row gap-[10px]">
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-row justify-between items-center min-w-0">
+                    <div className="flex flex-row gap-3 items-center min-w-0">
                       <div className="h-[27px] w-[27px] rounded-full text-center bg-white text-text-primary">
                         {index + 1}
                       </div>
@@ -400,19 +399,19 @@ const BuildBase = ({
           </div>
 
           {/* Day Itinerary Items */}
-          <div className="flex flex-col gap-[20px]">
-            <div className="flex flex-row gap-[10px] items-center">
-              <Button className="text-primary w-fit">Day {selectedDay}</Button>
-              <h1>{selectedDate}</h1>
+          <div className="flex flex-col gap-4 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
+              <Button className="text-primary w-fit justify-center">Day {selectedDay}</Button>
+              <h1 className="font-medium text-base">{selectedDate}</h1>
               <Button
                 onClick={openDayInfoModal}
-                className="bg-primary text-white"
+                className="w-full sm:w-auto bg-primary text-white justify-center"
               >
                 Edit Day Title & Description
               </Button>
             </div>
 
-            <div className="flex flex-col gap-[20px] max-h-[400px] overflow-auto">
+            <div className="flex flex-col gap-4 max-h-[300px] sm:max-h-[400px] overflow-y-auto min-w-0">
               <DayWiseBuildItems
                 dayWiseBuildItems={dayWiseBuildItems}
                 selectedDate={selectedDate}
@@ -426,7 +425,7 @@ const BuildBase = ({
       </div>
 
       {/* Package Terms Section */}
-      <div className="flex items-center w-full bg-white rounded-[20px]">
+      <div className="flex flex-col items-center w-full bg-white rounded-2xl p-4 sm:p-6 mt-4 min-w-0">
         <PackageTerms
           packageTerms={packageTerms}
           packageTermsDiv={packageTermsDiv}
@@ -436,26 +435,25 @@ const BuildBase = ({
       </div>
 
       {/* Build Forms Section */}
-      <div className="flex flex-col rounded-[20px] gap-[40px] p-[10px] border-1 border-border-color text-text-primary bg-white mt-4">
-        <div className="flex flex-col gap-[30px]">
-          <div className="flex justify-between items-center">
-            <h1 className="font-outfit font-medium text-[32px] text-text-primary">
+      <div className="flex flex-col rounded-2xl gap-6 p-4 sm:p-6 border-1 border-border-color text-text-primary bg-white mt-4 min-w-0">
+        <div className="flex flex-col gap-6 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+            <h1 className="font-outfit font-medium text-xl sm:text-2xl text-text-primary">
               Day Itinerary
             </h1>
           </div>
 
-          <div className="flex gap-[10px] overflow-x-auto p-[10px] no-scrollbar whitespace-nowrap">
+          <div className="flex gap-2 overflow-x-auto p-2 scrollbar-thin whitespace-nowrap min-w-0">
             {dayItineraryUtils.map((item) => (
               <div
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`inline-flex gap-[8px] rounded-[10px] px-[12px] py-[6px] max-h-[48px] font-outfit font-medium text-[16px] min-h-[48px] items-center cursor-pointer transition-all ${
-                  activeTab === item.id
+                className={`flex-shrink-0 inline-flex gap-2 rounded-xl px-3 py-2 text-sm sm:text-base font-outfit font-medium items-center cursor-pointer transition-all ${activeTab === item.id
                     ? "bg-primary text-white"
                     : "bg-primary/20 text-primary"
-                }`}
+                  }`}
               >
-                <item.icon className="w-[18px] h-[18px]" />
+                <item.icon className="w-[18px] h-[18px] shrink-0" />
                 {activeTab === item.id ? item.label : item.label2}
               </div>
             ))}

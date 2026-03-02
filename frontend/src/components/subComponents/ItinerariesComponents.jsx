@@ -103,10 +103,22 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px]"
+        className="
+          w-full
+          max-w-[95%]
+          sm:max-w-[600px]
+          bg-white
+          rounded-2xl sm:rounded-[40px]
+          p-4 sm:p-[20px]
+          flex flex-col
+          gap-8 sm:gap-[59px]
+          min-w-0
+          max-h-[90vh]
+          overflow-y-auto
+        "
       >
-        <div className="flex flex-row justify-between items-center">
-          <h1 className="font-outfit font-bold text-[32px] text-text-primary">
+        <div className="flex flex-row justify-between items-center min-w-0">
+          <h1 className="font-outfit font-bold text-xl sm:text-[32px] text-text-primary">
             Itinerary Setup
           </h1>
           <Button onClick={onChange} type="button">
@@ -114,7 +126,7 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full">
+        <div className="flex flex-col gap-5 sm:gap-[22px] w-full min-w-0">
           <InputBox
             label="Itinerary Name"
             id="itineraryName"
@@ -127,7 +139,7 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
             errorMessage={errors?.itineraryName?.message}
           />
 
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+          <div className="w-full flex flex-col sm:flex-row gap-4 sm:gap-[22px] min-w-0">
             <InputBox
               min={new Date().toISOString().split("T")[0]}
               label="Start Date"
@@ -153,9 +165,9 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
               registerOptions={{ required: "End Date is required" }}
               errorMessage={errors?.endDate?.message}
             />
-          </span>
+          </div>
 
-          <span className="w-full flex flex-row gap-[22px] justify-between">
+          <div className="w-full flex flex-col sm:flex-row gap-4 sm:gap-[22px] min-w-0">
             <InputBox
               label="Adult"
               id="adult"
@@ -186,7 +198,7 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
               }}
               errorMessage={errors?.child?.message}
             />
-          </span>
+          </div>
 
           <Selector
             id="destination"
@@ -209,10 +221,10 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px]">
+        <div className="flex flex-col sm:flex-row justify-end w-full gap-3 sm:gap-[10px] min-w-0">
           <Button
             onClick={onChange}
-            className="border-1 border-border-color !w-[50%] justify-center"
+            className="w-full sm:!w-[50%] justify-center border border-border-color"
             type="button"
           >
             Cancel
@@ -220,7 +232,7 @@ const AddItinerary = ({ onChange, branch, queryDetails }) => {
           <Button
             type="submit"
             loading={isSubmitting}
-            className="bg-primary text-center text-white !w-[50%] justify-center"
+            className="w-full sm:!w-[50%] bg-primary text-center text-white justify-center"
           >
             Save
           </Button>

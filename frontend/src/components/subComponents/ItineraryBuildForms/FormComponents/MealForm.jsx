@@ -50,52 +50,53 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
   }, [selectedSuggestion, setValue]);
 
   return (
-    <div className="flex flex-col gap-[30px] flex-wrap">
-      <div className="flex flex-col gap-[20px]">
-        <h1 className="font-outfit font-medium text-[20px] text-text-primary">
+    <div className="flex flex-col gap-5 w-full min-w-0">
+      <div className="flex flex-col gap-4 min-w-0">
+        <h1 className="font-outfit font-medium text-lg sm:text-xl text-text-primary">
           Suggested Meal in <span className="text-primary">Indore</span>
         </h1>
 
-        <div className="flex flex-col max-h-[200px] overflow-scroll gap-[20px]">
-          {suggestionsData?.map((data) => (
-            <div className="bg-secondery p-[20px] rounded-[20px] h-[166px]  min-h-[166px] flex flex-row gap-[10px] items-center justify-between flex-wrap ">
-              <div className="flex flex-row items-center h-full gap-[10px]">
+        <div className="flex flex-col max-h-[60vh] overflow-y-auto gap-4 min-w-0">
+          {suggestionsData?.map((data, index) => (
+            <div key={index} className="bg-secondery p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between relative w-full min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full min-w-0">
                 <img
                   src={data?.image}
                   alt="img"
-                  className="h-full border-1 rounded-[10px] aspect-square"
+                  className="w-full sm:w-32 h-40 sm:h-32 object-cover border rounded-lg flex-shrink-0"
                 />
-                <div className="flex flex-col">
-                  <h1>{data?.name} </h1>
-                  <h3>{data?.category}</h3>
+                <div className="flex flex-col gap-1 min-w-0">
+                  <h1 className="text-sm sm:text-base font-semibold truncate">{data?.name} </h1>
+                  <h3 className="text-xs sm:text-sm text-gray-600 truncate">{data?.category}</h3>
                 </div>
               </div>
-              <div>
+              <div className="w-full sm:w-auto flex sm:justify-end">
                 <Button
                   onClick={() => setSelectedSuggestion(data)}
-                  className="bg-primary text-white"
+                  className="w-full sm:w-auto bg-primary text-white justify-center text-sm px-3 py-2"
                 >
                   +
                 </Button>
               </div>
             </div>
           ))}
-          {/* Card */}
         </div>
       </div>
 
-      <h1 className="font-outfit font-medium text-[28px]">
-        Meal in <span className="text-primary">Day {day}</span>
-      </h1>
-      <div className="w-full flex flex-col gap-[20px]">
-        <div className="w-full flex flex-row gap-[20px]  justify-between flex-wrap md:flex-nowrap">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+        <h1 className="font-outfit font-medium text-xl sm:text-2xl lg:text-3xl">
+          Meal in <span className="text-primary">Day {day}</span>
+        </h1>
+      </div>
+      <div className="w-full flex flex-col gap-4 min-w-0">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
           <InputBox
             id={"meal.name"}
             label={" Name*"}
             register={register}
             type="text"
             placeholder="--"
-            className={"!w-full"}
+            className="w-full"
             required
           />
           <Selector
@@ -105,7 +106,7 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
             register={register}
             setValue={setValue}
             options={destinations}
-            className={" !w-full"}
+            className="w-full"
             required
           />
           <Selector
@@ -116,7 +117,7 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
             setValue={setValue}
             options={suppliersData}
             // defaultValue={selectedSuggestion}
-            className={" !max-w-full"}
+            className="w-full"
             required
           />
           <Selector
@@ -129,18 +130,18 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
               { label: "Food", value: "Food" },
               { label: "Dinner", value: "Dinner" },
             ]}
-            className={"!w-full  "}
+            className="w-full"
             required
           />
         </div>
-        <div className="w-full flex flex-row justify-between gap-[20px] bg-secondery px-[10px] py-[15px] rounded-[20px] flex-wrap md:flex-nowrap">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 bg-secondery p-4 rounded-2xl min-w-0">
           <InputBox
             id={"meal.date"}
             label={"Date*"}
             register={register}
             type="date"
             placeholder="DD-MM-YYYY"
-            className={"!w-full  "}
+            className="w-full"
             bg={"!bg-secondery"}
             required
           />
@@ -150,7 +151,7 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
             register={register}
             type="time"
             placeholder="--"
-            className={"!w-full"}
+            className="w-full"
             bg={"!bg-secondery"}
             required
           />
@@ -160,13 +161,13 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
             register={register}
             type="time"
             placeholder="--"
-            className={"!w-full"}
+            className="w-full"
             bg={"!bg-secondery"}
             required
           />
         </div>
 
-        <div className="w-full flex flex-col  gap-[20px]   px-[10px] py-[20px] pb-[40px]  rounded-[20px] ">
+        <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
           <Editor
             control={control}
             id={"meal.description"}
@@ -174,10 +175,10 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
           />
         </div>
 
-        <div className="flex justify-between flex-wrap md:flex-nowrap">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
           <Button
             onClick={onSave}
-            className="bg-transparent border-primary border-1 text-primary !w-fit "
+            className="bg-transparent border-primary border-1 text-primary w-full sm:w-auto justify-center"
           >
             {" "}
             Next
@@ -185,7 +186,7 @@ const MealForm = ({ onSave, day = 1, destinations, branch, suppliers }) => {
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white !w-fit"
+            className="bg-primary text-white w-full sm:w-auto justify-center"
           >
             {" "}
             Submit

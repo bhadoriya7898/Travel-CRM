@@ -45,24 +45,25 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
           queryDetails.proposals?.map((proposal) => (
             <div
               key={proposal?._id}
-              className="bg-primary/5 p-[20px] rounded-[15px] min-h-[268px] flex flex-col flex-col lg:flex-row gap-[20px] min-w-0"
+              className="bg-primary/5 p-4 sm:p-[20px] rounded-[15px] flex flex-col lg:flex-row gap-[20px] min-w-0"
             >
               <img
                 src={proposal?.itinerary?.coverImage || BuildBanner}
                 alt="image"
-                className="h-full rounded-[20px] w-[40%]"
+                className="w-full lg:w-[40%] object-cover rounded-[20px]"
               />
               <div className="flex flex-col w-full gap-[10px] min-w-0">
-                <div className="flex flex-row justify-between flex-wrap gap-[10px] min-w-0">
+                <div className="flex flex-col sm:flex-row justify-between gap-[10px] min-w-0">
                   <span className="flex flex-col min-w-0">
-                    <h1>{proposal?.itinerary?.itineraryName}</h1>
+                    <h1 className="font-outfit font-bold text-lg md:text-xl truncate text-wrap">{proposal?.itinerary?.itineraryName}</h1>
                     <h3 className="text-wrap">
                       {proposal?.itinerary?.destinations?.join(",") || proposal?.itinerary?.destination}
                     </h3>
                   </span>
 
-                  <span className="flex flex-row gap-[10px] min-w-0">
+                  <span className="flex flex-col sm:flex-row gap-2 sm:gap-[10px] w-full sm:w-auto min-w-0">
                     <Button
+                      className="w-full sm:w-auto justify-center"
                       onClick={() => {
                         navigate(
                           `/proposal-build/${proposal?._id}/${queryDetails?._id}`
@@ -76,7 +77,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                         setEditProporal(true);
                         setEditProporalDetails(proposal);
                       }}
-                      className="bg-primary text-white"
+                      className="w-full sm:w-auto justify-center bg-primary text-white"
                     >
                       Edit
                     </Button>
@@ -85,38 +86,40 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
 
                 <DashLine />
                 <div className="flex flex-col gap-[10px] min-w-0">
-                  <div className="flex flex-row gap-[35px] min-w-0">
-                    <span>
-                      <h1>Pax </h1>
+                  <div className="flex flex-col sm:flex-row sm:gap-[35px] min-w-0">
+                    <span className="flex gap-2">
+                      <h1 className="font-semibold">Pax: </h1>
                       <h3>
-                        @ Adult {proposal?.itinerary?.adult} Child{" "}
-                        {proposal?.itinerary?.adult}
+                        Adult {proposal?.itinerary?.adult} Child{" "}
+                        {proposal?.itinerary?.child}
                       </h3>
                     </span>
                   </div>
-                  <div className="flex flex-row gap-[35px] min-w-0">
-                    <span className="">
-                      <h1>From </h1>
+                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-[35px] min-w-0">
+                    <span className="flex gap-2">
+                      <h1 className="font-semibold">From: </h1>
                       <h3>{proposal?.itinerary?.startDate}</h3>
                     </span>
-                    <span>
-                      <h1>To </h1>
+                    <span className="flex gap-2">
+                      <h1 className="font-semibold">To: </h1>
                       <h3>{proposal?.itinerary?.endDate}</h3>
                     </span>
                   </div>
-                  <div className="flex flex-row gap-[35px] min-w-0">
-                    <span>
-                      <h1>By {proposal?.itinerary?.user?.firstName}</h1>
+                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-[35px] min-w-0">
+                    <span className="flex gap-2">
+                      <h1 className="font-semibold">By: </h1>
+                      <h3>{proposal?.itinerary?.user?.firstName}</h3>
                     </span>
-                    <span>
-                      <h1>
-                        Created: {proposal?.itinerary?.createdAt.split("T")[0]}
-                      </h1>
+                    <span className="flex gap-2">
+                      <h1 className="font-semibold">Created: </h1>
+                      <h3>
+                        {proposal?.itinerary?.createdAt.split("T")[0]}
+                      </h3>
                     </span>
                   </div>
                 </div>
                 <DashLine />
-                <h1 className="text-center">
+                <h1 className="text-center font-bold text-lg">
                   {proposal?.itinerary?.priceDetails?.finalPrice?.toLocaleString(
                     "en-US"
                   )}{" "}
@@ -128,7 +131,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                     setConfirmProposalId(proposal);
                     setConfirmModel(true);
                   }}
-                  className="bg-green-100 justify-center"
+                  className="bg-green-100 justify-center w-full sm:w-auto"
                 >
                   {proposal?.confirmed ? "Confirmed" : "Make Confirm"}
                 </Button>
@@ -137,7 +140,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
                     setConfirmProposalId(proposal);
                     setViewQuotation(true);
                   }}
-                  className="bg-primary text-white justify-center"
+                  className="bg-primary text-white justify-center w-full sm:w-auto"
                 >
                   + View Quotation
                 </Button>
@@ -149,10 +152,10 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
         )}
       </div>
 
-      <div className="flex flex-row justify-between min-w-0">
+      <div className="flex flex-col sm:flex-row justify-between gap-3 min-w-0 w-full">
         <Button
           onClick={() => setAddItineraries(true)}
-          className="w-[40%] bg-primary text-white justify-center"
+          className="w-full sm:w-[40%] bg-primary text-white justify-center"
         >
           + Create Itinerary
         </Button>
@@ -162,7 +165,7 @@ const ProposalsSection = ({ queryDetails, refetchQueryDetails }) => {
               `/queries/queries-details/add-proposal?queryId=${queryDetails?._id}&branch=${queryDetails?.branch?._id}`
             );
           }}
-          className="w-[40%] justify-center"
+          className="w-full sm:w-[40%] justify-center"
         >
           + Insert Itinerary
         </Button>
@@ -231,28 +234,28 @@ const ConfirmModel = ({
 
   return (
     <ModalContainer>
-      <div className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[20px] min-w-0">
+      <div className="w-full max-w-[95%] sm:max-w-[500px] max-h-[90vh] overflow-y-auto bg-white rounded-2xl sm:rounded-[40px] p-4 sm:p-[20px] flex flex-col gap-[20px] min-w-0">
         <div className="flex flex-row justify-between items-center min-w-0">
-          <h1 className="font-outfit font-bold text-[32px] text-text-primary">
+          <h1 className="font-outfit font-bold text-xl sm:text-[32px] text-text-primary">
             Alert
           </h1>
           <Button onClick={onChange}>X</Button>
         </div>
 
         <div className="flex flex-col gap-[10px] w-full justify-center items-center min-w-0">
-          <img src={alertIcon} alt="Alert Img" />
-          <h1 className="font-outfit font-medium text-[30px] text-text-primary text-center">
+          <img src={alertIcon} alt="Alert Img" className="w-16 h-16 sm:w-auto sm:h-auto" />
+          <h1 className="font-outfit font-medium text-lg sm:text-[30px] text-text-primary text-center leading-tight">
             You are about to confirm an itinerary
           </h1>
-          <h3 className="font-outfit font-normal text-[21px] text-text-secondary text-center">
+          <h3 className="font-outfit font-normal text-base sm:text-[21px] text-text-secondary text-center">
             This action cannot be undone
           </h3>
         </div>
 
-        <div className="flex justify-center w-full gap-[10px] min-w-0">
+        <div className="flex flex-col sm:flex-row justify-center w-full gap-3 sm:gap-[10px] min-w-0 mt-4 sm:mt-0">
           <Button
             onClick={() => handleConfirm()}
-            className="bg-primary text-center text-white !w-[50%] justify-center"
+            className="w-full sm:!w-[50%] bg-primary text-center text-white justify-center"
           >
             Confirm itinerary
           </Button>
@@ -307,9 +310,9 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
   return (
     <>
       <ModalContainer>
-        <div className="w-[961px] max-w-[80%] bg-white rounded-[40px] p-[20px] flex flex-col gap-[20px] min-w-0">
+        <div className="w-full max-w-[95%] lg:max-w-[1000px] max-h-[90vh] overflow-y-auto bg-white rounded-2xl sm:rounded-[40px] p-4 sm:p-[20px] flex flex-col gap-[20px] min-w-0">
           <div className="flex flex-row justify-between items-center min-w-0">
-            <h1 className="font-outfit font-bold text-[32px] text-text-primary">
+            <h1 className="font-outfit font-bold text-xl sm:text-[32px] text-text-primary">
               View Quotation
             </h1>
             <Button onClick={onChange}>X</Button>
@@ -318,13 +321,13 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
           <div className="flex flex-col gap-[10px] w-full min-w-0">
             <span className="flex items-center w-full justify-center min-w-0">
               <img
-                className="text-center w-[200px]"
+                className="text-center w-[150px] sm:w-[200px]"
                 src={logo}
                 alt="Quotation"
               />
             </span>
 
-            <p className="font-outfit text-[16px] text-text-secondary text-start">
+            <p className="font-outfit text-sm sm:text-[16px] text-text-secondary text-start">
               <b className="text-text-primary">
                 Dear {queryDetails?.firstName} {queryDetails?.lastName},
               </b>
@@ -348,85 +351,102 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
             </p>
           </div>
 
-          <div className="bg-[#F2F3F7] p-[16px] rounded-[12px]">
-            <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-[16px]">
-              <span className="font-semibold">Query Id:</span>
-              <span>#{queryDetails?.count}</span>
-              <span className="font-semibold">Nights:</span>
-              <span>
-                {daysFromDate(
-                  proposalDetails?.itinerary?.startDate,
-                  proposalDetails?.itinerary?.endDate
-                ) - 1}{" "}
-                Night &{" "}
-                {daysFromDate(
-                  proposalDetails?.itinerary?.startDate,
-                  proposalDetails?.itinerary?.endDate
-                )}{" "}
-                Days
-              </span>
-              <span className="font-semibold">Destination:</span>
-              <span>
-                {proposalDetails?.itinerary?.destinations?.slice()?.toString() || proposalDetails?.itinerary?.destination}
-              </span>
-              <span className="font-semibold">Query Date:</span>
-              <span>{formatDate(queryDetails?.createdAt)}</span>
-              <span className="font-semibold">Adult(s):</span>
-              <span>{proposalDetails?.itinerary?.adult}</span>
-              <span className="font-semibold">Child(ren):</span>
-              <span>{proposalDetails?.itinerary?.child}</span>
-              <span className="font-semibold">Start Date:</span>
-              <span>{formatDate(proposalDetails?.itinerary?.startDate)}</span>
-              <span className="font-semibold">End Date:</span>
-              <span>{formatDate(proposalDetails?.itinerary?.endDate)}</span>
+          <div className="bg-[#F2F3F7] p-3 sm:p-[16px] rounded-[12px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 text-sm sm:text-[16px]">
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">Query Id:</span>
+                <span className="truncate">#{queryDetails?.count}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">Nights:</span>
+                <span className="truncate">
+                  {daysFromDate(
+                    proposalDetails?.itinerary?.startDate,
+                    proposalDetails?.itinerary?.endDate
+                  ) - 1}{" "}
+                  Night &{" "}
+                  {daysFromDate(
+                    proposalDetails?.itinerary?.startDate,
+                    proposalDetails?.itinerary?.endDate
+                  )}{" "}
+                  Days
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">Destination:</span>
+                <span className="truncate">
+                  {proposalDetails?.itinerary?.destinations?.slice()?.toString() || proposalDetails?.itinerary?.destination}
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">Query Date:</span>
+                <span className="truncate">{formatDate(queryDetails?.createdAt)}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">Adult(s):</span>
+                <span className="truncate">{proposalDetails?.itinerary?.adult}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">Child(ren):</span>
+                <span className="truncate">{proposalDetails?.itinerary?.child}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">Start Date:</span>
+                <span className="truncate">{formatDate(proposalDetails?.itinerary?.startDate)}</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-semibold shrink-0">End Date:</span>
+                <span className="truncate">{formatDate(proposalDetails?.itinerary?.endDate)}</span>
+              </div>
             </div>
           </div>
 
           <div className="flex flex-col gap-[30px] min-w-0">
-            <h1 className="bg-[#E9F7EF] px-4 py-2 rounded font-semibold text-[18px] text-green-700">
+            <h1 className="bg-[#E9F7EF] px-4 py-2 rounded font-semibold text-base sm:text-[18px] text-green-700 break-words whitespace-normal">
               Total Package Price:{" "}
               {proposalDetails?.itinerary?.priceDetails?.totalPrice} INR
             </h1>
             <div className="flex flex-col gap-[20px] min-w-0">
-              <h1 className="font-outfit font-semibold text-[30px] text-text-primary">
+              <h1 className="font-outfit font-semibold text-xl sm:text-[30px] text-text-primary">
                 Itinerary Details
               </h1>
 
               {Object.keys(dayWiseBuildItems).length > 0 ? (
                 Object?.entries(dayWiseBuildItems)?.map(
                   ([dayLabel, items], dayIdx) => (
-                    <div className="flex flex-col gap-[5px] min-w-0" key={dayLabel}>
-                      <h1 className="text-lg font-semibold">
+                    <div className="flex flex-col gap-[5px] min-w-0 overflow-x-auto" key={dayLabel}>
+                      <h1 className="text-base sm:text-lg font-semibold">
                         Day {dayIdx + 1} - {dayLabel}
                       </h1>
-                      <TableLayout columns={tbColumns}>
-                        {items.map((row, idx) => (
-                          <tr
-                            onClick={() =>
-                              navigate(`/itinerary-build/${row._id}`)
-                            }
-                            key={row._id || row.id || row.name || idx}
-                            className="h-[30px] rounded-lg"
-                          >
-                            {tbColumns.map((col) => (
-                              <td
-                                key={col.key}
-                                className="text-sm text-text-primary align-top capitalize"
-                              >
-                                {col.key === "name"
-                                  ? `${row.firstName || ""} ${
-                                      row.lastName || row.name || ""
-                                    }`.trim()
-                                  : col.key === "date"
-                                  ? `${formatDate(
-                                      row.date || row?.checkInDate
-                                    )}`
-                                  : row[col.key]}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </TableLayout>
+                      <div className="min-w-[500px] w-full">
+                        <TableLayout columns={tbColumns}>
+                          {items.map((row, idx) => (
+                            <tr
+                              onClick={() =>
+                                navigate(`/itinerary-build/${row._id}`)
+                              }
+                              key={row._id || row.id || row.name || idx}
+                              className="h-[30px] rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+                            >
+                              {tbColumns.map((col) => (
+                                <td
+                                  key={col.key}
+                                  className="text-sm text-text-primary align-top capitalize px-2 sm:px-4 py-2"
+                                >
+                                  {col.key === "name"
+                                    ? `${row.firstName || ""} ${row.lastName || row.name || ""
+                                      }`.trim()
+                                    : col.key === "date"
+                                      ? `${formatDate(
+                                        row.date || row?.checkInDate
+                                      )}`
+                                      : row[col.key]}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </TableLayout>
+                      </div>
                     </div>
                   )
                 )
@@ -436,10 +456,10 @@ const ViewQuotation = ({ proposalDetails, queryDetails, onChange }) => {
             </div>
           </div>
 
-          <div className="flex justify-center w-full gap-[10px] min-w-0">
+          <div className="flex flex-col sm:flex-row justify-center w-full gap-3 sm:gap-[10px] min-w-0">
             <Button
               onClick={() => setShareItinerary(true)}
-              className="bg-primary text-center text-white !w-[50%] justify-center"
+              className="w-full sm:!w-[50%] bg-primary text-center text-white justify-center"
             >
               Send To Email
             </Button>
@@ -512,16 +532,33 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
     <ModalContainer>
       <form
         onSubmit={handleSubmit(onFormSubmit)}
-        className="w-[561px] bg-white rounded-[40px] p-[20px] flex flex-col gap-[59px] min-w-0"
+        className="
+      w-full
+      max-w-[95%]
+      sm:max-w-[600px]
+      bg-white
+      rounded-2xl sm:rounded-[40px]
+      p-4 sm:p-6
+      flex flex-col
+      gap-8 sm:gap-[59px]
+      min-w-0
+      max-h-[90vh]
+      overflow-y-auto
+    "
       >
+        {/* HEADER */}
         <div className="flex flex-row justify-between items-center min-w-0">
-          <h1 className="font-outfit font-bold text-[32px] text-text-primary">
+          <h1 className="font-outfit font-bold text-xl sm:text-[32px] text-text-primary">
             Itinerary Setup
           </h1>
-          <Button onClick={onChange}>X</Button>
+          <Button type="button" onClick={onChange}>
+            X
+          </Button>
         </div>
 
-        <div className="flex flex-col gap-[22px] w-full min-w-0">
+        {/* FORM BODY */}
+        <div className="flex flex-col gap-5 sm:gap-[22px] w-full min-w-0">
+
           <InputBox
             label="Itinerary Name*"
             id="itineraryName"
@@ -533,14 +570,14 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
             required
           />
 
-          <span className="w-full flex flex-row gap-[22px] min-w-0">
+          {/* START / END DATE */}
+          <div className="w-full flex flex-col sm:flex-row gap-4 sm:gap-[22px] min-w-0">
             <InputBox
               label="Start Date*"
               id="startDate"
               max={watch("endDate")}
               register={register}
               type="date"
-              placeholder=""
               className="w-full"
               bg="bg-white"
               required
@@ -552,14 +589,14 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
               min={watch("startDate")}
               register={register}
               type="date"
-              placeholder="19-12-2025"
               className="w-full"
               bg="bg-white"
               required
             />
-          </span>
+          </div>
 
-          <span className="w-full flex flex-row gap-[22px] min-w-0">
+          {/* ADULT / CHILD */}
+          <div className="w-full flex flex-col sm:flex-row gap-4 sm:gap-[22px] min-w-0">
             <InputBox
               label="Adult*"
               id="adult"
@@ -570,6 +607,7 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
               bg="bg-white"
               required
             />
+
             <InputBox
               label="Child*"
               id="child"
@@ -580,7 +618,7 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
               bg="bg-white"
               required
             />
-          </span>
+          </div>
 
           <InputBox
             label="Destinations*"
@@ -592,29 +630,32 @@ const EditProposal = ({ onChange, branch, queryDetails, defaultData }) => {
             bg="bg-white"
             required
           />
+
           <TextAreaBox
             label="Notes*"
             id="notes"
             register={register}
-            type="text"
-            placeholder="City"
+            placeholder="Notes"
             className="w-full"
             bg="bg-white"
             required
           />
         </div>
 
-        <div className="flex justify-end w-full gap-[10px] min-w-0">
+        {/* FOOTER BUTTONS */}
+        <div className="flex flex-col sm:flex-row justify-end w-full gap-3 min-w-0">
           <Button
+            type="button"
             onClick={onChange}
-            className="border-1 border-border-color !w-[50%] justify-center"
+            className="w-full sm:!w-[50%] justify-center border border-border-color"
           >
             Cancel
           </Button>
+
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-center text-white !w-[50%] justify-center"
+            className="w-full sm:!w-[50%] bg-primary text-white justify-center"
           >
             Save
           </Button>

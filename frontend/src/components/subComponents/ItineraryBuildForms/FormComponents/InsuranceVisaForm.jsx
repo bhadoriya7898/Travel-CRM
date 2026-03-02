@@ -88,26 +88,26 @@ const InsuranceVisaForm = ({
     : "";
 
   return (
-    <div className="flex flex-col gap-[30px] flex-wrap">
-      <div className="flex justify-between">
-        <h1 className="font-outfit font-medium text-[28px]">
+    <div className="flex flex-col gap-5 w-full min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+        <h1 className="font-outfit font-medium text-xl sm:text-2xl lg:text-3xl">
           Insurance / Visa in <span className="text-primary">Day {day}</span>
         </h1>
-        <Button onClick={handleResetForm} className="bg-red-600 text-white">
+        <Button onClick={handleResetForm} className="w-full sm:w-auto bg-red-600 text-white justify-center">
           Reset
         </Button>
       </div>
 
       <form onSubmit={handleSubmit(onFormSubmit)}>
-        <div className="w-full flex flex-col gap-[20px]">
-          <div className="w-full flex flex-row gap-[20px] justify-between flex-wrap md:flex-wrap">
+        <div className="w-full flex flex-col gap-4 min-w-0">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0">
             <InputBox
               id="name"
               label="Name"
               register={register}
               type="text"
               placeholder="--"
-              className="!w-full"
+              className="w-full"
               registerOptions={{
                 required: "Name is required",
               }}
@@ -121,7 +121,7 @@ const InsuranceVisaForm = ({
               register={register}
               setValue={setValue}
               options={suppliersData}
-              className="!max-w-full"
+              className="w-full"
               required
             />
 
@@ -131,6 +131,7 @@ const InsuranceVisaForm = ({
               register={register}
               type="number"
               defaultValue={itinerariesDetails?.adult || 0}
+              className="w-full"
               bg="bg-white"
               registerOptions={{
                 required: "No of adult is required",
@@ -146,6 +147,7 @@ const InsuranceVisaForm = ({
               register={register}
               type="number"
               defaultValue={itinerariesDetails?.child || 0}
+              className="w-full"
               bg="bg-white"
               registerOptions={{
                 required: "Number of child required",
@@ -164,7 +166,7 @@ const InsuranceVisaForm = ({
               max={minMaxDate}
               defaultValue={minMaxDate}
               placeholder="DD-MM-YYYY"
-              className="!w-full"
+              className="w-full"
               bg="!bg-secondery"
               registerOptions={{
                 required: "Date is required",
@@ -173,22 +175,22 @@ const InsuranceVisaForm = ({
             />
           </div>
 
-          <div className="w-full flex flex-col gap-[20px] px-[10px] py-[20px] pb-[40px] rounded-[20px]">
+          <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
             <Editor control={control} id="description" title="Description" />
           </div>
 
-          <div className="flex justify-between flex-wrap md:flex-nowrap">
+          <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
             <Button
               onClick={onSave}
               type="button"
-              className="bg-transparent border-primary border-1 text-primary !w-fit"
+              className="bg-transparent border-primary border-1 text-primary w-full sm:w-auto justify-center"
             >
               Next
             </Button>
             <Button
               loading={isSubmitting}
               type="submit"
-              className="bg-primary text-white !w-fit"
+              className="bg-primary text-white w-full sm:w-auto justify-center"
             >
               Submit
             </Button>

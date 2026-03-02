@@ -173,13 +173,13 @@ const TransportationForm = ({
   };
 
   return (
-    <div className="flex flex-col gap-[30px] flex-wrap">
-      <div className="flex flex-col gap-[20px]">
-        <h1 className="font-outfit font-medium text-[20px] text-text-primary">
+    <div className="flex flex-col gap-5 w-full min-w-0">
+      <div className="flex flex-col gap-4 min-w-0">
+        <h1 className="font-outfit font-medium text-lg sm:text-xl text-text-primary">
           Suggested Transportation
         </h1>
 
-        <div className="flex flex-col max-h-[200px] overflow-auto gap-[20px]">
+        <div className="flex flex-col max-h-[60vh] overflow-y-auto gap-4 min-w-0">
           {suggestionsData.length === 0 ? (
             <h1 className="text-center text-lg">
               No transportation found for this branch
@@ -188,48 +188,50 @@ const TransportationForm = ({
             suggestionsData.map((data, index) => (
               <div
                 key={`${data.name}-${index}`}
-                className="bg-secondery p-[20px] rounded-[20px] h-[166px] min-h-[166px] flex flex-row gap-[10px] items-center justify-between flex-wrap"
+                className="bg-secondery p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between relative w-full min-w-0"
               >
-                <div className="flex flex-row items-center h-full gap-[10px]">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full min-w-0">
                   <img
                     src={data?.image}
                     alt="img"
-                    className="h-full border-1 rounded-[10px] aspect-square"
+                    className="w-full sm:w-32 h-40 sm:h-32 object-cover border rounded-lg flex-shrink-0"
                   />
-                  <div className="flex flex-col">
-                    <h1>{data?.name}</h1>
-                    <h3>{data?.category}</h3>
+                  <div className="flex flex-col gap-1 min-w-0">
+                    <h1 className="text-sm sm:text-base font-semibold truncate">{data?.name}</h1>
+                    <h3 className="text-xs sm:text-sm text-gray-600 truncate">{data?.category}</h3>
                     {data.price && data.price.length > 0 && (
-                      <p className="text-sm text-gray-500">
+                      <p className="text-xs sm:text-sm text-gray-500 truncate">
                         Available: {data.price.map((p) => p.type).join(", ")}
                       </p>
                     )}
                   </div>
                 </div>
-                <Button
-                  onClick={() => setSelectedSuggestion(data)}
-                  className="bg-primary text-white"
-                >
-                  +
-                </Button>
+                <div className="w-full sm:w-auto flex sm:justify-end">
+                  <Button
+                    onClick={() => setSelectedSuggestion(data)}
+                    className="w-full sm:w-auto bg-primary text-white justify-center text-sm px-3 py-2"
+                  >
+                    +
+                  </Button>
+                </div>
               </div>
             ))
           )}
         </div>
       </div>
 
-      <div className="flex justify-between">
-        <h1 className="font-outfit font-medium text-[28px]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
+        <h1 className="font-outfit font-medium text-xl sm:text-2xl lg:text-3xl">
           Transportation in <span className="text-primary">Day {day}</span>
         </h1>
-        <Button onClick={handleResetForm} className="bg-red-600 text-white">
+        <Button onClick={handleResetForm} className="w-full sm:w-auto bg-red-600 text-white justify-center">
           Reset
         </Button>
       </div>
 
       <form onSubmit={handleSubmit(onFormSubmit)}>
-        <div className="w-full flex flex-col gap-[20px]">
-          <div className="w-full flex flex-row gap-[20px] justify-between flex-wrap md:flex-wrap">
+        <div className="w-full flex flex-col gap-4 min-w-0">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0">
             <Selector
               control={control}
               id="supplier"
@@ -237,7 +239,7 @@ const TransportationForm = ({
               register={register}
               setValue={setValue}
               options={suppliersData}
-              className="!w-full"
+              className="w-full"
               required
             />
 
@@ -252,7 +254,7 @@ const TransportationForm = ({
                   label: type,
                   value: type,
                 }))}
-                className="!w-full"
+                className="w-full"
                 required
                 onChange={(value) => handlePriceTypeChange(value)}
               />
@@ -267,7 +269,7 @@ const TransportationForm = ({
                   { label: "SIC", value: "SIC" },
                   { label: "PVT", value: "PVT" },
                 ]}
-                className="!w-full"
+                className="w-full"
                 required
               />
             )}
@@ -289,7 +291,7 @@ const TransportationForm = ({
                     setSelectedSuggestion(transport);
                   }
                 }}
-                className="!w-full"
+                className="w-full"
                 required
               />
             ) : (
@@ -299,7 +301,7 @@ const TransportationForm = ({
                 register={register}
                 type="text"
                 placeholder="--"
-                className="!w-full"
+                className="w-full"
                 isfrezz={selectedSuggestion?.name}
                 registerOptions={{
                   required: "Transport name is required",
@@ -310,14 +312,14 @@ const TransportationForm = ({
           </div>
 
           {selectedType === "PVT" ? (
-            <div className="w-full flex flex-row gap-[20px] justify-between flex-wrap md:flex-wrap">
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
               <InputBox
                 id="vehicleCost"
                 label="Vehicle Cost"
                 register={register}
                 type="number"
                 placeholder="0"
-                className="!w-full"
+                className="w-full"
                 defaultValue={0}
                 bg="bg-white"
                 registerOptions={{
@@ -334,7 +336,7 @@ const TransportationForm = ({
                 label="Vehicle Capacity"
                 register={register}
                 type="number"
-                className="!w-full"
+                className="w-full"
                 bg="bg-white"
                 min={0}
                 defaultValue={0}
@@ -349,16 +351,16 @@ const TransportationForm = ({
               />
             </div>
           ) : (
-            <div className="w-full flex flex-col justify-between gap-[20px] px-[10px] py-[20px] rounded-[20px] bg-secondery flex-wrap md:flex-wrap">
+            <div className="w-full flex flex-col gap-4 p-4 rounded-2xl bg-secondery min-w-0">
               <span>Enter No Of Persons</span>
-              <div className="w-full flex flex-row gap-[20px] flex-wrap md:flex-wrap">
+              <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
                 <InputBox
                   id="adult"
                   label="No of Adult"
                   register={register}
                   type="number"
                   placeholder="9"
-                  className="!w-full"
+                  className="w-full"
                   defaultValue={itinerariesDetails?.adult || 0}
                   bg="!bg-secondery"
                   registerOptions={{
@@ -374,7 +376,7 @@ const TransportationForm = ({
                   type="number"
                   defaultValue={itinerariesDetails?.child || 0}
                   placeholder="3"
-                  className="!w-full"
+                  className="w-full"
                   bg="!bg-secondery"
                   registerOptions={{ valueAsNumber: true }}
                   errorMessage={errors?.child?.message}
@@ -384,7 +386,7 @@ const TransportationForm = ({
                   label="Adult Rate"
                   register={register}
                   type="number"
-                  className="!w-full"
+                  className="w-full"
                   defaultValue={0}
                   isfrezz={selectedSuggestion?.name}
                   bg="!bg-secondery"
@@ -401,7 +403,7 @@ const TransportationForm = ({
                   register={register}
                   type="number"
                   defaultValue={0}
-                  className="!w-full"
+                  className="w-full"
                   bg="!bg-secondery"
                   registerOptions={{ valueAsNumber: true }}
                   errorMessage={errors?.childRate?.message}
@@ -411,7 +413,7 @@ const TransportationForm = ({
           )}
 
           {/* Rest of the form remains the same */}
-          <div className="w-full flex flex-row justify-between gap-[20px] bg-secondery px-[10px] py-[15px] rounded-[20px] flex-wrap md:flex-nowrap">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 bg-secondery p-4 rounded-2xl min-w-0">
             <InputBox
               id="date"
               label="Date"
@@ -433,7 +435,7 @@ const TransportationForm = ({
               }
               type="date"
               placeholder="--"
-              className=""
+              className="w-full"
               bg="!bg-secondery"
               registerOptions={{
                 required: "Transport date is required",
@@ -447,7 +449,7 @@ const TransportationForm = ({
               register={register}
               type="time"
               placeholder="--"
-              className="!w-full"
+              className="w-full"
               bg="!bg-secondery"
               defaultValue="12:00"
               registerOptions={{
@@ -461,7 +463,7 @@ const TransportationForm = ({
               register={register}
               type="time"
               placeholder="--"
-              className="!w-full"
+              className="w-full"
               bg="!bg-secondery"
               defaultValue="02:00"
               registerOptions={{
@@ -471,22 +473,22 @@ const TransportationForm = ({
             />
           </div>
 
-          <div className="w-full flex flex-col gap-[20px] px-[10px] py-[20px] pb-[40px] rounded-[20px]">
+          <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
             <Editor control={control} id="description" title="Description" />
           </div>
 
-          <div className="flex justify-between flex-wrap md:flex-nowrap">
+          <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
             <Button
               onClick={onSave}
               type="button"
-              className="bg-transparent border-primary border-1 text-primary !w-fit"
+              className="bg-transparent border-primary border-1 text-primary w-full sm:w-auto justify-center"
             >
               Next
             </Button>
             <Button
               loading={isSubmitting}
               type="submit"
-              className="bg-primary text-white !w-fit"
+              className="bg-primary text-white w-full sm:w-auto justify-center"
             >
               Submit
             </Button>

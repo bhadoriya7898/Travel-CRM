@@ -42,8 +42,8 @@ const EditActivityForm = ({
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
-      <div className="w-full flex flex-col gap-[20px]">
-        <div className="w-full flex flex-row gap-[20px] justify-between flex-wrap md:flex-wrap">
+      <div className="w-full flex flex-col gap-4 min-w-0">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
           <InputBox
             id="name"
             label="Activity Name"
@@ -54,18 +54,20 @@ const EditActivityForm = ({
             defaultValue={defaultData?.name}
             registerOptions={{ required: "Activity name is required" }}
             errorMessage={errors?.name?.message}
+            className="w-full"
           />
         </div>
 
-        <div className="w-full flex flex-col justify-between gap-[20px] px-[10px] py-[20px] rounded-[20px] bg-secondery flex-wrap md:flex-wrap">
+        <div className="w-full flex flex-col gap-4 p-4 rounded-2xl bg-secondery min-w-0">
           <span>Enter No Of Persons</span>
-          <div className="w-full flex flex-row justify-between gap-[20px] flex-wrap md:flex-wrap">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
             <InputBox
               id="adult"
               label="Adult"
               register={register}
               type="number"
               defaultValue={defaultData?.adult || 0}
+              className="w-full"
               bg="!bg-secondery"
               registerOptions={{
                 required: "Number of adults is required",
@@ -80,6 +82,7 @@ const EditActivityForm = ({
               register={register}
               type="number"
               defaultValue={defaultData?.child || 0}
+              className="w-full"
               bg="!bg-secondery"
               registerOptions={{ min: 0, valueAsNumber: true }}
               errorMessage={errors?.child?.message}
@@ -87,7 +90,7 @@ const EditActivityForm = ({
           </div>
         </div>
 
-        <div className="w-full flex flex-row justify-between gap-[20px] bg-secondery px-[10px] py-[15px] rounded-[20px] flex-wrap md:flex-nowrap">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 bg-secondery p-4 rounded-2xl min-w-0">
           <InputBox
             id="date"
             label="Date"
@@ -105,7 +108,7 @@ const EditActivityForm = ({
                 ? new Date(selectedDate).toISOString().split("T")[0]
                 : ""
             }
-            className="!w-full"
+            className="w-full"
             bg="!bg-secondery"
             registerOptions={{ required: "Activity date is required" }}
             errorMessage={errors?.date?.message}
@@ -116,7 +119,7 @@ const EditActivityForm = ({
             register={register}
             type="time"
             placeholder="--"
-            className="!w-full"
+            className="w-full"
             bg="!bg-secondery"
             defaultValue={defaultData?.start}
             registerOptions={{ required: "Activity start is required" }}
@@ -128,7 +131,7 @@ const EditActivityForm = ({
             register={register}
             type="time"
             placeholder="--"
-            className="!w-full"
+            className="w-full"
             bg="!bg-secondery"
             defaultValue={defaultData?.end}
             registerOptions={{ required: "Activity end is required" }}
@@ -136,7 +139,7 @@ const EditActivityForm = ({
           />
         </div>
 
-        <div className="w-full flex flex-col gap-[20px] py-[20px] pb-[40px] rounded-[20px]">
+        <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
           <Editor
             control={control}
             id="description"
@@ -144,11 +147,11 @@ const EditActivityForm = ({
             value={defaultData?.description || ""}
           />
         </div>
-        <div className="flex justify-between flex-wrap md:flex-nowrap">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white !w-fit"
+            className="bg-primary text-white w-full sm:w-auto justify-center"
           >
             Submit
           </Button>

@@ -380,9 +380,9 @@ const PriceBase = ({
 
   return (
     <>
-      <div className="flex flex-col gap-10 p-8 rounded-2xl border border-gray-200 bg-white w-full min-w-0">
-        <header className="flex flex-col flex-col lg:flex-row md:justify-between md:items-center gap-3 min-w-0">
-          <h1 className="text-3xl font-semibold font-outfit text-gray-900">
+      <div className="flex flex-col gap-6 p-4 sm:p-6 rounded-2xl border border-gray-200 bg-white w-full min-w-0">
+        <header className="flex flex-col lg:flex-row md:justify-between md:items-center gap-3 min-w-0">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-semibold font-outfit text-gray-900">
             {itinerariesDetails?.itineraryName}{" "}
             {itinerariesDetails?.startDate &&
               itinerariesDetails?.endDate &&
@@ -395,86 +395,90 @@ const PriceBase = ({
               ) - 1
               } Nights`}
           </h1>
-          <h2 className="capitalize text-lg text-gray-700">
+          <h2 className="capitalize text-sm sm:text-base text-gray-700">
             {itinerariesDetails?.destinations?.join(", ")} - Adult:{" "}
             {itinerariesDetails?.adult} | Child: {itinerariesDetails?.child}
           </h2>
         </header>
 
         {/* Detailed Items Table */}
-        <TableLayout columns={tbColumns}>
-          {filteredItemsData.map((row) => (
-            <tr
-              key={row._id?.$oid || row._id}
-              className="h-[40px] rounded-lg capitalize"
-            >
-              {tbColumns.map((col) => (
-                <td key={col.key} className={`text-sm text-gray-700 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'}`}>
-                  {col.key === "icon" ? (
-                    <div className="bg-primary/15 text-primary w-8 h-8 flex items-center justify-center rounded-lg mx-auto min-w-0">
-                      {(() => {
-                        const IconComponent =
-                          iconsList[row.category || row.service];
-                        return IconComponent ? (
-                          <IconComponent size={20} />
-                        ) : null;
-                      })()}
-                    </div>
-                  ) : col.key === "item" ? (
-                    <span className="flex flex-col items-center min-w-0">
-                      <h1>{row?.name}</h1>
-                      <h3 className="text-xs lowercase">{row?.day}</h3>
-                    </span>
-                  ) : col.key === "type" ? (
-                    row[col.key] || row.type || "N/A"
-                  ) : col.key === "Edit" ? (
-                    <Button
-                      className="bg-white p-1 text-primary hover:bg-primary hover:text-white transition rounded"
-                      onClick={() =>
-                        setEditCategory({
-                          isEditing: true,
-                          data: row,
-                          category: row.service,
-                        })
-                      }
-                      aria-label={`Edit ${row.name}`}
-                    >
-                      <RiEditLine size={20} />
-                    </Button>
-                  ) : (
-                    Number(row[col.key] || 0).toFixed(2)
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </TableLayout>
+        <div className="w-full overflow-x-auto">
+          <TableLayout columns={tbColumns}>
+            {filteredItemsData.map((row) => (
+              <tr
+                key={row._id?.$oid || row._id}
+                className="h-[40px] rounded-lg capitalize"
+              >
+                {tbColumns.map((col) => (
+                  <td key={col.key} className={`text-sm text-gray-700 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'}`}>
+                    {col.key === "icon" ? (
+                      <div className="bg-primary/15 text-primary w-8 h-8 flex items-center justify-center rounded-lg mx-auto min-w-0">
+                        {(() => {
+                          const IconComponent =
+                            iconsList[row.category || row.service];
+                          return IconComponent ? (
+                            <IconComponent size={20} />
+                          ) : null;
+                        })()}
+                      </div>
+                    ) : col.key === "item" ? (
+                      <span className="flex flex-col items-center min-w-0">
+                        <h1>{row?.name}</h1>
+                        <h3 className="text-xs lowercase">{row?.day}</h3>
+                      </span>
+                    ) : col.key === "type" ? (
+                      row[col.key] || row.type || "N/A"
+                    ) : col.key === "Edit" ? (
+                      <Button
+                        className="bg-white p-1 text-primary hover:bg-primary hover:text-white transition rounded"
+                        onClick={() =>
+                          setEditCategory({
+                            isEditing: true,
+                            data: row,
+                            category: row.service,
+                          })
+                        }
+                        aria-label={`Edit ${row.name}`}
+                      >
+                        <RiEditLine size={20} />
+                      </Button>
+                    ) : (
+                      Number(row[col.key] || 0).toFixed(2)
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </TableLayout>
+        </div>
 
         {/* Summary Table */}
-        <TableLayout columns={totalTbColumns}>
-          {categoryWiseData.map((row, index) => (
-            <tr
-              key={`${row.category}-${index}`}
-              className="h-[40px] rounded-lg text-gray-700"
-            >
-              {totalTbColumns.map((col) => (
-                <td
-                  key={col.key}
-                  className={`text-sm text-gray-700 px-2 capitalize ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'}`}
-                >
-                  <p>
-                    {typeof row[col.key] === "number"
-                      ? row[col.key].toFixed(2)
-                      : row[col.key]}
-                  </p>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </TableLayout>
+        <div className="w-full overflow-x-auto">
+          <TableLayout columns={totalTbColumns}>
+            {categoryWiseData.map((row, index) => (
+              <tr
+                key={`${row.category}-${index}`}
+                className="h-[40px] rounded-lg text-gray-700"
+              >
+                {totalTbColumns.map((col) => (
+                  <td
+                    key={col.key}
+                    className={`text-sm text-gray-700 capitalize ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'}`}
+                  >
+                    <p>
+                      {typeof row[col.key] === "number"
+                        ? row[col.key].toFixed(2)
+                        : row[col.key]}
+                    </p>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </TableLayout>
+        </div>
 
         <div className="flex flex-col items-end gap-4 min-w-0">
-          <div className="flex gap-4 min-w-0">
+          <div className="flex flex-col sm:flex-row gap-3 min-w-0 w-full sm:w-auto">
             {/* TOGGLE TAX FORM */}
             <Button
               onClick={() => {
@@ -482,7 +486,7 @@ const PriceBase = ({
                 setShowDiscountForm(false);
                 setAddExtraMarkup(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${showTaxForm ? "bg-primary text-white" : "bg-gray-100 text-gray-900" }`}
+              className={`w-full sm:w-auto px-4 py-2 rounded shadow-sm ${showTaxForm ? "bg-primary text-white" : "bg-gray-100 text-gray-900"}`}
             >
               + Add Tax
             </Button>
@@ -494,7 +498,7 @@ const PriceBase = ({
                 setShowTaxForm(false);
                 setAddExtraMarkup(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${showDiscountForm ? "bg-primary text-white" : "bg-gray-100 text-gray-900" }`}
+              className={`w-full sm:w-auto px-4 py-2 rounded shadow-sm ${showDiscountForm ? "bg-primary text-white" : "bg-gray-100 text-gray-900"}`}
             >
               + Add Discount
             </Button>
@@ -506,7 +510,7 @@ const PriceBase = ({
                 setShowTaxForm(false);
                 setShowDiscountForm(false);
               }}
-              className={`px-4 py-2 rounded shadow-sm ${addExtraMarkup ? "bg-primary text-white" : "bg-gray-100 text-gray-900" }`}
+              className={`w-full sm:w-auto px-4 py-2 rounded shadow-sm ${addExtraMarkup ? "bg-primary text-white" : "bg-gray-100 text-gray-900"}`}
             >
               + Extra Markup
             </Button>
@@ -516,7 +520,7 @@ const PriceBase = ({
           {showTaxForm && (
             <form
               onSubmit={handleApplyTax}
-              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end min-w-0"
+              className="flex flex-col sm:flex-row gap-3 bg-gray-50 p-4 rounded-lg border border-gray-200 w-full sm:justify-end min-w-0"
             >
               <Selector
                 control={control}
@@ -525,7 +529,7 @@ const PriceBase = ({
                 register={register}
                 setValue={setValue}
                 options={serviceOptions}
-                className="!w-[200px]"
+                className="w-full sm:w-[200px]"
                 required
               />
               <Selector
@@ -535,7 +539,7 @@ const PriceBase = ({
                 register={register}
                 setValue={setValue}
                 options={availableTaxes}
-                className="!w-[200px]"
+                className="w-full sm:w-[200px]"
                 required
               />
 
@@ -543,7 +547,7 @@ const PriceBase = ({
                 <Button
                   loading={isSubmitting}
                   type="submit"
-                  className="bg-primary text-white h-[40px]"
+                  className="bg-primary text-white h-10 w-full sm:w-auto"
                 >
                   Apply Tax
                 </Button>
@@ -555,7 +559,7 @@ const PriceBase = ({
           {showDiscountForm && (
             <form
               onSubmit={handleApplyDiscount}
-              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end min-w-0"
+              className="flex flex-col sm:flex-row gap-3 bg-gray-50 p-4 rounded-lg border border-gray-200 w-full sm:justify-end min-w-0"
             >
               <Selector
                 control={control}
@@ -564,7 +568,7 @@ const PriceBase = ({
                 register={register}
                 setValue={setValue}
                 options={serviceOptions}
-                className="!w-[200px]"
+                className="w-full sm:w-[200px]"
                 required
               />
               <InputBox
@@ -577,13 +581,13 @@ const PriceBase = ({
                   required: "Discount percentage is required !",
                   valueAsNumber: true,
                 }}
-                className="!w-[100px]"
+                className="w-full sm:w-[150px]"
               />
               <div className="flex items-end min-w-0">
                 <Button
                   loading={isSubmitting}
                   type="submit"
-                  className="bg-primary text-white h-[40px]"
+                  className="bg-primary text-white h-10 w-full sm:w-auto"
                 >
                   Apply Discount
                 </Button>
@@ -595,20 +599,20 @@ const PriceBase = ({
           {addExtraMarkup && (
             <form
               onSubmit={handleExtraMarkup}
-              className="flex gap-4 flex-wrap bg-gray-50 p-4 rounded-lg border border-gray-200 w-full md:w-auto justify-end min-w-0"
+              className="flex flex-col sm:flex-row gap-3 bg-gray-50 p-4 rounded-lg border border-gray-200 w-full sm:justify-end min-w-0"
             >
               <InputBox
                 id="extraMarkup"
                 register={register}
                 label="Extra Markup (₹)"
                 placeholder="1000"
-                className="!w-[200px]"
+                className="w-full sm:w-[200px]"
               />
               <div className="flex items-end min-w-0">
                 <Button
                   loading={isSubmitting}
                   type="submit"
-                  className="bg-primary text-white h-[40px]"
+                  className="bg-primary text-white h-10 w-full sm:w-auto"
                 >
                   Save
                 </Button>
@@ -616,8 +620,8 @@ const PriceBase = ({
             </form>
           )}
 
-          <div className="text-right max-w-md space-y-2 font-outfit text-gray-900 mt-4">
-            <p className="text-lg font-semibold">
+          <div className="w-full sm:max-w-md sm:ml-auto text-left sm:text-right space-y-2 font-outfit text-gray-900 mt-4 min-w-0">
+            <p className="text-base sm:text-lg font-semibold">
               Total of Services: ₹{totalOfServices}
             </p>
             <p className="text-lg font-medium text-gray-600">

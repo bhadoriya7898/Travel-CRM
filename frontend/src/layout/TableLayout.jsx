@@ -1,4 +1,10 @@
 const TableLayout = ({ columns, children, className = "", variant = "classic" }) => {
+  const getAlignClass = (col) => {
+    if (col.align === "center") return "text-center";
+    if (col.align === "right" || col.isNumeric) return "text-right";
+    return "text-left";
+  };
+
   // Enforce consistent col structure
   if (variant === "modern") {
     return (
@@ -10,11 +16,10 @@ const TableLayout = ({ columns, children, className = "", variant = "classic" })
             <thead className="bg-primary/5 border-b border-gray-200 h-12">
               <tr>
                 {columns.map((col) => {
-                  const isNumeric = col.align === 'right' || col.isNumeric;
                   return (
                     <th
                       key={col.key}
-                      className={`text-text-secondary font-semibold font-outfit text-sm uppercase tracking-wider whitespace-nowrap ${isNumeric ? 'text-right' : 'text-left'}`}
+                      className={`text-text-secondary font-semibold font-outfit text-sm uppercase tracking-wider whitespace-nowrap ${getAlignClass(col)}`}
                       style={{ width: col.width || 'auto', minWidth: col.minWidth || 'auto' }}
                     >
                       {col.label}
@@ -41,11 +46,10 @@ const TableLayout = ({ columns, children, className = "", variant = "classic" })
           <thead className="border-b-2 border-border-color border-dashed">
             <tr>
               {columns.map((col) => {
-                const isNumeric = col.align === "right" || col.isNumeric;
                 return (
                   <th
                     key={col.key}
-                    className={`text-text-secondary ${isNumeric ? "text-right" : "text-left"} text-[17px] font-semibold font-outfit whitespace-nowrap`}
+                    className={`text-text-secondary ${getAlignClass(col)} text-[17px] font-semibold font-outfit whitespace-nowrap`}
                   >
                     {col.label}
                   </th>

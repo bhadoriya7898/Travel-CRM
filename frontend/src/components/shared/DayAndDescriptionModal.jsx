@@ -43,11 +43,11 @@ const DayAndDescriptionModal = ({
 
   return (
     <ModalContainer>
-      <div className="bg-secondery rounded-2xl p-5">
-        <h2 className="text-xl font-semibold">Edit Title and Description</h2>
+      <div className="w-full max-w-[95%] sm:max-w-[600px] bg-secondery rounded-2xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto min-w-0">
+        <h2 className="text-lg sm:text-xl font-semibold mb-2">Edit Title and Description</h2>
         <form onSubmit={handleSubmit(onFormSubmit)}>
-          <div className="w-full flex flex-col gap-5">
-            <div className="w-full flex flex-col px-[10px] mt-5 rounded-[20px] bg-secondery">
+          <div className="w-full flex flex-col gap-4">
+            <div className="w-full flex flex-col px-2 sm:px-3 mt-4 rounded-xl bg-secondery">
               <InputBox
                 id="title"
                 label="Title"
@@ -60,14 +60,14 @@ const DayAndDescriptionModal = ({
               />
             </div>
 
-            <div className="w-full flex flex-col  px-[10px] pb-[40px] rounded-[20px]">
+            <div className="w-full flex flex-col px-2 sm:px-3 rounded-xl">
               <Editor control={control} id="description" title="Description" />
             </div>
 
-            <div className="flex justify-end gap-[20px] flex-wrap md:flex-nowrap">
+            <div className="flex flex-col sm:flex-row sm:justify-end gap-3">
               <Button
                 onClick={onClose}
-                className="bg-transparent border-primary border-1 text-primary !w-fit"
+                className="bg-transparent border-primary border-1 text-primary w-full sm:w-auto"
                 type="button"
               >
                 Cancel
@@ -75,7 +75,7 @@ const DayAndDescriptionModal = ({
               <Button
                 loading={isSubmitting}
                 type="submit"
-                className="bg-primary text-white !w-fit"
+                className="bg-primary text-white w-full sm:w-auto"
               >
                 Save
               </Button>

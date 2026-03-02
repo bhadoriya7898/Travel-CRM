@@ -51,8 +51,8 @@ const EditFlightForm = ({
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
-      <div className="w-full flex flex-col gap-[20px]">
-        <div className="w-full flex flex-row gap-[20px] justify-between flex-wrap md:flex-wrap">
+      <div className="w-full flex flex-col gap-4 min-w-0">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 min-w-0">
           <InputBox
             id="name"
             label="Flight Name"
@@ -61,6 +61,7 @@ const EditFlightForm = ({
             isfrezz={isAutoInserted}
             placeholder="Indigo Airline"
             defaultValue={defaultData?.name}
+            className="w-full"
             registerOptions={{ required: "Flight name is required" }}
             errorMessage={errors?.name?.message}
           />
@@ -73,6 +74,7 @@ const EditFlightForm = ({
             isfrezz={isAutoInserted}
             placeholder="F164800"
             defaultValue={defaultData?.flightNumber}
+            className="w-full"
             registerOptions={{ required: "Flight number is required" }}
             errorMessage={errors?.flightNumber?.message}
           />
@@ -85,12 +87,13 @@ const EditFlightForm = ({
             isfrezz={isAutoInserted}
             placeholder="Business"
             defaultValue={defaultData?.type}
+            className="w-full"
             registerOptions={{ required: "Flight class is required" }}
             errorMessage={errors?.type?.message}
           />
         </div>
 
-        <div className="w-full flex flex-row gap-[20px] justify-between flex-wrap md:flex-nowrap">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
           <InputBox
             id="from"
             label="From"
@@ -99,7 +102,7 @@ const EditFlightForm = ({
             defaultValue={defaultData?.from}
             min={minMaxDate}
             max={minMaxDate}
-            className="!w-full"
+            className="w-full"
             registerOptions={{ required: "Flight from date is required" }}
             errorMessage={errors?.from?.message}
             isfrezz={isAutoInserted}
@@ -113,7 +116,7 @@ const EditFlightForm = ({
             defaultValue={defaultData?.to}
             min={minMaxDate}
             max={endDateMax}
-            className="!w-full"
+            className="w-full"
             registerOptions={{ required: "Flight to date is required" }}
             errorMessage={errors?.to?.message}
             isfrezz={isAutoInserted}
@@ -125,6 +128,7 @@ const EditFlightForm = ({
             register={register}
             type="number"
             defaultValue={defaultData?.adult || 0}
+            className="w-full"
             bg="bg-white"
             registerOptions={{
               required: "Number of adults is required",
@@ -141,6 +145,7 @@ const EditFlightForm = ({
             register={register}
             type="number"
             defaultValue={defaultData?.child || 0}
+            className="w-full"
             bg="bg-white"
             registerOptions={{
               required: "Number of childs are required",
@@ -152,7 +157,7 @@ const EditFlightForm = ({
           />
         </div>
 
-        <div className="w-full flex flex-row justify-between gap-[20px] bg-secondery px-[10px] py-[15px] rounded-[20px] flex-wrap md:flex-nowrap">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 bg-secondery p-4 rounded-2xl min-w-0">
           <InputBox
             id="date"
             label="Date"
@@ -161,7 +166,7 @@ const EditFlightForm = ({
             defaultValue={defaultData?.date}
             min={minMaxDate}
             max={minMaxDate}
-            className="!w-full"
+            className="w-full"
             bg="!bg-secondery"
             registerOptions={{ required: "Flight date is required" }}
             errorMessage={errors?.date?.message}
@@ -173,7 +178,7 @@ const EditFlightForm = ({
             register={register}
             type="time"
             defaultValue={defaultData?.start}
-            className="!w-full"
+            className="w-full"
             bg="!bg-secondery"
             registerOptions={{ required: "Flight start is required" }}
             errorMessage={errors?.start?.message}
@@ -185,14 +190,14 @@ const EditFlightForm = ({
             register={register}
             type="time"
             defaultValue={defaultData?.end}
-            className="!w-full"
+            className="w-full"
             bg="!bg-secondery"
             registerOptions={{ required: "Flight end is required" }}
             errorMessage={errors?.end?.message}
           />
         </div>
 
-        <div className="w-full flex flex-col gap-[20px] py-[20px] pb-[40px] rounded-[20px]">
+        <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
           <Editor
             control={control}
             id="description"
@@ -201,18 +206,18 @@ const EditFlightForm = ({
           />
         </div>
 
-        <div className="flex justify-between flex-wrap md:flex-nowrap">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
           <Button
             type="button"
             onClick={onClose}
-            className="bg-transparent border-primary border-1 text-primary !w-fit"
+            className="bg-transparent border-primary border-1 text-primary w-full sm:w-auto justify-center"
           >
             Cancel
           </Button>
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white !w-fit"
+            className="bg-primary text-white w-full sm:w-auto justify-center"
           >
             Update
           </Button>

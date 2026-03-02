@@ -213,41 +213,41 @@ const AccommodationForm = ({
   }, [itinerariesDetails, selectedDate, day, setValue]);
 
   return (
-    <div className="flex flex-col gap-[30px] flex-wrap w-full">
+    <div className="flex flex-col gap-5 w-full min-w-0">
       {suggestionsData && suggestionsData.length === 0 ? (
         <h1 className="text-center text-lg">
           No accommodations found for this itinerary
         </h1>
       ) : (
-        <div className="flex flex-col gap-[20px]">
-          <h1 className="font-outfit font-medium text-[20px] text-text-primary">
+        <div className="flex flex-col gap-4">
+          <h1 className="font-outfit font-medium text-lg sm:text-xl text-text-primary">
             Suggested Accommodations
           </h1>
 
-          <div className="flex flex-col max-h-[200px] overflow-auto gap-[20px]">
+          <div className="flex flex-col max-h-[60vh] overflow-y-auto gap-4 min-w-0">
             {suggestionsData?.map((data, index) => (
               <div
                 key={`${data.name}-${index}`}
-                className="bg-secondery p-[20px] rounded-[20px] h-[166px]  min-h-[166px] flex flex-row gap-[10px] items-center justify-between flex-wrap relative mx-[20px] my-[15px]"
+                className="bg-secondery p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between relative w-full min-w-0"
               >
-                <span className="absolute -top-3 -left-3 bg-primary/15 p-1 rounded-full  cursor-pointer">
+                <span className="absolute -top-2 -left-2 bg-primary/15 p-1 rounded-full cursor-pointer">
                   <Accommodation size={18} className="text-text-primary" />
                 </span>
-                <div className="flex flex-row items-center h-full gap-[10px]">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full min-w-0">
                   <img
                     src={data?.image}
                     alt="img"
-                    className="h-full border-1 rounded-[10px] aspect-square"
+                    className="w-full sm:w-32 h-40 sm:h-32 object-cover border rounded-lg flex-shrink-0"
                   />
-                  <div className="flex flex-col">
-                    <h1>{data?.name} </h1>
-                    <h3>{data?.category}</h3>
+                  <div className="flex flex-col gap-1 min-w-0">
+                    <h1 className="text-sm sm:text-base font-semibold truncate">{data?.name} </h1>
+                    <h3 className="text-xs sm:text-sm text-gray-600 truncate">{data?.category}</h3>
                   </div>
                 </div>
-                <div>
+                <div className="w-full sm:w-auto flex sm:justify-end">
                   <Button
                     onClick={() => setSelectedSuggestion(data)}
-                    className="bg-primary text-white"
+                    className="w-full sm:w-auto bg-primary text-white justify-center text-sm px-3 py-2"
                   >
                     +
                   </Button>
@@ -257,17 +257,17 @@ const AccommodationForm = ({
           </div>
         </div>
       )}
-      <div className="flex justify-between mx-3">
-        <h1 className="font-outfit font-medium text-[28px]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full min-w-0">
+        <h1 className="font-outfit font-medium text-xl sm:text-2xl lg:text-3xl">
           Accommondation in <span className="text-primary">Day {day}</span>
         </h1>
-        <Button onClick={handleResetForm} className="bg-red-600 text-white">
+        <Button onClick={handleResetForm} className="w-full sm:w-auto bg-red-600 text-white justify-center">
           Reset
         </Button>
       </div>
       <form onSubmit={handleSubmit(onFormSubmit)}>
-        <div className="w-full flex flex-col gap-[20px]">
-          <div className="w-full flex flex-row gap-[20px]  justify-between flex-wrap md:flex-wrap ">
+        <div className="w-full flex flex-col gap-4 min-w-0">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
             {/* <Selector
               control={control}
               id={"destination"}
@@ -286,8 +286,7 @@ const AccommodationForm = ({
               register={register}
               setValue={setValue}
               options={suppliersData}
-              // defaultValue={selectedSuggestion}
-              className={"!max-w-full"}
+              className="w-full"
               required
             />
 
@@ -308,7 +307,7 @@ const AccommodationForm = ({
                     setSelectedSuggestion(hotel);
                   }
                 }}
-                className={"!max-w-full"}
+                className="w-full"
                 required
               />
             ) : (
@@ -322,6 +321,7 @@ const AccommodationForm = ({
                 defaultValue={selectedSuggestion?.name}
                 registerOptions={{ required: "Hotel name is required" }}
                 errorMessage={errors?.name?.message}
+                className="w-full"
               />
             )}
 
@@ -347,7 +347,7 @@ const AccommodationForm = ({
                     { label: "5", value: 5 },
                   ]
               }
-              className={"!w-full"}
+              className="w-full"
               required
             />
             {selectedSuggestion?.price &&
@@ -361,6 +361,7 @@ const AccommodationForm = ({
                 options={roomNameOptions}
                 defaultValue={selectedRoomTypeId}
                 onChange={onRoomNameChange}
+                className="w-full"
                 required
               />
             ) : (
@@ -372,9 +373,8 @@ const AccommodationForm = ({
                 setValue={setValue}
                 options={roomTypesData}
                 defaultValue={selectedSuggestion?.price?.[0]?.roomType?.name}
-                // isfrezz={selectedSuggestion?.price?.[0]?.roomType?.name}
+                className="w-full"
                 required
-                className={"!w-full"}
               />
             )}
 
@@ -386,84 +386,48 @@ const AccommodationForm = ({
               setValue={setValue}
               options={mealPlansData}
               defaultValue={selectedSuggestion?.price?.[0]?.mealPlan?.name}
-              // isfrezz={selectedSuggestion?.price?.[0]?.mealPlan?.name}
+              className="w-full"
               required
-              className={"!w-full"}
             />
           </div>
-          <div className="w-full flex flex-col justify-between gap-[20px]   px-[10px] py-[20px]  rounded-[20px] bg-secondery flex-wrap md:flex-wrap">
-            <span>Enter No Of Rooms</span>
-            <div className="w-full flex flex-row justify-between gap-[20px]    flex-wrap md:flex-wrap">
-              <InputBox
-                id={"single"}
-                label={"Single"}
-                register={register}
-                registerOptions={{ valueAsNumber: true, min: 0 }}
-                type="number"
-                defaultValue={0}
-                className={"!"}
-                bg={"!bg-secondery"}
-              />
-              <InputBox
-                id={"double"}
-                label={"Double"}
-                register={register}
-                registerOptions={{ valueAsNumber: true, min: 0 }}
-                type="number"
-                defaultValue={0}
-                className={"!"}
-                bg={"!bg-secondery"}
-              />
-              <InputBox
-                id={"triple"}
-                label={"Triple"}
-                registerOptions={{ valueAsNumber: true, min: 0 }}
-                register={register}
-                type="number"
-                defaultValue={0}
-                className={"!"}
-                bg={"!bg-secondery"}
-              />
-              <InputBox
-                id={"quad"}
-                label={"Quad"}
-                registerOptions={{ valueAsNumber: true, min: 0 }}
-                register={register}
-                type="number"
-                defaultValue={0}
-                className={"!"}
-                bg={"!bg-secondery"}
-              />
-              <InputBox
-                id={"cnb"}
-                label={"CNB"}
-                register={register}
-                type="number"
-                registerOptions={{ valueAsNumber: true, min: 0 }}
-                defaultValue={0}
-                className={"!"}
-                bg={"!bg-secondery"}
-              />{" "}
-              <InputBox
-                id={"cwb"}
-                label={"CWB"}
-                register={register}
-                registerOptions={{ valueAsNumber: true, min: 0 }}
-                type="number"
-                defaultValue={0}
-                className={"!"}
-                bg={"!bg-secondery"}
-              />
+          {/* ROOMS SECTION */}
+          <div className="w-full flex flex-col gap-4 p-4 sm:p-5 rounded-2xl bg-secondery min-w-0">
+            <span className="text-sm sm:text-base font-medium">
+              Enter No Of Rooms
+            </span>
+
+            <div className="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 min-w-0">
+              {[
+                { id: "single", label: "Single" },
+                { id: "double", label: "Double" },
+                { id: "triple", label: "Triple" },
+                { id: "quad", label: "Quad" },
+                { id: "cnb", label: "CNB" },
+                { id: "cwb", label: "CWB" },
+              ].map((room) => (
+                <InputBox
+                  key={room.id}
+                  id={room.id}
+                  label={room.label}
+                  register={register}
+                  registerOptions={{ valueAsNumber: true, min: 0 }}
+                  type="number"
+                  defaultValue={0}
+                  className="w-full"
+                  bg="!bg-secondery"
+                />
+              ))}
             </div>
           </div>
-          <div className="w-full flex flex-row justify-between gap-[20px]   px-[10px] py-[20px]  rounded-[20px] bg-secondery flex-wrap md:flex-wrap">
+
+          {/* DATE & TIME SECTION */}
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 sm:p-5 rounded-2xl bg-secondery min-w-0">
+
             <InputBox
-              id={"checkInDate"}
-              label={"Check In Date"}
+              id="checkInDate"
+              label="Check In Date"
               register={register}
-              registerOptions={{
-                required: "Check in date is required",
-              }}
+              registerOptions={{ required: "Check in date is required" }}
               errorMessage={errors?.checkInDate?.message}
               min={
                 selectedDate
@@ -476,15 +440,17 @@ const AccommodationForm = ({
                   : ""
               }
               type="date"
-              placeholder="--"
-              className={"  "}
-              bg={"!bg-secondery"}
+              className="w-full"
+              bg="!bg-secondery"
               required
             />
+
             <InputBox
-              id={"checkOutDate"}
-              label={"Check Out Date"}
+              id="checkOutDate"
+              label="Check Out Date"
               register={register}
+              registerOptions={{ required: "Check out date is required" }}
+              errorMessage={errors?.checkOutDate?.message}
               min={
                 selectedDate
                   ? new Date(selectedDate).toISOString().split("T")[0]
@@ -498,43 +464,34 @@ const AccommodationForm = ({
                   : ""
               }
               type="date"
-              placeholder="--"
-              className={""}
-              bg={"!bg-secondery"}
-              registerOptions={{
-                required: "Check out date is required",
-              }}
-              errorMessage={errors?.checkOutDate?.message}
-            />
-            <InputBox
-              id={"checkInTime"}
-              label={"Check In Time"}
-              register={register}
-              type="time"
-              placeholder="--"
-              className={""}
-              bg={"!bg-secondery"}
-              registerOptions={{
-                required: "Check in time is required",
-              }}
-              errorMessage={errors?.checkInTime?.message}
+              className="w-full"
+              bg="!bg-secondery"
             />
 
             <InputBox
-              id={"checkOutTime"}
-              label={"Check Out Time"}
+              id="checkInTime"
+              label="Check In Time"
               register={register}
+              registerOptions={{ required: "Check in time is required" }}
+              errorMessage={errors?.checkInTime?.message}
               type="time"
-              placeholder="--"
-              className={""}
-              bg={"!bg-secondery"}
-              registerOptions={{
-                required: "Check out time is required",
-              }}
-              errorMessage={errors?.checkOutTime?.message}
+              className="w-full"
+              bg="!bg-secondery"
             />
+
+            <InputBox
+              id="checkOutTime"
+              label="Check Out Time"
+              register={register}
+              registerOptions={{ required: "Check out time is required" }}
+              errorMessage={errors?.checkOutTime?.message}
+              type="time"
+              className="w-full"
+              bg="!bg-secondery"
+            />
+
           </div>
-          <div className="w-full flex flex-col  gap-[20px]   py-[20px] pb-[40px]  rounded-[20px] ">
+          <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
             <Editor
               control={control}
               id={"description"}
@@ -542,10 +499,10 @@ const AccommodationForm = ({
               value={""}
             />
           </div>
-          <div className="flex justify-between flex-wrap md:flex-nowrap">
+          <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
             <Button
               onClick={onSave}
-              className="bg-transparent border-primary border-1 text-primary !w-fit "
+              className="bg-transparent border-primary border-1 text-primary w-full sm:w-auto justify-center"
             >
               {" "}
               Next
@@ -553,7 +510,7 @@ const AccommodationForm = ({
             <Button
               loading={isSubmitting}
               type="submit"
-              className="bg-primary text-white !w-fit"
+              className="bg-primary text-white w-full sm:w-auto justify-center"
             >
               {" "}
               Submit

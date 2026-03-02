@@ -292,20 +292,20 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
 
   return (
     <div className="w-full flex flex-col gap-[20px] min-w-0">
-      <div className="flex items-center justify-between gap-4 min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0">
         <h2 className="font-outfit font-semibold text-xl text-text-primary">
           Billing
         </h2>
         <Button
           onClick={() => setSendPaymentPlanToMail(true)}
-          className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium"
+          className="w-full sm:w-auto bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium justify-center"
         >
           Send Payment Plan To Mail
         </Button>
       </div>
 
       {/* Payment title row */}
-      <div className="flex items-center justify-between gap-4 min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 min-w-0 mt-2 sm:mt-0">
         <h3 className="font-outfit font-semibold text-lg text-text-primary">
           Payments ({billings.length})
         </h3>
@@ -315,7 +315,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
               setSchedulePayment(true);
               setSelectedBilling({ amount: pendingAmount });
             }}
-            className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium"
+            className="w-full sm:w-auto bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium justify-center"
           >
             Schedule Payment
           </Button>
@@ -323,17 +323,17 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
       </div>
 
       {/* Summary cards */}
-      <div className="w-full rounded-2xl border border-border-color bg-white p-4">
-        <div className="grid gap-4 grid-template-columns-[repeat(auto-fit,minmax(150px,1fr))] md:grid-cols-4">
+      <div className="w-full rounded-2xl border border-border-color bg-white p-4 min-w-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
           {dataColumns.map((data) => (
             <div
               key={data.label}
-              className={`rounded-xl px-3 py-2.5 flex flex-col items-start justify-center ${data.style} min-w-0`}
+              className={`w-full min-w-0 rounded-xl px-3 py-2.5 flex flex-col items-start justify-center ${data.style}`}
             >
-              <span className="text-xs font-medium text-text-secondary uppercase tracking-wide">
+              <span className="text-xs font-medium text-text-secondary uppercase tracking-wide truncate w-full">
                 {data.label}
               </span>
-              <span className="mt-1 text-lg font-semibold font-outfit text-text-primary">
+              <span className="mt-1 text-base sm:text-lg font-semibold font-outfit text-text-primary truncate w-full">
                 ₹{data.count ?? 0}
               </span>
             </div>
@@ -342,7 +342,7 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
       </div>
 
       {/* Table + invoice */}
-      <div className="w-full overflow-x-auto">
+      <div className="w-full overflow-x-auto rounded-xl">
         <TableLayout columns={tbColumns} >
 
           {billings.map((row) => (
@@ -350,12 +350,12 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
               {tbColumns.map((col) => (
                 <td
                   key={col.key}
-                  className={`text-sm text-text-primary align-middle px-3 py-2 ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'} ${col.className || ''}`}
+                  className={`text-sm text-text-primary align-middle px-3 py-2 whitespace-nowrap ${col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'} ${col.className || ''}`}
                 >
                   {col.key === "status" ? (
                     row.status && (
                       <Button
-                        className={`!py-1 px-2 text-xs rounded-full ${row.status === "paid" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700" } capitalize`}
+                        className={`!py-1 px-2 text-xs rounded-full ${row.status === "paid" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"} capitalize`}
                       >
                         {row.status}
                       </Button>
@@ -372,14 +372,14 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
                     </button>
                   ) : col.key === "action" ? (
                     row.status ? (
-                      <div className="flex items-center justify-center gap-2 min-w-0">
+                      <div className="flex flex-wrap items-center justify-center gap-2 min-w-0">
                         {row.status === "scheduled" && (
                           <Button
                             onClick={() => {
                               setSelectedBilling(row);
                               setSendPaymentLink(true);
                             }}
-                            className="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap"
+                            className="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 whitespace-nowrap"
                           >
                             Send Link
                           </Button>
@@ -390,14 +390,14 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
                               setSelectedBilling(row);
                               setSchedulePayment(true);
                             }}
-                            className="bg-transparent border border-border-color rounded-md p-1"
+                            className="bg-transparent border border-border-color rounded-md p-1 shrink-0"
                           >
                             <RiEditLine />
                           </Button>
                         )}
                         <Button
                           onClick={() => deletePayment(row._id)}
-                          className="bg-transparent border border-border-color rounded-md p-1"
+                          className="bg-transparent border border-border-color rounded-md p-1 shrink-0"
                         >
                           <AiOutlineDelete />
                         </Button>
@@ -415,10 +415,10 @@ const BillingSection = ({ queryDetails, refetchQueryDetails }) => {
         </TableLayout>
 
         {isPaid && (
-          <div className="flex justify-end min-w-0">
+          <div className="flex flex-col sm:flex-row justify-end gap-3 mt-4 w-full">
             <Button
               onClick={() => setInvoiceModalOpen(true)}
-              className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium"
+              className="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium justify-center"
             >
               View Invoice
             </Button>

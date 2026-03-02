@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { MdOutlineModeEdit } from "react-icons/md";
 import { toast } from "react-toastify";
-import TableLayout from "../../../../layout/TableLayout";
+import DataTable from "../../../../utils/common/DataTable";
 import axiosInstance from "../../../../utils/axiosInstance";
 import { downloadReceipt } from "../../../../utils/extrectFileName";
 import formatDate from "../../../../utils/formateDate";
@@ -216,21 +216,6 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
       return !!val;
     });
 
-  const tbColumns = [
-    { key: "name", label: "Supplier" },
-    { key: "status", label: "Status" },
-    { key: "payment", label: "Payment" },
-    { key: "amount", label: "Amount" },
-  ];
-  const tb2Columns = [
-    { key: "confirmationNo", label: "Conf No" },
-    { key: "paymentProof", label: "Payment Proof" },
-    { key: "amount", label: "Amount" },
-    { key: "cancellation", label: "Cancellation" },
-    { key: "paymentDate", label: "Payment Date" },
-    { key: "pending", label: "Pending" },
-  ];
-
   const ServiceCard = ({ title, icon: Icon, data, serviceType }) => {
     if (!data || data.length === 0) return null;
 
@@ -283,84 +268,98 @@ const PostSalesSupplierSection = ({ queryDetails, refetchQueryDetails }) => {
               </div>
 
               {/* Main Info Table */}
-              <div className="w-full min-w-0">
-                <div className="w-full overflow-x-auto">
-                  <TableLayout
-                    columns={[
-                      { key: "name", label: "Supplier" },
-                      { key: "status", label: "Status" },
-                      { key: "payment", label: "Payment" },
-                      { key: "net", label: "Amount" },
-                    ]}
-                    className="min-w-[750px] w-full"
-                  >
-                    <tr className="h-[30px] rounded-lg">
-                      {tbColumns.map((col) => (
-                        <td key={col.key} className="text-sm text-text-primary align-middle text-center">
-                          {col.key === "status" ? (
-                            <span
-                              className={`px-3 py-1 rounded-full text-xs text-white ${item?.status === "pending"
-                                  ? "bg-yellow-400"
-                                  : item?.status === "paid"
-                                    ? "bg-green-400"
-                                    : item?.status === "partial"
-                                      ? "bg-blue-400"
-                                      : "bg-gray-400"
-                                }`}
-                            >
-                              {item?.status}
-                            </span>
-                          ) : col.key === "name" ? (
-                            <span>{item?.supplier?.firstName} {item?.supplier?.lastName}</span>
-                          ) : (
-                            item[col.key] || "N/A"
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  </TableLayout>
-                </div>
-              </div>
+              <DataTable
+                columns={[
+                  {
+                    key: "name",
+                    label: "Supplier",
+                    minWidth: 180,
+                    render: (item) =>
+                      `${item?.supplier?.firstName || ""} ${item?.supplier?.lastName || ""}`,
+                  },
+                  {
+                    key: "status",
+                    label: "Status",
+                    minWidth: 140,
+                    render: (item) => (
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs text-white ${item?.status === "pending"
+                            ? "bg-yellow-400"
+                            : item?.status === "paid"
+                              ? "bg-green-400"
+                              : item?.status === "partial"
+                                ? "bg-blue-400"
+                                : "bg-gray-400"
+                          }`}
+                      >
+                        {item?.status}
+                      </span>
+                    ),
+                  },
+                  {
+                    key: "payment",
+                    label: "Payment",
+                    minWidth: 120,
+                    align: "right",
+                  },
+                  {
+                    key: "net",
+                    label: "Amount",
+                    minWidth: 120,
+                    align: "right",
+                  },
+                ]}
+                data={[item]}
+              />
 
               {/* Payments Table */}
               {item?.supplierPayments && item.supplierPayments.length > 0 && (
-                <div className="w-full min-w-0">
-                  <div className="w-full overflow-x-auto">
-                    <TableLayout columns={tb2Columns} className="min-w-[750px] w-full">
-                      {item.supplierPayments.map((row) => (
-                        <tr key={row.id || row._id} className="h-[30px] rounded-lg">
-                          {tb2Columns.map((col) => (
-                            <td key={col.key} className="text-sm text-text-primary align-middle text-center">
-                              {col.key === "status" ? (
-                                <Button
-                                  className={`!py-1 px-3 text-xs rounded-full ${row.status === "active" ? "bg-primary text-white" : "bg-primary/50 text-white"
-                                    }`}
-                                >
-                                  {row.status}
-                                </Button>
-                              ) : col.key === "paymentDate" || col.key === "paidDate" ? (
-                                <span>{formatDate(row[col.key])}</span>
-                              ) : col.key === "cancellation" ? (
-                                <span>{row?.cancellation ? "Cancelled" : "N/A"}</span>
-                              ) : col.key === "paymentProof" ? (
-                                row?.paymentProof && (
-                                  <div
-                                    onClick={() => downloadReceipt(row?.paymentProof)}
-                                    className="text-primary underline cursor-pointer text-xs"
-                                  >
-                                    Download
-                                  </div>
-                                )
-                              ) : (
-                                row[col.key] || "N/A"
-                              )}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </TableLayout>
-                  </div>
-                </div>
+                <DataTable
+                  columns={[
+                    { key: "confirmationNo", label: "Conf No", minWidth: 120 },
+                    {
+                      key: "paymentProof",
+                      label: "Payment Proof",
+                      minWidth: 150,
+                      render: (row) =>
+                        row?.paymentProof ? (
+                          <span
+                            onClick={() => downloadReceipt(row.paymentProof)}
+                            className="text-primary underline cursor-pointer text-xs"
+                          >
+                            Download
+                          </span>
+                        ) : (
+                          "N/A"
+                        ),
+                    },
+                    {
+                      key: "amount",
+                      label: "Amount",
+                      minWidth: 120,
+                      align: "right",
+                    },
+                    {
+                      key: "cancellation",
+                      label: "Cancellation",
+                      minWidth: 140,
+                      render: (row) => (row?.cancellation ? "Cancelled" : "N/A"),
+                    },
+                    {
+                      key: "paymentDate",
+                      label: "Payment Date",
+                      minWidth: 150,
+                      render: (row) => formatDate(row.paymentDate),
+                    },
+                    {
+                      key: "pending",
+                      label: "Pending",
+                      minWidth: 120,
+                      align: "right",
+                    },
+                  ]}
+                  data={item.supplierPayments}
+                />
               )}
             </div>
           );

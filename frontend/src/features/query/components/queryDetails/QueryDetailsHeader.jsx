@@ -13,29 +13,49 @@ const QueryDetailsHeader = ({
   onOpenTask,
   onEdit,
 }) => (
-  <div className="flex flex-row justify-between w-full flex-wrap gap-[20px]">
-    <h1 className="text-text-primary font-medium font-outfit text-[32px]">
+  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 w-full min-w-0">
+
+    {/* Title */}
+    <h1 className="text-text-primary font-medium font-outfit text-xl sm:text-2xl lg:text-3xl">
       Queries ID: {queryCount}
     </h1>
 
-    <span className="flex flex-row gap-[20px] flex-wrap">
-      <Button onClick={() => onWhatsapp(queryId)}>
+    {/* Action Buttons */}
+    <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+
+      <Button
+        onClick={() => onWhatsapp(queryId)}
+        className="w-full sm:w-auto flex items-center justify-center gap-2"
+      >
         <IoLogoWhatsapp />
         Whatsapp
       </Button>
-      <Button onClick={() => onEmail(queryId)}>
+
+      <Button
+        onClick={() => onEmail(queryId)}
+        className="w-full sm:w-auto flex items-center justify-center gap-2"
+      >
         <IoIosMail />
         Email
       </Button>
-      <Button onClick={onOpenTask}>
+
+      <Button
+        onClick={onOpenTask}
+        className="w-full sm:w-auto flex items-center justify-center gap-2"
+      >
         <CgNotes />
         Task
       </Button>
-      <Button onClick={onEdit}>
+
+      <Button
+        onClick={onEdit}
+        className="w-full sm:w-auto flex items-center justify-center gap-2"
+      >
         <MdOutlineEdit />
         Edit
       </Button>
-    </span>
+
+    </div>
   </div>
 );
 

@@ -76,8 +76,8 @@ const EditAccommodationForm = ({
   };
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
-      <div className="w-full flex flex-col gap-[20px]">
-        <div className="w-full flex flex-row gap-[20px]  justify-between flex-wrap md:flex-wrap ">
+      <div className="w-full flex flex-col gap-4 min-w-0">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
           {/* <Selector
             control={control}
             id={"supplier"}
@@ -86,7 +86,7 @@ const EditAccommodationForm = ({
             setValue={setValue}
             options={suppliersData}
             // defaultValue={defaultData}
-            className={"!max-w-full"}
+            className="w-full"
             required
           /> */}
 
@@ -100,6 +100,7 @@ const EditAccommodationForm = ({
             defaultValue={defaultData?.name}
             registerOptions={{ required: "Hotel name is required" }}
             errorMessage={errors?.name?.message}
+            className="w-full"
           />
 
           <Selector
@@ -124,7 +125,7 @@ const EditAccommodationForm = ({
                   { label: "5", value: 5 },
                 ]
             }
-            className={"!w-full"}
+            className="w-full"
             required
           />
 
@@ -138,7 +139,7 @@ const EditAccommodationForm = ({
             defaultValue={defaultData?.roomType}
             // isfrezz={defaultData?.insertionType === "auto"}
             required
-            className={"!max-w-full"}
+            className="w-full"
           />
 
           <Selector
@@ -151,12 +152,12 @@ const EditAccommodationForm = ({
             defaultValue={defaultData?.mealPlan}
             // isfrezz={defaultData?.insertionType === "auto"}
             required
-            className={"!max-w-full"}
+            className="w-full"
           />
         </div>
-        <div className="w-full flex flex-col justify-between gap-[20px]   px-[10px] py-[20px]  rounded-[20px] bg-secondery flex-wrap md:flex-wrap">
+        <div className="w-full flex flex-col gap-4 p-4 rounded-2xl bg-secondery min-w-0">
           <span>Enter No Of Rooms</span>
-          <div className="w-full flex flex-row justify-between gap-[20px]    flex-wrap md:flex-wrap">
+          <div className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 min-w-0">
             <InputBox
               id={"single"}
               label={"Single"}
@@ -164,7 +165,7 @@ const EditAccommodationForm = ({
               registerOptions={{ valueAsNumber: true, min: 0 }}
               type="number"
               defaultValue={0}
-              className={"!"}
+              className="w-full"
               bg={"!bg-secondery"}
             />
             <InputBox
@@ -174,7 +175,7 @@ const EditAccommodationForm = ({
               registerOptions={{ valueAsNumber: true, min: 0 }}
               type="number"
               defaultValue={0}
-              className={"!"}
+              className="w-full"
               bg={"!bg-secondery"}
             />
             <InputBox
@@ -184,7 +185,7 @@ const EditAccommodationForm = ({
               register={register}
               type="number"
               defaultValue={0}
-              className={"!"}
+              className="w-full"
               bg={"!bg-secondery"}
             />
             <InputBox
@@ -194,7 +195,7 @@ const EditAccommodationForm = ({
               register={register}
               type="number"
               defaultValue={0}
-              className={"!"}
+              className="w-full"
               bg={"!bg-secondery"}
             />
             <InputBox
@@ -204,9 +205,9 @@ const EditAccommodationForm = ({
               type="number"
               registerOptions={{ valueAsNumber: true, min: 0 }}
               defaultValue={0}
-              className={"!"}
+              className="w-full"
               bg={"!bg-secondery"}
-            />{" "}
+            />
             <InputBox
               id={"cwb"}
               label={"CWB"}
@@ -214,12 +215,12 @@ const EditAccommodationForm = ({
               registerOptions={{ valueAsNumber: true, min: 0 }}
               type="number"
               defaultValue={0}
-              className={"!"}
+              className="w-full"
               bg={"!bg-secondery"}
             />
           </div>
         </div>
-        <div className="w-full flex flex-row justify-between gap-[20px]   px-[10px] py-[20px]  rounded-[20px] bg-secondery flex-wrap md:flex-wrap">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-secondery min-w-0">
           <InputBox
             id={"checkInDate"}
             label={"Check In Date"}
@@ -240,7 +241,7 @@ const EditAccommodationForm = ({
             }
             type="date"
             placeholder="--"
-            className={"  "}
+            className="w-full"
             bg={"!bg-secondery"}
             required
           />
@@ -260,7 +261,7 @@ const EditAccommodationForm = ({
             }
             type="date"
             placeholder="--"
-            className={""}
+            className="w-full"
             bg={"!bg-secondery"}
             registerOptions={{
               required: "Check out date is required",
@@ -273,7 +274,7 @@ const EditAccommodationForm = ({
             register={register}
             type="time"
             placeholder="--"
-            className={""}
+            className="w-full"
             bg={"!bg-secondery"}
             registerOptions={{
               required: "Check in time is required",
@@ -287,7 +288,7 @@ const EditAccommodationForm = ({
             register={register}
             type="time"
             placeholder="--"
-            className={""}
+            className="w-full"
             bg={"!bg-secondery"}
             registerOptions={{
               required: "Check out time is required",
@@ -295,7 +296,7 @@ const EditAccommodationForm = ({
             errorMessage={errors?.checkOutTime?.message}
           />
         </div>
-        <div className="w-full flex flex-col  gap-[20px]   py-[20px] pb-[40px]  rounded-[20px] ">
+        <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
           <Editor
             control={control}
             id={"description"}
@@ -303,11 +304,11 @@ const EditAccommodationForm = ({
             value={""}
           />
         </div>
-        <div className="flex justify-between flex-wrap md:flex-nowrap">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white !w-fit"
+            className="bg-primary text-white w-full sm:w-auto justify-center"
           >
             Submit
           </Button>

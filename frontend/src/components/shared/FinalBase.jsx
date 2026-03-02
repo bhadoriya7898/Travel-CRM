@@ -26,10 +26,10 @@ const icons = {
 
 const FlightRoute = ({ start, end }) => (
   <div className="flex flex-col items-center justify-center w-full px-4">
-    <div className="flex flex-row items-center justify-between w-full max-w-[300px] text-gray-700">
+    <div className="flex flex-row items-center justify-between w-full max-w-full sm:max-w-[300px] text-gray-700">
       {/* Start Time */}
       <div className="flex flex-col items-center">
-        <span className="text-lg font-bold text-gray-900">
+        <span className="text-base sm:text-lg font-bold text-gray-900">
           {formateTime(start) || "--:--"}
         </span>
         <span className="text-xs text-gray-500 font-medium uppercase">Dep</span>
@@ -51,7 +51,7 @@ const FlightRoute = ({ start, end }) => (
 
       {/* End Time */}
       <div className="flex flex-col items-center">
-        <span className="text-lg font-bold text-gray-900">
+        <span className="text-base sm:text-lg font-bold text-gray-900">
           {formateTime(end) || "--:--"}
         </span>
         <span className="text-xs text-gray-500 font-medium uppercase">Arr</span>
@@ -68,20 +68,20 @@ const FinalBase = ({
 }) => (
   <>
     {/* Banner Div */}
-    <div className="flex flex-col rounded-[20px] gap-[18px] p-[10px] border-1 border-border-color text-text-primary w-full bg-white capitalize">
-      <h1 className="font-outfit font-medium text-[32px] text-text-primary">
+    <div className="flex flex-col rounded-2xl gap-4 p-4 sm:p-6 border-1 border-border-color text-text-primary w-full min-w-0 bg-white capitalize">
+      <h1 className="font-outfit font-medium text-xl sm:text-2xl lg:text-3xl text-text-primary">
         {itinerariesDetails?.itineraryName}{" "}
       </h1>
-      <h2>
+      <h2 className="text-sm sm:text-base">
         {itinerariesDetails?.destination?.toString()} - Adult:
         {itinerariesDetails?.adult} | Child:{itinerariesDetails?.child}
       </h2>
 
-      <div className="flex flex-col gap-[40px] w-full">
-        <div className="w-full flex flex-col gap-[15px] rounded-[20px]">
-          <div className="h-[270px] w-full">
+      <div className="flex flex-col gap-6 w-full min-w-0">
+        <div className="w-full flex flex-col gap-4 rounded-2xl min-w-0">
+          <div className="h-40 sm:h-56 lg:h-64 w-full min-w-0">
             <img
-              className="w-full h-full object-cover rounded-[20px]"
+              className="w-full h-full object-cover rounded-2xl"
               src={itinerariesDetails?.coverImage || buildBanner}
               alt="banner"
             />
@@ -90,9 +90,9 @@ const FinalBase = ({
 
         {/* PRICE SUMMARY SECTION - Hidden if hidePrice is true */}
         {!hidePrice && (
-          <div className="flex flex-wrap justify-between w-full max-w-full items-center gap-6 p-4 bg-white rounded-lg shadow-sm border border-gray-200">
-            <div className="flex flex-col gap-2 min-w-[280px]">
-              <h1 className="font-outfit text-2xl font-semibold text-green-700">
+          <div className="flex flex-col lg:flex-row lg:justify-between w-full max-w-full items-center gap-4 p-4 bg-white rounded-lg shadow-sm border border-gray-200 min-w-0">
+            <div className="flex flex-col gap-2 w-full lg:w-auto min-w-0">
+              <h1 className="font-outfit text-xl sm:text-2xl lg:text-3xl font-semibold text-green-700">
                 ₹{" "}
                 {itinerariesDetails?.priceDetails?.finalPrice?.toLocaleString()}
               </h1>
@@ -130,11 +130,11 @@ const FinalBase = ({
                 {itinerariesDetails?.priceDetails?.totalTax?.toLocaleString()}
               </p>
             </div>
-            <div className="min-w-[140px] text-right">
-              <h1 className="text-lg font-semibold text-gray-500 uppercase mb-1">
+            <div className="w-full lg:w-auto lg:text-right min-w-0">
+              <h1 className="text-base sm:text-lg font-semibold text-gray-500 uppercase mb-1">
                 Total Price
               </h1>
-              <h3 className="text-xl font-bold text-gray-900 line-through">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 line-through">
                 ₹{" "}
                 {getTotal(
                   itinerariesDetails?.priceDetails?.totalPriceWithoutDiscount,
@@ -147,29 +147,29 @@ const FinalBase = ({
         )}
       </div>
       {console.log(dayWiseBuildItems)}
-      <div className="flex flex-col gap-6 max-h-[1060px] overflow-y-auto py-5 pr-2">
+      <div className="flex flex-col gap-6 max-h-[500px] sm:max-h-[700px] lg:max-h-[1000px] overflow-y-auto py-5 pr-2 min-w-0">
         {dayWiseBuildItems &&
           Object.entries(dayWiseBuildItems).map(
             ([dayLabel, { data, dayInfo }], index) => (
               <div
                 key={dayLabel}
-                className="flex flex-col gap-4 rounded-2xl border border-border-color bg-white/60 p-4 shadow-sm"
+                className="flex flex-col gap-4 rounded-2xl border border-border-color bg-white/60 p-4 shadow-sm min-w-0"
               >
                 {/* Day header */}
-                <div className="flex items-center gap-3 border-b border-border-color/60 pb-3">
-                  <span className="inline-flex items-center rounded-xl bg-secondery px-3 py-1 text-sm font-semibold text-primary">
+                <div className="flex flex-wrap items-center gap-2 border-b border-border-color/60 pb-3 min-w-0">
+                  <span className="inline-flex items-center rounded-xl bg-secondery px-3 py-1 text-xs sm:text-sm font-semibold text-primary">
                     Day {index + 1}
                   </span>
                   <span className="text-sm font-medium text-text-secondary">
                     {dayLabel}
                   </span>
-                  <span className="text-sm font-medium text-text-secondary">
+                  <span className="text-xs sm:text-sm font-medium text-text-secondary">
                     {dayInfo?.year || ""}
                   </span>
                 </div>
 
                 {/* Day info: title + description */}
-                <div className="flex flex-col gap-2 text-sm text-text-primary">
+                <div className="flex flex-col gap-2 text-xs sm:text-sm text-text-primary min-w-0">
                   {dayInfo?.title && (
                     <div className="flex flex-wrap items-baseline gap-2">
                       <p className="font-medium">{dayInfo.title}</p>
@@ -189,11 +189,11 @@ const FinalBase = ({
                 </div>
 
                 {/* Services cards */}
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-4 min-w-0">
                   {data.map((item, i) => (
                     <div
                       key={`${dayLabel}-${i}`}
-                      className="relative mx-2 flex min-h-[160px] flex-row items-stretch gap-4 rounded-2xl border border-border-color bg-secondery p-4 shadow-sm"
+                      className="relative mx-2 flex flex-col sm:flex-row gap-4 p-4 rounded-2xl border border-border-color bg-secondery shadow-sm w-full min-w-0"
                     >
                       {/* Service icon badge */}
                       <span className="absolute -top-3 -left-3 rounded-full border border-white bg-primary/10 p-2 shadow-sm">
@@ -206,21 +206,21 @@ const FinalBase = ({
                       </span>
 
                       {/* Image */}
-                      <div className="flex-shrink-0">
+                      <div className="w-full sm:w-auto flex-shrink-0 min-w-0">
                         <img
                           src={item?.image || "/fallback.jpg"}
                           alt={item?.name || "Service"}
-                          className="h-[110px] w-[110px] rounded-2xl border border-border-color object-cover bg-gray-100"
+                          className="w-full sm:w-[110px] h-40 sm:h-[110px] object-cover rounded-xl border border-border-color bg-gray-100"
                         />
                       </div>
 
                       {/* Content */}
                       <div className="flex min-w-0 flex-1 flex-col gap-2">
-                        <div className="flex flex-col gap-1">
-                          <h1 className="line-clamp-1 font-outfit text-base font-semibold text-text-primary">
+                        <div className="flex flex-col gap-1 min-w-0">
+                          <h1 className="line-clamp-1 font-outfit text-sm sm:text-base font-semibold text-text-primary truncate">
                             {item?.name}
                           </h1>
-                          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-text-secondary">
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-text-secondary min-w-0">
                             {item?.date && (
                               <span className="text-primary">{item.date}</span>
                             )}
@@ -246,7 +246,7 @@ const FinalBase = ({
                             dangerouslySetInnerHTML={{
                               __html: DOMPurify.sanitize(
                                 item?.description ||
-                                  "No additional details available."
+                                "No additional details available."
                               ),
                             }}
                           />
@@ -262,14 +262,14 @@ const FinalBase = ({
     </div>
 
     {/* Third Div Important Tips Terms And Condition And etc Div */}
-    <div className="flex flex-col rounded-[20px] gap-[40px] p-[15px] border-1 border-border-color text-text-primary w-full bg-white ">
-      <div className="flex flex-wrap gap-[20px] justify-between">
+    <div className="flex flex-col rounded-2xl gap-6 p-4 sm:p-6 border-1 border-border-color text-text-primary w-full min-w-0 bg-white ">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
         {itinerariesDetails?.packageTerms?.map((terms, index) => (
           <div
             key={index}
-            className="max-w-full md:min-w-[45%] md:max-w-[40%] bg-secondary border-1 border-border-color rounded-[20px] p-[20px] flex-wrap max-h-[300px] overflow-auto"
+            className="w-full bg-secondary border-1 border-border-color rounded-2xl p-4 max-h-[250px] sm:max-h-[300px] overflow-auto min-w-0"
           >
-            <h1 className="text-[24px] font-outfit font-medium capitalize text-wrap">
+            <h1 className="text-lg sm:text-xl font-outfit font-medium capitalize text-wrap truncate">
               {terms?.title}
             </h1>
             <div
@@ -283,40 +283,40 @@ const FinalBase = ({
     </div>
 
     {/* Fifth Div Admin Div */}
-    <div className="flex flex-col rounded-[20px] gap-[30px] p-[25px] border border-border-color bg-white shadow-sm">
+    <div className="flex flex-col rounded-2xl gap-5 p-4 sm:p-6 border border-border-color bg-white shadow-sm min-w-0 w-full">
       {/* User Profile Section */}
-      <div className="flex flex-row gap-[15px] items-center border-b border-border-color pb-[20px]">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-border-color pb-4 min-w-0">
         <div className="shrink-0">
-          <span className="h-[50px] w-[50px] bg-primary rounded-full flex items-center justify-center text-secondery text-[20px] font-bold shadow-md">
+          <span className="h-12 w-12 bg-primary rounded-full flex items-center justify-center text-secondery text-[20px] font-bold shadow-md">
             {user.firstName[0]}
           </span>
         </div>
-        <div className="flex flex-col">
-          <h1 className="font-outfit font-bold text-[24px] text-text-primary leading-tight">
+        <div className="flex flex-col min-w-0">
+          <h1 className="font-outfit font-bold text-lg sm:text-xl text-text-primary leading-tight truncate">
             Travool Admin
           </h1>
-          <h2 className="font-outfit font-medium text-text-secondary text-[16px]">
+          <h2 className="font-outfit font-medium text-text-secondary text-sm sm:text-base truncate">
             Tripocio
           </h2>
         </div>
       </div>
 
       {/* Contact Details Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
-        <div className="flex flex-col gap-[5px]">
-          <h1 className="font-outfit text-[14px] font-semibold text-text-secondary uppercase tracking-wider">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
+        <div className="flex flex-col gap-[5px] min-w-0">
+          <h1 className="font-outfit text-xs sm:text-sm font-semibold text-text-secondary uppercase tracking-wider truncate">
             Email Address
           </h1>
-          <h3 className="font-outfit text-[18px] font-medium text-text-primary break-all">
+          <h3 className="font-outfit text-sm sm:text-base font-medium text-text-primary break-all">
             {user?.email}
           </h3>
         </div>
 
-        <div className="flex flex-col gap-[5px]">
-          <h1 className="font-outfit text-[14px] font-semibold text-text-secondary uppercase tracking-wider">
+        <div className="flex flex-col gap-[5px] min-w-0">
+          <h1 className="font-outfit text-xs sm:text-sm font-semibold text-text-secondary uppercase tracking-wider truncate">
             Phone Number
           </h1>
-          <h3 className="font-outfit text-[18px] font-medium text-text-primary">
+          <h3 className="font-outfit text-sm sm:text-base font-medium text-text-primary truncate">
             {user?.mobile || "N/A"}
           </h3>
         </div>
@@ -324,16 +324,16 @@ const FinalBase = ({
 
       {/* FOOTER TOTAL PRICE SECTION - Hidden if hidePrice is true */}
       {!hidePrice && (
-        <div className="mt-[10px] bg-primary/5 p-[15px] rounded-[15px] flex flex-row justify-between items-center border border-primary/10">
-          <span className="flex flex-col">
-            <h1 className="font-outfit text-[16px] font-bold text-text-primary">
+        <div className="mt-3 bg-primary/5 p-4 rounded-xl flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border border-primary/10 min-w-0">
+          <span className="flex flex-col min-w-0">
+            <h1 className="font-outfit text-base sm:text-lg font-bold text-text-primary truncate">
               Total Price
             </h1>
-            <p className="text-[12px] text-text-secondary">
+            <p className="text-[12px] text-text-secondary truncate">
               Incl. of all taxes
             </p>
           </span>
-          <h3 className="font-outfit text-[24px] font-bold text-primary">
+          <h3 className="font-outfit text-lg sm:text-xl lg:text-2xl font-bold text-primary truncate">
             ₹{" "}
             {itinerariesDetails?.priceDetails?.finalPrice?.toLocaleString(
               "en-IN"

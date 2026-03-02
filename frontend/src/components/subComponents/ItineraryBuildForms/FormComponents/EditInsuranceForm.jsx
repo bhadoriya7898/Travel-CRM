@@ -48,8 +48,8 @@ const EditInsuranceForm = ({
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
-      <div className="w-full flex flex-col gap-[20px]">
-        <div className="w-full flex flex-row gap-[20px] justify-between flex-wrap md:flex-wrap">
+      <div className="w-full flex flex-col gap-4 min-w-0">
+        <div className="w-full grid grid-cols-1 gap-4 min-w-0">
           <InputBox
             id="name"
             label="Insurance Name"
@@ -58,12 +58,13 @@ const EditInsuranceForm = ({
             isfrezz={isAutoInserted}
             placeholder="Insurance Name"
             defaultValue={defaultData?.name}
+            className="w-full"
             registerOptions={{ required: "Insurance name is required" }}
             errorMessage={errors?.name?.message}
           />
         </div>
 
-        <div className="w-full flex flex-row justify-between gap-[20px] bg-secondery px-[10px] py-[15px] rounded-[20px] flex-wrap md:flex-nowrap">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 bg-secondery p-4 rounded-2xl min-w-0">
           <InputBox
             id="date"
             label="Date"
@@ -72,7 +73,7 @@ const EditInsuranceForm = ({
             defaultValue={defaultData?.date}
             min={minMaxDate}
             max={minMaxDate}
-            className="!w-full"
+            className="w-full"
             bg="!bg-secondery"
             registerOptions={{ required: "Insurance date is required" }}
             errorMessage={errors?.date?.message}
@@ -84,6 +85,7 @@ const EditInsuranceForm = ({
             register={register}
             type="number"
             defaultValue={defaultData?.adult || 0}
+            className="w-full"
             bg="!bg-secondery"
             registerOptions={{
               required: "Number of adults is required",
@@ -100,6 +102,7 @@ const EditInsuranceForm = ({
             register={register}
             type="number"
             defaultValue={defaultData?.child || 0}
+            className="w-full"
             bg="!bg-secondery"
             registerOptions={{ valueAsNumber: true, min: 0 }}
             errorMessage={errors?.child?.message}
@@ -107,7 +110,7 @@ const EditInsuranceForm = ({
           />
         </div>
 
-        <div className="w-full flex flex-col gap-[20px] py-[20px] pb-[40px] rounded-[20px]">
+        <div className="w-full flex flex-col gap-4 py-4 rounded-2xl min-w-0">
           <Editor
             control={control}
             id="description"
@@ -116,18 +119,18 @@ const EditInsuranceForm = ({
           />
         </div>
 
-        <div className="flex justify-between flex-wrap md:flex-nowrap">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-3 min-w-0">
           <Button
             type="button"
             onClick={onClose}
-            className="bg-transparent border-primary border-1 text-primary !w-fit"
+            className="bg-transparent border-primary border-1 text-primary w-full sm:w-auto justify-center"
           >
             Cancel
           </Button>
           <Button
             loading={isSubmitting}
             type="submit"
-            className="bg-primary text-white !w-fit"
+            className="bg-primary text-white w-full sm:w-auto justify-center"
           >
             Update
           </Button>
