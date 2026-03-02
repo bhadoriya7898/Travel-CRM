@@ -145,7 +145,7 @@ import { clientSchema } from "../../models/Client/client.js";
 import { corporateSchema } from "../../models/Corporate/corporate.js";
 
 export const dashboardSearch = asyncHandler(async (req, res) => {
-  let { source, searchTerm } = req.query;
+  let { source, searchTerm, branch } = req.query;
   if (!searchTerm) throw new Error("Search term is not provided!");
   if (!source) source = "all";
 
@@ -183,6 +183,11 @@ export const dashboardSearch = asyncHandler(async (req, res) => {
       try {
         const notNumber = isNaN(searchTerm);
         const query = getSearchQueryByModel(key, searchTerm, notNumber);
+        
+        if (branch) {
+          query.branch = branch;
+        }
+
         const result = await Model.find(query).limit(5);
         resultsObject[key] = result;
       } catch (error) {

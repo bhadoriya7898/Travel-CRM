@@ -3,7 +3,7 @@ import axiosInstance from "../../utils/axiosInstance.js";
 import { FaAngleDown } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { hideLoader, showLoader } from "../../redux/features/loaderSlice.js";
-import { setActiveCompany } from "../../redux/features/companySlice";
+import { setActiveCompany, clearActiveCompany, setActiveBranch, clearActiveBranch } from "../../redux/features/companySlice";
 import OverlayContainer from "./OverlayContainer.jsx";
 
 const BranchSelector = ({
@@ -25,11 +25,13 @@ const BranchSelector = ({
       if (list.length === 0) {
         setBranches([]);
         setSelectedBranch(null);
+        dispatch(clearActiveBranch());
         return;
       }
 
       setBranches(list);
       setSelectedBranch(list[0]);
+      dispatch(setActiveBranch(list[0]._id));
     };
 
     const fetchCompanies = async () => {
@@ -43,6 +45,7 @@ const BranchSelector = ({
       if (companies.length === 0) {
         setBranches([]);
         setSelectedBranch(null);
+        dispatch(clearActiveCompany());
         return;
       }
 
@@ -63,6 +66,8 @@ const BranchSelector = ({
           if (user?.branch) {
             setBranches([user.branch]);
             setSelectedBranch(user.branch);
+            const branchId = typeof user.branch === 'string' ? user.branch : user.branch._id;
+            dispatch(setActiveBranch(branchId));
           }
         }
       } catch (error) {
@@ -107,6 +112,10 @@ const BranchSelector = ({
 
                     if (user?.userType === "superAdmin") {
                       dispatch(setActiveCompany(branch._id));
+                    } else if (user?.userType === "admin") {
+                      dispatch(setActiveBranch(branch._id));
+                    } else {
+                      dispatch(setActiveBranch(branch._id));
                     }
                   }}
                   className={`px-4 py-2 rounded cursor-pointer ${selectedBranch?._id === branch?._id

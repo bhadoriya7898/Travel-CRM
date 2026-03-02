@@ -57,6 +57,7 @@ const Header = ({ toggleMaximize }) => {
   };
 
   const { user } = useSelector((state) => state.auth);
+  const { activeBranch } = useSelector((state) => state.company);
   const navigate = useNavigate();
   const [searchCategory, setSearchCategory] = useState("all");
   const [search, setSearch] = useState("");
@@ -84,7 +85,7 @@ const Header = ({ toggleMaximize }) => {
       const fetchSearchDetails = async () => {
         try {
           const res = await axiosInstance.get("dashboard/search", {
-            params: { source: "all", searchTerm: search },
+            params: { source: "all", searchTerm: search, branch: activeBranch },
           });
           setSearchResult(res?.data?.results);
         } catch (error) {
@@ -93,7 +94,7 @@ const Header = ({ toggleMaximize }) => {
       };
       fetchSearchDetails();
     }
-  }, [search]);
+  }, [search, activeBranch]);
 
   // Handle closing mobile search when clicking navigation
   const handleNavigation = (path) => {
