@@ -70,6 +70,7 @@ export const useQueries = () => {
         params: { branchId: selectedBranch._id },
       });
       setAssignToRoles(res?.data?.userData || {});
+      console.log(selectedBranch._id);
     } catch (error) {
       console.error("Error in Fetching AssignTo Roles", error);
     }
@@ -177,10 +178,8 @@ export const useQueries = () => {
   }, [searchParams, allQueries.length]);
 
   useEffect(() => {
-    if (allQueries.length) {
-      const result = applyFilters(allQueries, filterState);
-      setFilteredQueries(result);
-    }
+    const result = applyFilters(allQueries, filterState);
+    setFilteredQueries(result);
   }, [allQueries, filterState, applyFilters]);
 
   const stats = useMemo(() => {
