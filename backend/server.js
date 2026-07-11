@@ -69,6 +69,7 @@ const app = express();
 const corsOptions = {
   origin: [
     "http://localhost:5173",
+    "https://travelcrmb2c.netlify.app",
     "https://travel-crm-nine.vercel.app",
     "https://crm.itsunicorntech.com",
   ],

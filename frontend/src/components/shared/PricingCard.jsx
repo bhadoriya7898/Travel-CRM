@@ -38,6 +38,7 @@ const PricingCard = ({ pricingItem, itineraryId, buildData }) => {
         </span>
       </div>
 
+
       <div className="space-y-3 max-h-48 sm:max-h-64 overflow-y-auto min-w-0">
         {items.map((item, index) => (
           <div
